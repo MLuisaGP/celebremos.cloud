@@ -1,0 +1,15 @@
+import '@fortawesome/fontawesome-free/css/all.min.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/components.css';
+
+import { initConfigurator } from './configurator.js';
+import { initMotion } from './motion.js';
+import { initNavigation } from './navigation.js';
+import { initPortfolio } from './portfolio.js';
+
+initNavigation();
+initMotion();
+const { applyPreset } = initConfigurator();
+initPortfolio({ onSelectPreset: applyPreset });

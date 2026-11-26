@@ -1,0 +1,21 @@
+:root {
+  --wine: #4f0638;
+  --deep: #640444;
+  --purple: #900454;
+  --pink: #d60765;
+  --rasp: #dc155c;
+  --orange: #fd6417;
+  /* Contraste >= 5.0:1 sobre --paper (#fffaf7), cumple WCAG 2.1 AA */
+  --orange-text: #c2410c;
+  --coral: #ff713a;
+  --melon: #ff9a50;
+  --paper: #fffaf7;
+  --blush: #f9eaf1;
+  --peach: #fbece7;
+  --ink: #382b35;
+  --muted: #695964;
+  --line: #e7d6de;
+  --success: #136f45;
+  --error: #b42318;
+  --header: 84px;
+}
