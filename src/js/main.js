@@ -8,8 +8,10 @@ import { initConfigurator } from './configurator.js';
 import { initMotion } from './motion.js';
 import { initNavigation } from './navigation.js';
 import { initPortfolio } from './portfolio.js';
+import { initStoryMorph } from './storyMorph.js';
 
 initNavigation();
-initMotion();
 const { applyPreset } = initConfigurator();
 initPortfolio({ onSelectPreset: applyPreset });
+initMotion();
+initStoryMorph();

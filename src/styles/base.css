@@ -14,7 +14,7 @@ body {
   font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif;
   background: var(--paper);
   color: var(--wine);
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 

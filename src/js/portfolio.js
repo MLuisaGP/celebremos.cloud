@@ -17,9 +17,10 @@ export function initPortfolio({ onSelectPreset }) {
 
   const fragment = document.createDocumentFragment();
 
-  for (const item of PORTFOLIO_CASES) {
+  PORTFOLIO_CASES.forEach((item, index) => {
     const card = document.createElement('article');
-    card.className = 'case-card';
+    card.className = 'case-card reveal-item';
+    card.style.setProperty('--delay', `${index * 100}ms`);
 
     const visual = document.createElement('div');
     visual.className = `case-visual ${item.accent}`;
@@ -105,7 +106,7 @@ export function initPortfolio({ onSelectPreset }) {
     body.append(title, summary, tagList, actions);
     card.append(visual, body);
     fragment.append(card);
-  }
+  });
 
   container.append(fragment);
 }
