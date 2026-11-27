@@ -20,12 +20,14 @@ export function initMotion() {
 
   const revealEls = Array.from(document.querySelectorAll('.reveal, .reveal-item'));
   const sections = Array.from(document.querySelectorAll('main section.section'));
+  const chapterSections = Array.from(document.querySelectorAll('main section.chapter'));
   const counterEls = Array.from(document.querySelectorAll('[data-count-to]'));
   const organizeSection = document.querySelector('#organiza');
 
   function showAllImmediately() {
     document.documentElement.classList.remove('motion');
     revealEls.forEach((el) => el.classList.add('visible'));
+    chapterSections.forEach((sec) => sec.classList.add('chapter-active'));
     counterEls.forEach((el) => {
       const target = Number(el.dataset.countTo || 0);
       const suffix = el.dataset.countSuffix || '';
@@ -52,6 +54,7 @@ export function initMotion() {
 
   // Revelado progresivo de elementos
   let revealObserver = null;
+  let chapterObserver = null;
   if (!reduceMotion && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('motion');
     revealObserver = new IntersectionObserver(
@@ -66,6 +69,43 @@ export function initMotion() {
       { threshold: 0.12, rootMargin: '0px 0px -36px 0px' },
     );
     revealEls.forEach((el) => revealObserver.observe(el));
+
+  // Coreografía tipográfica reversible para capítulos 01–03 (entrada de izquierda a derecha)
+    if (chapterSections.length > 0) {
+      chapterSections.forEach((sec) => {
+        const heading = sec.querySelector('.chapter-copy h2');
+        if (!heading || heading.classList.contains('has-chars')) return;
+        const text = (heading.textContent || '').trim();
+        if (!text) return;
+
+        heading.setAttribute('aria-label', text);
+        heading.classList.add('has-chars');
+        const frag = document.createDocumentFragment();
+        Array.from(text).forEach((char, idx) => {
+          const span = document.createElement('span');
+          span.className = 'chapter-char';
+          span.setAttribute('aria-hidden', 'true');
+          span.style.setProperty('--char-i', String(idx));
+          span.textContent = char === ' ' ? '\u00A0' : char;
+          frag.append(span);
+        });
+        heading.replaceChildren(frag);
+      });
+
+      chapterObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting && entry.intersectionRatio >= 0.08) {
+              entry.target.classList.add('chapter-active');
+            } else if (!entry.isIntersecting) {
+              entry.target.classList.remove('chapter-active');
+            }
+          });
+        },
+        { threshold: [0, 0.08] },
+      );
+      chapterSections.forEach((sec) => chapterObserver.observe(sec));
+    }
   } else {
     showAllImmediately();
   }
@@ -179,6 +219,7 @@ export function initMotion() {
   return () => {
     sectionObserver?.disconnect();
     revealObserver?.disconnect();
+    chapterObserver?.disconnect();
     counterObserver?.disconnect();
     resetHeroPointer();
     if (hero) {

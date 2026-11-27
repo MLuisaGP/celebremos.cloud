@@ -8,6 +8,7 @@ import { initConfigurator } from './configurator.js';
 import { initMotion } from './motion.js';
 import { initNavigation } from './navigation.js';
 import { initPortfolio } from './portfolio.js';
+import { initSectionSnap } from './sectionSnap.js';
 import { initStoryMorph } from './storyMorph.js';
 
 initNavigation();
@@ -15,3 +16,4 @@ const { applyPreset } = initConfigurator();
 initPortfolio({ onSelectPreset: applyPreset });
 initMotion();
 initStoryMorph();
+initSectionSnap();
