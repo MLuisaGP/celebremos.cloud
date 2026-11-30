@@ -1,0 +1,198 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "title": "ERA Residence — Contemporary Mediterranean Residences in Estepona",
+  "url": "https://www.era-residence.com/",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "scrollHeight": 21595,
+  "scripts": [
+    "https://cdn.prod.website-files.com/6a068da7ad91b057365bf967/js/webflow.a0aa6ca1.b0113a322562eced.js",
+    "https://unpkg.com/@barba/core",
+    "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js",
+    "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js",
+    "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js",
+    "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/CustomEase.min.js",
+    "https://unpkg.com/lenis@1.3.21/dist/lenis.min.js",
+    "https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js",
+    "https://assets.slater.app/slater/20164.js?v=1.0"
+  ],
+  "structures": [
+    {
+      "tag": "MAIN",
+      "id": "",
+      "classes": "transition-container",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "hero",
+      "classes": "section clip theme_on-color",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section arch clip theme_on-brand",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section z-2 theme_on-brand",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section z-2 theme_on-brand",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section clip",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section clip theme_on-color",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section theme_on-brand",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section clip theme_on-brand",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section clip theme_on-color",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section arch clip",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section clip",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section clip",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "VIDEO",
+      "id": "",
+      "classes": "video",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section theme_on-color",
+      "animation": null,
+      "webflow": null
+    },
+    {
+      "tag": "SECTION",
+      "id": "",
+      "classes": "section theme_on-dark",
+      "animation": null,
+      "webflow": null
+    }
+  ],
+  "animations": [
+    {
+      "type": "CSSAnimation",
+      "state": "running"
+    },
+    {
+      "type": "CSSAnimation",
+      "state": "running"
+    },
+    {
+      "type": "CSSAnimation",
+      "state": "running"
+    }
+  ]
+}

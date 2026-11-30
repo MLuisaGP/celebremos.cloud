@@ -1,0 +1,63 @@
+{
+  "before": {
+    "scenes": 14,
+    "controls": [
+      {
+        "action": "next",
+        "label": null
+      },
+      {
+        "action": "next",
+        "label": null
+      },
+      {
+        "action": "restart",
+        "label": null
+      },
+      {
+        "action": "prev",
+        "label": "Sección anterior"
+      },
+      {
+        "action": "toggle",
+        "label": "Pausar recorrido"
+      },
+      {
+        "action": "next",
+        "label": "Sección siguiente"
+      },
+      {
+        "action": "menu",
+        "label": "Ver índice"
+      },
+      {
+        "action": "music",
+        "label": "Activar música"
+      }
+    ],
+    "openingButtons": [
+      {
+        "class": "seal",
+        "label": "Romper el sello y abrir la invitación",
+        "visible": true
+      },
+      {
+        "class": "btn btn--gold",
+        "label": null,
+        "visible": true
+      }
+    ],
+    "motionReduced": false,
+    "controller": "object"
+  },
+  "openingClicked": true,
+  "after": {
+    "playerVisible": true,
+    "activeScenes": [
+      "sobre"
+    ],
+    "toggleLabel": "Pausar recorrido",
+    "afterPauseLabel": "Reanudar recorrido"
+  },
+  "formsSubmitted": false
+}

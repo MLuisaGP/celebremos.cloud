@@ -1,0 +1,19 @@
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';import {browserPage} from './cdp-client.mjs';
+const {page,browser,targetId,version}=await browserPage();
+try{
+ await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});
+ await page.navigate('https://www.era-residence.com/');await new Promise(r=>setTimeout(r,6500));
+ const metrics=await page.evaluate(`({libraries:{gsap:window.gsap?.version,ScrollTrigger:window.ScrollTrigger?.version,SplitText:window.SplitText?.version,Observer:window.Observer?.version,lenis:typeof window.Lenis,barba:typeof window.barba,lottie:typeof window.lottie},structure:[...document.querySelectorAll('[class]')].filter(e=>/line|mask|split|parallax|hero|intro|loader/.test(e.className)).slice(0,50).map(e=>({tag:e.tagName,classes:e.className,transform:getComputedStyle(e).transform,clip:getComputedStyle(e).clipPath,overflow:getComputedStyle(e).overflow,position:getComputedStyle(e).position})),triggers:window.ScrollTrigger?.getAll().slice(0,20).map(t=>({trigger:t.trigger?.className,pin:!!t.pin,scrub:!!t.vars.scrub,start:Math.round(t.start),end:Math.round(t.end)})),resources:performance.getEntriesByType('resource').reduce((a,r)=>{const kind=r.initiatorType;a[kind]=(a[kind]||0)+1;return a;},{})})`);
+ await page.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:900,y:700,deltaY:800,deltaX:0});await new Promise(r=>setTimeout(r,1200));
+ metrics.afterWheel=await page.evaluate(`({scrollY,rootTransform:getComputedStyle(document.querySelector('main')).transform,headingRects:[...document.querySelectorAll('h1,h2')].slice(0,5).map(e=>({classes:e.className,top:Math.round(e.getBoundingClientRect().top),clip:getComputedStyle(e).clipPath})),videos:[...document.querySelectorAll('video')].map(e=>({paused:e.paused,autoplay:e.autoplay,muted:e.muted,readyState:e.readyState}))})`);
+ const shot=await page.send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(os.tmpdir(),'celebremos-era-after-scroll.png'),Buffer.from(shot.data,'base64'));
+ // Inspect public JS in memory; save identifiers/markers only, never source code.
+ const scripts=await page.evaluate('[...document.scripts].map(s=>s.src).filter(u=>/slater|gsap|lenis|barba|lottie|webflow/.test(u))');
+ const first=JSON.parse(fs.readFileSync('docs/fase-01b/evidencia/era-estructura.json','utf8'));first.scripts=scripts;fs.writeFileSync('docs/fase-01b/evidencia/era-estructura.json',JSON.stringify(first,null,2)+'\n');
+ metrics.publicScriptMarkers=[];
+ for(const url of scripts.filter(u=>u.includes('slater'))){const markers=await page.evaluate(`fetch(${JSON.stringify(url)}).then(r=>r.text()).then(text=>({bytes:text.length,markers:['ScrollTrigger','SplitText','Observer','gsap.timeline','barba','Lenis','clipPath','clip-path','perspective','blur','matchMedia','kill','revert'].filter(x=>text.includes(x))})).catch(e=>({error:String(e)}))`);metrics.publicScriptMarkers.push({url,...markers});}
+ fs.writeFileSync('docs/fase-01b/evidencia/era-observacion.json',JSON.stringify({browser:version.Browser,...metrics},null,2)+'\n');console.log(JSON.stringify({libraries:metrics.libraries,afterWheel:metrics.afterWheel,triggers:metrics.triggers,publicScriptMarkers:metrics.publicScriptMarkers},null,2));
+ await page.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});
+ await page.navigate('https://www.era-residence.com/');await new Promise(r=>setTimeout(r,4000));
+ const mobile=await page.evaluate('({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,triggers:window.ScrollTrigger?.getAll().length,videos:document.querySelectorAll("video").length,overflow:document.documentElement.scrollWidth>innerWidth})');fs.writeFileSync('docs/fase-01b/evidencia/era-mobile.json',JSON.stringify(mobile,null,2)+'\n');console.log({mobile});
+}finally{await browser.send('Target.closeTarget',{targetId});page.close();browser.close();}

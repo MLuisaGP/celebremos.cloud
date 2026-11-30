@@ -1,0 +1,14 @@
+﻿import fs from 'node:fs';import os from 'node:os';import path from 'node:path';import {browserPage} from './cdp-client.mjs';const{page,browser,targetId}=await browserPage();
+try{
+ await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:900,deviceScaleFactor:1,mobile:false});await page.navigate('https://www.era-residence.com/');await new Promise(r=>setTimeout(r,9000));
+ const actions=await page.evaluate(`(()=>{const buttons=[...document.querySelectorAll('a,button')].filter(e=>/^decline$/i.test(e.textContent.trim())&&e.getBoundingClientRect().width>0);if(buttons.length===1){buttons[0].click();return 'Cookie decline clicked';}return 'No unique visible cookie decline';})()`);
+ await page.send('Input.dispatchMouseEvent',{type:'mouseWheel',x:600,y:600,deltaY:1500,deltaX:0});await new Promise(r=>setTimeout(r,1000));
+ const first=await page.evaluate('({scrollY,observers:window.Observer?.getAll().length,timelines:window.gsap?.globalTimeline.getChildren(true,true,true).length})');
+ await page.evaluate('window.scrollTo(0,5500)');await new Promise(r=>setTimeout(r,800));
+ const second=await page.evaluate(`({scrollY,samples:window.gsap?.globalTimeline.getChildren(true,true,true).filter(a=>a.targets).map(a=>({keys:Object.keys(a.vars).filter(k=>['clipPath','filter','x','y','scale','rotation','rotationX','rotationY','yPercent','xPercent','opacity'].includes(k)),targets:a.targets().filter(e=>e?.tagName).slice(0,2).map(e=>e.className)})).filter(a=>a.keys.length).slice(0,30),masks:[...document.querySelectorAll('[class]')].filter(e=>/mask|line|char|parallax/.test(e.className)).slice(0,12).map(e=>({tag:e.tagName,class:e.className,overflow:getComputedStyle(e).overflow,clip:getComputedStyle(e).clipPath}))})`);
+ const responses=new Map(page.events.filter(e=>e.method==='Network.responseReceived').map(e=>[e.params.requestId,e.params.response]));
+ const transfers=page.events.filter(e=>e.method==='Network.loadingFinished').map(e=>({url:responses.get(e.params.requestId)?.url,bytes:e.params.encodedDataLength})).filter(e=>e.url&&/gsap.*\.js|ScrollTrigger|SplitText|CustomEase/.test(e.url));
+ const result={actions,physicalWheel:first,programmaticScroll:second,transfers,method:'Edge desktop, no throttle, cache disabled for this page. Bytes are observed network transfer, not an npm installation or guaranteed production bundle size.'};
+ fs.writeFileSync('docs/fase-01b/evidencia/era-movimiento.json',JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify({actions,first,secondScrollY:second.scrollY,transfers},null,2));
+ const shot=await page.send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(path.join(os.tmpdir(),'celebremos-era-content-observation.png'),Buffer.from(shot.data,'base64'));
+}finally{await browser.send('Target.closeTarget',{targetId});page.close();browser.close();}

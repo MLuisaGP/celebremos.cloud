@@ -1,0 +1,690 @@
+{
+  "registryVersion": "0.1.0-research",
+  "status": "proposal-only",
+  "loadedByRuntime": false,
+  "techniques": [
+    {
+      "id": "portrait-reveal",
+      "version": "0.1.0-research",
+      "name": "Portrait Reveal",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Portrait Reveal as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "portrait-frame",
+        "portrait-image",
+        "reveal-mask"
+      ],
+      "layers": 3,
+      "candidateTechnologies": [
+        "CSS clip-path",
+        "WAAPI"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "originPreset": {
+            "enum": [
+              "top",
+              "bottom",
+              "center"
+            ]
+          },
+          "maxScale": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1.1
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [
+        "synthetic-portrait-image"
+      ],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "depth-of-field",
+      "version": "0.1.0-research",
+      "name": "Depth of Field",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Depth of Field as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "foreground",
+        "focus-plane",
+        "background"
+      ],
+      "layers": 3,
+      "candidateTechnologies": [
+        "CSS filter",
+        "WAAPI"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "maxBlurPx": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 8
+          },
+          "focusRatio": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [
+        "synthetic-layered-image"
+      ],
+      "performance": {
+        "costClass": "high",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "typography-reveal",
+      "version": "0.1.0-research",
+      "name": "Typography Reveal",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Typography Reveal as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "semantic-text",
+        "visual-segments",
+        "mask"
+      ],
+      "layers": 3,
+      "candidateTechnologies": [
+        "CSS transform",
+        "WAAPI",
+        "SplitText candidate"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "unit": {
+            "enum": [
+              "lines",
+              "words"
+            ]
+          },
+          "staggerPreset": {
+            "enum": [
+              "gentle",
+              "compact"
+            ]
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "image-mask",
+      "version": "0.1.0-research",
+      "name": "Image Mask",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Image Mask as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "image-frame",
+        "image",
+        "mask"
+      ],
+      "layers": 3,
+      "candidateTechnologies": [
+        "CSS clip-path",
+        "SVG",
+        "WAAPI"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "shape": {
+            "enum": [
+              "inset",
+              "circle"
+            ]
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [
+        "synthetic-image"
+      ],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "multilayer-parallax",
+      "version": "0.1.0-research",
+      "name": "Multilayer Parallax",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Multilayer Parallax as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "semantic-plane",
+        "near-layer",
+        "far-layer"
+      ],
+      "layers": 3,
+      "candidateTechnologies": [
+        "CSS transforms",
+        "WAAPI",
+        "ScrollTrigger candidate"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "layerCount": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 3
+          },
+          "maxDisplacementPx": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [
+        "synthetic-layer-assets"
+      ],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "simulated-camera-motion",
+      "version": "0.1.0-research",
+      "name": "Simulated Camera Motion",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Simulated Camera Motion as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "stage",
+        "content-plane",
+        "decoration-plane"
+      ],
+      "layers": 3,
+      "candidateTechnologies": [
+        "CSS transforms",
+        "WAAPI",
+        "GSAP Timeline candidate"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "maxZoom": {
+            "type": "number",
+            "minimum": 1,
+            "maximum": 1.08
+          },
+          "maxPanPx": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 40
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [
+        "synthetic-image"
+      ],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "scene-transition",
+      "version": "0.1.0-research",
+      "name": "Scene Transition",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Scene Transition as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "outgoing-root",
+        "incoming-root"
+      ],
+      "layers": 2,
+      "candidateTechnologies": [
+        "WAAPI",
+        "GSAP Timeline candidate"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "kind": {
+            "enum": [
+              "none",
+              "crossfade"
+            ]
+          },
+          "direction": {
+            "enum": [
+              "forward",
+              "backward"
+            ]
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "environmental-motion",
+      "version": "0.1.0-research",
+      "name": "Environmental Motion",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Environmental Motion as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "decorative-layer"
+      ],
+      "layers": 1,
+      "candidateTechnologies": [
+        "CSS animation",
+        "WAAPI",
+        "Canvas only if measured"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "densityPreset": {
+            "enum": [
+              "low",
+              "medium"
+            ]
+          },
+          "frequencyPreset": {
+            "enum": [
+              "slow"
+            ]
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [
+        "owned-svg-optional"
+      ],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    },
+    {
+      "id": "interactive-opening",
+      "version": "0.1.0-research",
+      "name": "Interactive Opening",
+      "status": "research",
+      "implementationId": null,
+      "visualGoal": "Interactive Opening as an original technical experiment; not a reproduction of ERA.",
+      "domRoles": [
+        "accessible-trigger",
+        "opening-frame",
+        "direct-information"
+      ],
+      "layers": 3,
+      "candidateTechnologies": [
+        "CSS 3D",
+        "WAAPI"
+      ],
+      "parameters": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "intensity": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "durationPreset": {
+            "enum": [
+              "short",
+              "medium"
+            ]
+          },
+          "variant": {
+            "enum": [
+              "envelope-simple"
+            ]
+          },
+          "skipAlways": {
+            "const": true
+          }
+        },
+        "note": "Not accepted as client fields in draft.2; require approved extension to serialize."
+      },
+      "responsive": {
+        "mobilePreset": "reduced",
+        "desktopPreset": "bounded",
+        "recomputeOn": [
+          "font-ready",
+          "resize-observer"
+        ]
+      },
+      "lifecycle": {
+        "cancel": "Abort owned animation work; ignore callbacks from older generations.",
+        "dispose": "Remove owned listeners, observers, timers and animations; preserve module data.",
+        "onSectionDisabled": "Cancel and dispose before removing section; remove scene and navigation targets."
+      },
+      "reducedMotion": {
+        "mode": "static-direct",
+        "content": "Complete semantic content without decorative transforms or audio."
+      },
+      "assetNeeds": [
+        "owned-vector-optional"
+      ],
+      "performance": {
+        "costClass": "medium",
+        "budget": "To be measured in 01B.2, not a benchmark result.",
+        "limit": "Suspend when hidden; bound layers and avoid repeated layout work."
+      },
+      "draft2": {
+        "binding": "Code-owned mapping from registered preset/opening/transition refs.",
+        "targets": "One sectionId may contain multiple adapter-owned moments/layers.",
+        "clientParameterExtensionRequired": true
+      }
+    }
+  ]
+}

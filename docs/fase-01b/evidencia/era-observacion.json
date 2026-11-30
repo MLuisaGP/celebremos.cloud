@@ -1,0 +1,617 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "libraries": {
+    "gsap": "3.15.1",
+    "ScrollTrigger": "3.15.1",
+    "SplitText": "3.15.1",
+    "Observer": "3.15.1",
+    "lenis": "function",
+    "barba": "object",
+    "lottie": "object"
+  },
+  "structure": [
+    {
+      "tag": "DIV",
+      "classes": "preloader theme_on-dark",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "fixed"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_ctn",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "relative"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_t",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_c",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_title-l",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-word",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_logo",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-word",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-word",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_logo_a",
+      "transform": "matrix(0.978148, -0.207912, 0.207912, 0.978148, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "a2 preloader_a a-center",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_title-r",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-word",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-word",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-char",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_b",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_progress",
+      "transform": "none",
+      "clip": "inset(0%)",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_progress_fill",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "clip",
+      "position": "static"
+    },
+    {
+      "tag": "DIV",
+      "classes": "preloader_progress_track",
+      "transform": "matrix(1, 0, 0, 1, 0, 0)",
+      "clip": "none",
+      "overflow": "visible",
+      "position": "static"
+    },
+    {
+      "tag": "SPAN",
+      "classes": "split-line-mask",
+      "transform": "none",
+      "clip": "none",
+      "overflow": "clip",
+      "position": "static"
+    }
+  ],
+  "triggers": [
+    {
+      "trigger": "loc-w",
+      "pin": false,
+      "scrub": true,
+      "start": 6289,
+      "end": 8436
+    },
+    {
+      "trigger": "img-w",
+      "pin": false,
+      "scrub": true,
+      "start": 18464,
+      "end": 20925
+    },
+    {
+      "trigger": "quote-w_bg",
+      "pin": false,
+      "scrub": true,
+      "start": 5389,
+      "end": 6289
+    },
+    {
+      "trigger": "loc-info-w",
+      "pin": false,
+      "scrub": true,
+      "start": 5389,
+      "end": 6289
+    },
+    {
+      "trigger": "amen-slide",
+      "pin": false,
+      "scrub": true,
+      "start": 9291,
+      "end": 10191
+    },
+    {
+      "trigger": "amen-slide",
+      "pin": false,
+      "scrub": true,
+      "start": -900,
+      "end": -900
+    },
+    {
+      "trigger": "amen-slide",
+      "pin": false,
+      "scrub": true,
+      "start": -900,
+      "end": -900
+    },
+    {
+      "trigger": "amen-slide",
+      "pin": false,
+      "scrub": true,
+      "start": -900,
+      "end": -900
+    },
+    {
+      "trigger": "amen-slide",
+      "pin": false,
+      "scrub": true,
+      "start": -900,
+      "end": -900
+    },
+    {
+      "trigger": "flower loc-info",
+      "pin": false,
+      "scrub": true,
+      "start": 5005,
+      "end": 7075
+    },
+    {
+      "trigger": "flower apart-info",
+      "pin": false,
+      "scrub": true,
+      "start": 8303,
+      "end": 10373
+    },
+    {
+      "trigger": "interior-s_l",
+      "pin": false,
+      "scrub": true,
+      "start": 11112,
+      "end": 13539
+    },
+    {
+      "trigger": "flower other",
+      "pin": false,
+      "scrub": true,
+      "start": 16520,
+      "end": 18888
+    },
+    {
+      "trigger": "flower interior",
+      "pin": false,
+      "scrub": true,
+      "start": 11356,
+      "end": 13280
+    },
+    {
+      "trigger": "interior-s_r",
+      "pin": false,
+      "scrub": true,
+      "start": 11327,
+      "end": 13754
+    }
+  ],
+  "resources": {
+    "link": 2,
+    "script": 16,
+    "img": 34,
+    "video": 15,
+    "css": 5,
+    "fetch": 4
+  },
+  "afterWheel": {
+    "scrollY": 0,
+    "rootTransform": "none",
+    "headingRects": [
+      {
+        "classes": "h1 a-center",
+        "top": 43,
+        "clip": "none"
+      },
+      {
+        "classes": "a2",
+        "top": 300,
+        "clip": "none"
+      },
+      {
+        "classes": "l1 a-center",
+        "top": 6486,
+        "clip": "none"
+      },
+      {
+        "classes": "h3 a-center",
+        "top": 6525,
+        "clip": "none"
+      },
+      {
+        "classes": "h1 a-center",
+        "top": 15400,
+        "clip": "none"
+      }
+    ],
+    "videos": [
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      },
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      },
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      },
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      },
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      },
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      },
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      },
+      {
+        "paused": true,
+        "autoplay": false,
+        "muted": true,
+        "readyState": 4
+      }
+    ]
+  },
+  "publicScriptMarkers": [
+    {
+      "url": "https://assets.slater.app/slater/20164.js?v=1.0",
+      "bytes": 113,
+      "markers": []
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "actions": "No unique visible cookie decline",
+  "physicalWheel": {
+    "scrollY": 0,
+    "observers": 0,
+    "timelines": 81
+  },
+  "programmaticScroll": {
+    "scrollY": 5500,
+    "samples": [
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "loc-w_bg"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "img-p"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "img h-auto quote-w_bg_img"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "loc-info-s"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "img-p"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "img-p"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "img-p"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "img-p"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "img-p"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "flower loc-info"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "flower apart-info"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "interior-s_l"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "flower other"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "flower interior"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "interior-s_r"
+        ]
+      },
+      {
+        "keys": [
+          "y"
+        ],
+        "targets": [
+          "hero-s"
+        ]
+      },
+      {
+        "keys": [
+          "y"
+        ],
+        "targets": [
+          "hero-w_bg"
+        ]
+      },
+      {
+        "keys": [
+          "scale"
+        ],
+        "targets": [
+          "hero-w_bg"
+        ]
+      },
+      {
+        "keys": [
+          "opacity",
+          "scale"
+        ],
+        "targets": [
+          "loc-info-s"
+        ]
+      },
+      {
+        "keys": [
+          "x"
+        ],
+        "targets": [
+          "loc-scroll-area_track"
+        ]
+      },
+      {
+        "keys": [
+          "xPercent"
+        ],
+        "targets": [
+          "loc-intro-s_title_line is-1",
+          "loc-intro-s_title_line is-2 mob_a-right"
+        ]
+      },
+      {
+        "keys": [
+          "xPercent"
+        ],
+        "targets": [
+          "flower loc-intro"
+        ]
+      },
+      {
+        "keys": [
+          "yPercent"
+        ],
+        "targets": [
+          "flower loc-path"
+        ]
+      },
+      {
+        "keys": [
+          "clipPath"
+        ],
+        "targets": [
+          "img loc-path"
+        ]
+      },
+      {
+        "keys": [
+          "scale"
+        ],
+        "targets": [
+          "loc-w_bg_img"
+        ]
+      },
+      {
+        "keys": [
+          "scale"
+        ],
+        "targets": [
+          "amen-cms w-dyn-list"
+        ]
+      },
+      {
+        "keys": [
+          "opacity"
+        ],
+        "targets": [
+          "amen-w"
+        ]
+      },
+      {
+        "keys": [
+          "clipPath"
+        ],
+        "targets": [
+          "arch-intro-s_bg_l"
+        ]
+      },
+      {
+        "keys": [
+          "clipPath"
+        ],
+        "targets": [
+          "arch-intro-s_bg_r"
+        ]
+      },
+      {
+        "keys": [
+          "clipPath"
+        ],
+        "targets": [
+          "arch-intro-s_bg_l"
+        ]
+      }
+    ],
+    "masks": [
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      },
+      {
+        "tag": "SPAN",
+        "class": "split-char",
+        "overflow": "visible",
+        "clip": "none"
+      }
+    ]
+  },
+  "transfers": [
+    {
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/CustomEase.min.js",
+      "bytes": 4010
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/ScrollTrigger.min.js",
+      "bytes": 16980
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/gsap.min.js",
+      "bytes": 26536
+    },
+    {
+      "url": "https://cdn.jsdelivr.net/npm/gsap@3.15/dist/SplitText.min.js",
+      "bytes": 3949
+    }
+  ],
+  "method": "Edge desktop, no throttle, cache disabled for this page. Bytes are observed network transfer, not an npm installation or guaranteed production bundle size."
+}
