@@ -1,0 +1,254 @@
+{
+  "schemaVersion": "1.0.0-draft.2",
+  "configId": "technical-experience-01b2",
+  "revision": 1,
+  "event": {
+    "typeId": "wedding",
+    "locale": "es-MX",
+    "timezone": "America/Mexico_City"
+  },
+  "template": {
+    "familyId": "technical-motion",
+    "version": "0.1.0",
+    "registryVersion": "1.0.0-draft.2"
+  },
+  "tokens": {
+    "accent": "#704050",
+    "background": "#FFFAF7",
+    "text": "#382B35",
+    "fontPreset": "system",
+    "spacingScale": "comfortable"
+  },
+  "sections": [
+    {
+      "id": "hero-main",
+      "type": "hero",
+      "variant": "centered",
+      "enabled": true,
+      "contentKey": "hero"
+    },
+    {
+      "id": "program-main",
+      "type": "program",
+      "variant": "timeline",
+      "enabled": true,
+      "contentKey": "program",
+      "moduleId": "event-program"
+    },
+    {
+      "id": "location-main",
+      "type": "location",
+      "variant": "address",
+      "enabled": false,
+      "contentKey": "location",
+      "moduleId": "event-location"
+    },
+    {
+      "id": "rsvp-main",
+      "type": "rsvp",
+      "variant": "inline-form",
+      "enabled": true,
+      "contentKey": "rsvp",
+      "moduleId": "rsvp"
+    }
+  ],
+  "modules": [
+    {
+      "id": "invitation",
+      "version": "0.1.0-proposal",
+      "enabled": true,
+      "options": {}
+    },
+    {
+      "id": "event-program",
+      "version": "0.1.0-proposal",
+      "enabled": true,
+      "options": {}
+    },
+    {
+      "id": "event-location",
+      "version": "0.1.0-proposal",
+      "enabled": false,
+      "options": {}
+    },
+    {
+      "id": "rsvp",
+      "version": "0.1.0-proposal",
+      "enabled": true,
+      "options": {
+        "mode": "open"
+      }
+    }
+  ],
+  "content": {
+    "hero": {
+      "title": "Celebración ficticia de Sol y Río",
+      "hosts": [
+        "Sol Demo",
+        "Río Demo"
+      ],
+      "startsAt": "2027-06-12T17:00:00-06:00",
+      "description": "Ejemplo de diseño con personajes y lugar inventados."
+    },
+    "program": {
+      "items": [
+        {
+          "id": "welcome",
+          "startsAt": "2027-06-12T17:00:00-06:00",
+          "title": "Bienvenida de demostración"
+        },
+        {
+          "id": "celebration",
+          "startsAt": "2027-06-12T18:00:00-06:00",
+          "title": "Celebración de demostración"
+        }
+      ]
+    },
+    "location": {
+      "name": "Jardín Imaginario",
+      "address": "Dirección ficticia, sin ubicación real"
+    },
+    "rsvp": {
+      "title": "Prueba una confirmación simulada",
+      "description": "Esta demo no envía ni guarda respuestas reales."
+    }
+  },
+  "commercialSelection": {
+    "packageId": "pkg_esencial",
+    "addonIds": [],
+    "paymentMode": "deposit"
+  },
+  "assets": {
+    "manifestId": "technical-motion-assets",
+    "version": "0.1.0"
+  },
+  "experience": {
+    "registry": {
+      "id": "experience-core",
+      "version": "1.0.0-draft.2"
+    },
+    "profile": {
+      "id": "immersive",
+      "version": "0.1.0-proposal"
+    },
+    "opening": {
+      "id": "envelope-simple",
+      "version": "0.1.0-proposal",
+      "variantId": "paper",
+      "assetIds": [
+        "lab-portrait"
+      ]
+    },
+    "motionPreset": {
+      "id": "cinematic-controlled",
+      "version": "0.1.0-proposal"
+    },
+    "defaultTransition": {
+      "id": "crossfade",
+      "version": "0.1.0-proposal"
+    },
+    "navigation": {
+      "mode": "scenes",
+      "directAccess": "always",
+      "autoAdvance": {
+        "enabled": true,
+        "start": "explicit",
+        "dwellPreset": {
+          "id": "reading-standard",
+          "version": "0.1.0-proposal"
+        },
+        "resumeAfterInteraction": "explicit"
+      }
+    },
+    "scenes": [
+      {
+        "id": "scene-welcome",
+        "typeId": "section-scene",
+        "version": "0.1.0-proposal",
+        "sectionId": "hero-main",
+        "advance": "timed",
+        "transition": {
+          "id": "crossfade",
+          "version": "0.1.0-proposal"
+        },
+        "assetIds": []
+      },
+      {
+        "id": "scene-program",
+        "typeId": "section-scene",
+        "version": "0.1.0-proposal",
+        "sectionId": "program-main",
+        "advance": "timed",
+        "transition": {
+          "id": "crossfade",
+          "version": "0.1.0-proposal"
+        },
+        "assetIds": []
+      },
+      {
+        "id": "scene-rsvp",
+        "typeId": "module-scene",
+        "version": "0.1.0-proposal",
+        "sectionId": "rsvp-main",
+        "advance": "manual",
+        "transition": {
+          "id": "crossfade",
+          "version": "0.1.0-proposal"
+        },
+        "assetIds": []
+      }
+    ],
+    "audio": {
+      "enabled": true,
+      "musicAssetId": "lab-tone",
+      "initialVolume": 0.25,
+      "initialMuted": true,
+      "sfx": {
+        "enabled": false,
+        "eventPreset": {
+          "id": "ui-soft",
+          "version": "0.1.0-proposal"
+        },
+        "assetId": null
+      }
+    },
+    "accessibility": {
+      "respectReducedMotion": true,
+      "controlsPreset": {
+        "id": "accessible-standard",
+        "version": "0.1.0-proposal"
+      },
+      "announcerPreset": {
+        "id": "polite-scene-changes",
+        "version": "0.1.0-proposal"
+      },
+      "reducedMotion": {
+        "profile": {
+          "id": "essential",
+          "version": "0.1.0-proposal"
+        },
+        "navigationMode": "document",
+        "opening": {
+          "id": "none",
+          "version": "0.1.0-proposal"
+        },
+        "motionPreset": {
+          "id": "none",
+          "version": "0.1.0-proposal"
+        },
+        "transition": {
+          "id": "none",
+          "version": "0.1.0-proposal"
+        },
+        "autoAdvance": false,
+        "audio": false
+      }
+    },
+    "compatibility": {
+      "policy": {
+        "id": "progressive-safe",
+        "version": "0.1.0-proposal"
+      }
+    }
+  }
+}

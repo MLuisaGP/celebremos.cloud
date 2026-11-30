@@ -723,6 +723,155 @@
         "navigationMode": "document"
       },
       "implementationId": "technical-framed"
+    },
+    {
+      "familyId": "technical-motion",
+      "version": "0.1.0",
+      "status": "prototype",
+      "supportedConfigVersions": [
+        "1.0.0-draft.2"
+      ],
+      "moduleRegistryVersion": "1.0.0-draft.2",
+      "experienceRegistry": {
+        "id": "experience-core",
+        "version": "1.0.0-draft.2"
+      },
+      "assetManifest": {
+        "manifestId": "technical-motion-assets",
+        "version": "0.1.0"
+      },
+      "supportedEventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "profiles": [
+        {
+          "id": "immersive",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "scenes",
+            "document"
+          ],
+          "openingIds": [
+            "envelope-simple",
+            "none"
+          ]
+        },
+        {
+          "id": "subtle",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "document"
+          ],
+          "openingIds": [
+            "none"
+          ]
+        },
+        {
+          "id": "essential",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "document"
+          ],
+          "openingIds": [
+            "none"
+          ]
+        }
+      ],
+      "motionPresetIds": [
+        "none",
+        "gentle",
+        "cinematic-controlled"
+      ],
+      "transitionIds": [
+        "none",
+        "crossfade",
+        "page-fold"
+      ],
+      "sections": [
+        {
+          "type": "hero",
+          "variantIds": [
+            "centered"
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "type": "program",
+          "variantIds": [
+            "timeline"
+          ],
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "location",
+          "variantIds": [
+            "address"
+          ],
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "rsvp",
+          "variantIds": [
+            "inline-form"
+          ],
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "moduleVersions": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "event-program",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "event-location",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "rsvp",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "tokens": {
+        "accent": {
+          "type": "hex-color"
+        },
+        "background": {
+          "type": "hex-color"
+        },
+        "text": {
+          "type": "hex-color"
+        },
+        "fontPreset": {
+          "enum": [
+            "system"
+          ]
+        },
+        "spacingScale": {
+          "enum": [
+            "comfortable",
+            "compact"
+          ]
+        }
+      },
+      "deviceTestMatrix": [],
+      "fallback": {
+        "profileId": "essential",
+        "navigationMode": "document"
+      },
+      "implementationId": "technical-neutral"
     }
   ],
   "modules": [
@@ -1432,6 +1581,66 @@
               "integrity": null
             }
           ]
+        }
+      ]
+    },
+    {
+      "manifestId": "technical-motion-assets",
+      "version": "0.1.0",
+      "assets": [
+        {
+          "id": "lab-portrait",
+          "version": "0.1.0",
+          "kind": "image",
+          "metadataStatus": "measured",
+          "rights": {
+            "status": "cleared",
+            "ownerRef": "celebremos-lab-generated",
+            "licenseRef": "original-programmatic-synthetic-01b2",
+            "allowedUses": [
+              "technical-lab"
+            ]
+          },
+          "variants": [
+            {
+              "id": "lab-portrait-v1",
+              "url": "/lab/assets/portrait-v1.svg",
+              "mime": "image/svg+xml",
+              "byteSize": 643,
+              "width": 800,
+              "height": 900,
+              "alpha": false,
+              "integrity": "13378bfbe6382563fccc61fb51952b98ddd609d9c0d9a19ed5113e5004de9c44"
+            }
+          ],
+          "fallbackAssetId": null
+        },
+        {
+          "id": "lab-tone",
+          "version": "0.1.0",
+          "kind": "audio",
+          "metadataStatus": "measured",
+          "rights": {
+            "status": "cleared",
+            "ownerRef": "celebremos-lab-generated",
+            "licenseRef": "original-programmatic-synthetic-01b2",
+            "allowedUses": [
+              "technical-lab"
+            ]
+          },
+          "variants": [
+            {
+              "id": "lab-tone-v1",
+              "url": "/lab/assets/tone-v1.wav",
+              "mime": "audio/wav",
+              "byteSize": 64044,
+              "width": null,
+              "height": null,
+              "alpha": false,
+              "integrity": "dc5b39441145e5c1e0aeee1bc1b6cc30989a8565685bf38f41483ef727c9b3b1"
+            }
+          ],
+          "fallbackAssetId": null
         }
       ]
     }

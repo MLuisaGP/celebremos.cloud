@@ -1,0 +1,60 @@
+{
+  "manifestId": "technical-motion-assets",
+  "version": "0.1.0",
+  "assets": [
+    {
+      "id": "lab-portrait",
+      "version": "0.1.0",
+      "kind": "image",
+      "metadataStatus": "measured",
+      "rights": {
+        "status": "cleared",
+        "ownerRef": "celebremos-lab-generated",
+        "licenseRef": "original-programmatic-synthetic-01b2",
+        "allowedUses": [
+          "technical-lab"
+        ]
+      },
+      "variants": [
+        {
+          "id": "lab-portrait-v1",
+          "url": "/lab/assets/portrait-v1.svg",
+          "mime": "image/svg+xml",
+          "byteSize": 643,
+          "width": 800,
+          "height": 900,
+          "alpha": false,
+          "integrity": "13378bfbe6382563fccc61fb51952b98ddd609d9c0d9a19ed5113e5004de9c44"
+        }
+      ],
+      "fallbackAssetId": null
+    },
+    {
+      "id": "lab-tone",
+      "version": "0.1.0",
+      "kind": "audio",
+      "metadataStatus": "measured",
+      "rights": {
+        "status": "cleared",
+        "ownerRef": "celebremos-lab-generated",
+        "licenseRef": "original-programmatic-synthetic-01b2",
+        "allowedUses": [
+          "technical-lab"
+        ]
+      },
+      "variants": [
+        {
+          "id": "lab-tone-v1",
+          "url": "/lab/assets/tone-v1.wav",
+          "mime": "audio/wav",
+          "byteSize": 64044,
+          "width": null,
+          "height": null,
+          "alpha": false,
+          "integrity": "dc5b39441145e5c1e0aeee1bc1b6cc30989a8565685bf38f41483ef727c9b3b1"
+        }
+      ],
+      "fallbackAssetId": null
+    }
+  ]
+}

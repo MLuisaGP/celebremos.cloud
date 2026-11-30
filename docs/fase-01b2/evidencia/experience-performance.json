@@ -1,0 +1,35 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "cases": [
+    {
+      "limited": false,
+      "initMs": 9.799999713897705,
+      "bytes": 645399,
+      "audioRequests": 0,
+      "frames": [],
+      "afterDestroy": {
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "raf": 0,
+        "animations": 0,
+        "audio": 0
+      }
+    },
+    {
+      "limited": true,
+      "initMs": 22.5,
+      "bytes": 645399,
+      "audioRequests": 0,
+      "frames": [],
+      "afterDestroy": {
+        "listeners": 0,
+        "observers": 0,
+        "timers": 0,
+        "raf": 0,
+        "animations": 0,
+        "audio": 0
+      }
+    }
+  ]
+}

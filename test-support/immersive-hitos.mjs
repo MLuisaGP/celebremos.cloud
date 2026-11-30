@@ -1,0 +1,25 @@
+﻿import fs from 'node:fs';import assert from 'node:assert/strict';import {browserPage} from './cdp-client.mjs';
+const{page,browser,targetId}=await browserPage();const results=[];const check=(name,value)=>{results.push({name,passed:!!value});assert.ok(value,name);};
+try{
+ await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});await page.navigate('http://localhost:5173/lab/experience/');
+ await page.evaluate('document.getElementById("opening").scrollIntoView();__experienceLab.controller.clearPause("offscreen");__experienceLab.controller.open();__experienceLab.controller.pause("user");for(const h of __experienceLab.controller.handles.values())h.seek(.5)');
+ let shot=await page.send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('docs/fase-01b2/evidencia/opening-half.png',Buffer.from(shot.data,'base64'));
+ await page.evaluate('__experienceLab.controller.skipOpening();__experienceLab.controller.clearPause("user");__experienceLab.controller.clearPause("offscreen");document.getElementById("invitation").scrollIntoView();for(const h of __experienceLab.controller.handles.values())h.seek(.5)');
+ shot=await page.send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('docs/fase-01b2/evidencia/portrait-half.png',Buffer.from(shot.data,'base64'));
+ await page.evaluate('__experienceLab.controller.pause("hidden-test")');check('suspension-zero-raf-timers',await page.evaluate('__experienceLab.metrics.counters.raf===0&&__experienceLab.metrics.counters.timers===0'));
+ await page.evaluate('document.getElementById("direct").click()');check('direct-focus',await page.evaluate('document.activeElement.matches("h1,h2")'));
+ await page.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await page.navigate('http://localhost:5173/lab/experience/');check('reduced-on-initialization',await page.evaluate('__experienceLab.controller.state.phase==="direct"&&__experienceLab.metrics.counters.animations===0'));
+ await page.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});await page.navigate('http://localhost:5173/lab/motion/');
+ await page.evaluate('document.getElementById("scroll-probe").scrollIntoView();document.getElementById("scroll-enabled").click()');check('scroll-seek-bounded',await page.evaluate('__motionLab.scrollHandle.progress>=0&&__motionLab.scrollHandle.progress<=1&&__motionLab.metrics.counters.raf===0'));
+ await page.evaluate('document.getElementById("scroll-enabled").click();document.getElementById("technique-root").scrollIntoView();document.getElementById("technique").value="portrait";document.getElementById("technique").dispatchEvent(new Event("change"));__motionLab.handle.seek(.35)');
+ shot=await page.send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('docs/fase-01b2/evidencia/motion-portrait-35.png',Buffer.from(shot.data,'base64'));
+ // Real viewport recording: CDP screenshot frames feed a hidden canvas MediaRecorder. No third-party encoder.
+ const canRecord=await page.evaluate('typeof MediaRecorder!=="undefined" && MediaRecorder.isTypeSupported("video/webm;codecs=vp8")');
+ if(canRecord){
+  await page.evaluate(`(()=>{const canvas=document.createElement('canvas');canvas.width=innerWidth;canvas.height=innerHeight;const stream=canvas.captureStream(10);const chunks=[];const recorder=new MediaRecorder(stream,{mimeType:'video/webm;codecs=vp8',videoBitsPerSecond:900000});const done=new Promise(resolve=>{recorder.onstop=()=>resolve();});recorder.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};recorder.start();window.__recording={canvas,stream,chunks,recorder,done};__motionLab.handle.prepare();__motionLab.handle.play();})()`);
+  for(let i=0;i<24;i++){const frame=await page.send('Page.captureScreenshot',{format:'jpeg',quality:75});await page.evaluate(`new Promise((resolve,reject)=>{const image=new Image();image.onload=()=>{__recording.canvas.getContext('2d').drawImage(image,0,0);resolve(true);};image.onerror=reject;image.src='data:image/jpeg;base64,${frame.data}';})`);await new Promise(r=>setTimeout(r,100));}
+  const data=await page.evaluate(`(async()=>{const record=__recording;record.recorder.stop();await record.done;record.stream.getTracks().forEach(track=>track.stop());const blob=new Blob(record.chunks,{type:'video/webm'});const result=await new Promise(resolve=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result.split(',')[1]);reader.readAsDataURL(blob);});delete window.__recording;return result;})()`);
+  fs.writeFileSync('docs/fase-01b2/evidencia/motion-portrait-recording.webm',Buffer.from(data,'base64'));
+ }
+ fs.writeFileSync('docs/fase-01b2/evidencia/additional-browser.json',JSON.stringify({results,recording:canRecord?'CDP viewport frames ~10fps encoded with existing browser VP8 MediaRecorder; capture overhead; not performance benchmark':'MediaRecorder unavailable'},null,2)+'\n');console.log({results,canRecord});
+}finally{await browser.send('Target.closeTarget',{targetId});page.close();browser.close();}

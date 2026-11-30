@@ -1,0 +1,29 @@
+{
+  "commercialArtifacts": [
+    {
+      "path": "assets\\components-DMgM-MQ5.css",
+      "equal": true
+    },
+    {
+      "path": "assets\\components-DwwTmW3z.js",
+      "equal": true
+    },
+    {
+      "path": "assets\\gracias-BwRuti5I.js",
+      "equal": true
+    },
+    {
+      "path": "assets\\main-BXbzSmZ3.js",
+      "equal": true
+    },
+    {
+      "path": "gracias.html",
+      "equal": true
+    },
+    {
+      "path": "index.html",
+      "equal": true
+    }
+  ],
+  "labsInDist": false
+}

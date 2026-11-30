@@ -1,0 +1,20 @@
+﻿## yesi...origin/yesi
+ M .gitignore
+ M public/assets/logo.svg
+ M shared/experience/registries.json
+ M vite.config.js
+?? .htaccess
+?? README.md
+?? docs/fase-00/
+?? docs/fase-01b2/
+?? fixtures/experience/immersive-motion.json
+?? lab/assets/
+?? lab/experience/
+?? lab/immersive.css
+?? lab/motion/
+?? scripts/
+?? src/experience/immersive/
+?? test-support/immersive-hitos.mjs
+?? test-support/immersive-performance.mjs
+?? test-support/immersive-review.mjs
+?? tests/experience-immersive.test.js

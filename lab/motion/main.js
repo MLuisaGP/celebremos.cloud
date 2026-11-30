@@ -1,0 +1,22 @@
+﻿import '../immersive.css';
+import {createNativeMotion} from '../../src/experience/immersive/native-motion.js';
+import {createMetrics,listen} from '../../src/experience/immersive/metrics.js';
+import {createComposition} from '../../src/experience/immersive/compositions.js';
+if(!import.meta.env.DEV)throw new Error('Local labs only');
+const get=id=>document.getElementById(id),query=matchMedia('(prefers-reduced-motion: reduce)');
+let metrics,handle,scrollHandle,cleanups=[],disposed=true,wanted=false,offscreen=false;
+function bind(target,type,fn,options){cleanups.push(listen(target,type,fn,metrics,options));}
+function build(){handle?.dispose();const kind=get('technique').value;const art=createComposition(document,kind);get('technique-root').replaceChildren(art.element);handle=createNativeMotion({kind,targets:art.targets,metrics,reduced:query.matches,limited:()=>matchMedia('(max-width:600px)').matches,onProgress:p=>{get('seek').value=p;},onFinish:()=>{wanted=false;get('status').textContent='Finalizado';},onError:error=>get('status').textContent='Fallback estático: '+error});handle.prepare();if(query.matches)handle.cancel();}
+function scroll(){if(disposed)return;if(!get('scroll-enabled').checked||query.matches||document.hidden){scrollHandle.cancel();return;}const rect=get('scroll-probe').getBoundingClientRect();if(rect.bottom<0||rect.top>innerHeight)return;const p=Math.max(0,Math.min(1,(innerHeight-rect.top)/(innerHeight+rect.height)));scrollHandle.seek(p);}
+function mount(){if(!disposed)destroy();disposed=false;metrics=createMetrics();wanted=false;build();const art=createComposition(document,'portrait');get('scroll-art').replaceChildren(art.element);scrollHandle=createNativeMotion({kind:'portrait',targets:art.targets,metrics,reduced:query.matches});scrollHandle.prepare();scrollHandle.cancel();
+ bind(get('play'),'click',()=>{if(query.matches)return;wanted=true;if(!offscreen&&!document.hidden)handle.play();get('status').textContent=offscreen?'Esperando visibilidad':'Reproduciendo';});bind(get('pause'),'click',()=>{if(handle.state==='paused'){wanted=true;handle.resume();}else{wanted=false;handle.pause();}get('status').textContent=handle.state;});bind(get('restart'),'click',()=>{if(query.matches)return;handle.cancel();handle.prepare();wanted=true;handle.play();});bind(get('cancel'),'click',()=>{wanted=false;handle.cancel();get('status').textContent='Cancelado: imagen completa';});bind(get('seek'),'input',event=>{wanted=false;handle.seek(Number(event.target.value));});bind(get('technique'),'change',()=>{wanted=false;build();});
+ bind(query,'change',()=>{wanted=false;handle.cancel();scrollHandle.cancel();get('status').textContent=query.matches?'Movimiento reducido: composición completa':'Movimiento disponible; iniciar explícitamente';});
+ bind(document,'visibilitychange',()=>{if(document.hidden){handle.pause();scrollHandle.cancel();}else if(wanted&&!offscreen)(handle.state==='prepared'?handle.play():handle.resume());});
+ bind(window,'scroll',scroll,{passive:true});bind(get('scroll-enabled'),'change',scroll);bind(window,'pagehide',event=>{if(event.persisted)handle.pause();else destroy();});bind(window,'pageshow',event=>{if(event.persisted&&wanted&&!offscreen)handle.resume();});
+ const io=new IntersectionObserver(entries=>{offscreen=!entries[0].isIntersecting;if(offscreen)handle.pause();else if(wanted&&!document.hidden)(handle.state==='prepared'?handle.play():handle.resume());});io.observe(get('technique-root'));metrics.add('observers');cleanups.push(()=>{io.disconnect();metrics.add('observers',-1);});
+ let width=get('technique-root').clientWidth;const resize=new ResizeObserver(()=>{const next=get('technique-root').clientWidth;if(next!==width){width=next;handle.refresh();scroll();}});resize.observe(get('technique-root'));metrics.add('observers');cleanups.push(()=>{resize.disconnect();metrics.add('observers',-1);});
+ bind(get('stats'),'click',()=>get('diagnostics').textContent=JSON.stringify(metrics.snapshot(),null,2));
+ window.__motionLab={get handle(){return handle;},get scrollHandle(){return scrollHandle;},get metrics(){return metrics;},destroy,mount};
+}
+function destroy(){if(disposed)return;disposed=true;handle?.dispose();scrollHandle?.dispose();cleanups.splice(0).forEach(fn=>fn());get('technique-root').replaceChildren();get('scroll-art').replaceChildren();get('diagnostics').textContent=JSON.stringify(metrics.snapshot(),null,2);}
+get('destroy').addEventListener('click',destroy);get('mount').addEventListener('click',mount);mount();

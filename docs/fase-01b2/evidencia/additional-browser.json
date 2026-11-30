@@ -1,0 +1,21 @@
+{
+  "results": [
+    {
+      "name": "suspension-zero-raf-timers",
+      "passed": true
+    },
+    {
+      "name": "direct-focus",
+      "passed": true
+    },
+    {
+      "name": "reduced-on-initialization",
+      "passed": true
+    },
+    {
+      "name": "scroll-seek-bounded",
+      "passed": true
+    }
+  ],
+  "recording": "CDP viewport frames ~10fps encoded with existing browser VP8 MediaRecorder; capture overhead; not performance benchmark"
+}

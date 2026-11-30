@@ -1,0 +1,44 @@
+﻿import fs from 'node:fs';import assert from 'node:assert/strict';import {browserPage} from './cdp-client.mjs';
+const {page,browser,targetId,version}=await browserPage();const results=[];
+const check=(name,value)=>{results.push({name,passed:!!value});assert.ok(value,name);};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+try{
+ await page.send('Emulation.setDeviceMetricsOverride',{width:1440,height:1000,deviceScaleFactor:1,mobile:false});
+ await page.navigate('http://localhost:5173/lab/experience/');
+ const run=expression=>page.evaluate(expression);
+ console.log('initial',await run('__experienceLab.controller.snapshot()'));
+ await run('document.getElementById("open").click()');await wait(150);
+ await run('__experienceLab.controller.pause("user");__experienceLab.controller.pause("hidden-test")');
+ check('pause-opening',await run('__experienceLab.controller.state.resumePhase==="opening"'));
+ await run('__experienceLab.controller.resume()');check('independent-pauses',await run('__experienceLab.controller.state.phase==="paused"'));
+ await run('__experienceLab.controller.clearPause("hidden-test")');await wait(1400);
+ check('opening-completes',await run('__experienceLab.controller.state.phase==="touring"'));
+ await run('__experienceLab.controller.showInfo()');check('direct-info',await run('[...document.querySelectorAll("#invitation section")].every(e=>!e.hidden)'));
+ await run('const input=document.querySelector("input[name=demo-name]");input.value="Visitante ficticio";input.dispatchEvent(new Event("input",{bubbles:true}));document.getElementById("profile").value="essential";document.getElementById("profile").dispatchEvent(new Event("change"))');
+ check('profile-preserves-form',await run('document.querySelector("input[name=demo-name]").value==="Visitante ficticio"'));
+ await run('document.getElementById("profile").value="immersive";document.getElementById("profile").dispatchEvent(new Event("change"));__experienceLab.controller.repeat();__experienceLab.controller.skipOpening();__experienceLab.controller.navigate(2)');
+ await run('document.querySelector("input[name=demo-name]").focus()');check('rsvp-pauses',await run('__experienceLab.controller.interactions.size===1&&__experienceLab.metrics.counters.timers===0'));
+ await run('document.getElementById("direct").click()');check('direct-during-interaction',await run('__experienceLab.controller.state.phase==="direct"'));
+ await run('document.getElementById("location").click()');check('derived-location',await run('__experienceLab.controller.plan.scenes.some(s=>s.sectionId==="location-main")'));
+ await run('document.getElementById("location").click()');check('remove-location',await run('!__experienceLab.controller.plan.scenes.some(s=>s.sectionId==="location-main")'));
+ await page.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await wait(200);
+ check('dynamic-reduced',await run('__experienceLab.controller.state.preferences.reduced&&__experienceLab.metrics.counters.animations===0'));
+ await page.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'no-preference'}]});
+ check('no-audio-before-consent',!page.events.some(e=>e.method==='Network.requestWillBeSent'&&e.params.request.url.endsWith('tone-v1.wav')));
+ await run('for(const reason of [...__experienceLab.controller.state.pauseReasons])__experienceLab.controller.clearPause(reason);document.getElementById("sound").click()');await wait(300);check('audio-consent-loads',page.events.some(e=>e.method==='Network.requestWillBeSent'&&e.params.request.url.endsWith('tone-v1.wav')));
+ await run('document.getElementById("mute").click()');check('mute',await run('__experienceLab.controller.audio.snapshot().muted'));
+ for(const width of [360,390,768,1024,1440]){await page.send('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:width<768});await run('__experienceLab.controller.showInfo()');await wait(150);check('responsive-'+width,await run('document.documentElement.scrollWidth<=innerWidth'));const shot=await page.send('Page.captureScreenshot',{format:'png'});fs.writeFileSync(`docs/fase-01b2/evidencia/experience-${width}.png`,Buffer.from(shot.data,'base64'));}
+ const cycle=await run(`(()=>{const out=[];for(let i=0;i<20;i++){__experienceLab.destroy();out.push({...__experienceLab.metrics.counters});__experienceLab.mount();}__experienceLab.destroy();out.push({...__experienceLab.metrics.counters});return out;})()`);
+ check('20-experience-cycles-zero',cycle.every(c=>Object.values(c).every(v=>v===0)));
+ await page.navigate('http://localhost:5173/lab/motion/');
+ await run('document.getElementById("play").click()');await wait(150);await run('document.getElementById("pause").click()');check('motion-paused',await run('__motionLab.handle.state==="paused"'));
+ await run('document.getElementById("cancel").click()');check('cancel-full-image',await run('__motionLab.metrics.counters.animations===0&&__motionLab.metrics.counters.raf===0'));
+ await run('document.getElementById("technique").value="depth";document.getElementById("technique").dispatchEvent(new Event("change"));document.getElementById("play").click()');await wait(250);
+ await page.send('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await wait(250);check('resize-motion-no-duplication',await run('__motionLab.metrics.counters.animations<=3'));
+ const shot=await page.send('Page.captureScreenshot',{format:'png'});fs.writeFileSync('docs/fase-01b2/evidencia/depth-390.png',Buffer.from(shot.data,'base64'));
+ await page.send('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});await wait(100);check('motion-reduced-cleans',await run('__motionLab.metrics.counters.animations===0&&__motionLab.metrics.counters.raf===0'));
+ const motionCycles=await run('(()=>{const out=[];for(let i=0;i<20;i++){__motionLab.destroy();out.push({...__motionLab.metrics.counters});__motionLab.mount();}__motionLab.destroy();out.push({...__motionLab.metrics.counters});return out;})()');check('20-motion-cycles-zero',motionCycles.every(c=>Object.values(c).every(v=>v===0)));
+ const errors=page.events.filter(e=>e.method==='Runtime.exceptionThrown');check('no-uncaught-errors',errors.length===0);
+ const external=page.events.filter(e=>e.method==='Network.requestWillBeSent').map(e=>e.params.request.url).filter(u=>!u.startsWith('http://localhost:5173/')&&!u.startsWith('data:'));check('no-external-requests',external.length===0);
+ fs.writeFileSync('docs/fase-01b2/evidencia/browser.json',JSON.stringify({browser:version.Browser,results,cycle,motionCycles,errors,external},null,2)+'\n');console.log(results);
+}finally{await browser.send('Target.closeTarget',{targetId});page.close();browser.close();}
