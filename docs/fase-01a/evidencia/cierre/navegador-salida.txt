@@ -1,0 +1,93 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "results": [
+    {
+      "name": "viewport-360-sin-overflow",
+      "passed": true
+    },
+    {
+      "name": "viewport-360-secciones",
+      "passed": true
+    },
+    {
+      "name": "viewport-390-sin-overflow",
+      "passed": true
+    },
+    {
+      "name": "viewport-390-secciones",
+      "passed": true
+    },
+    {
+      "name": "viewport-768-sin-overflow",
+      "passed": true
+    },
+    {
+      "name": "viewport-768-secciones",
+      "passed": true
+    },
+    {
+      "name": "viewport-1024-sin-overflow",
+      "passed": true
+    },
+    {
+      "name": "viewport-1024-secciones",
+      "passed": true
+    },
+    {
+      "name": "viewport-1440-sin-overflow",
+      "passed": true
+    },
+    {
+      "name": "viewport-1440-secciones",
+      "passed": true
+    },
+    {
+      "name": "teclado-tab-a-control",
+      "passed": true
+    },
+    {
+      "name": "representacion-mantiene-formulario",
+      "passed": true
+    },
+    {
+      "name": "desactivar-quita-formulario-y-preserva-foco-control",
+      "passed": true
+    },
+    {
+      "name": "reactivar-mantiene-datos",
+      "passed": true
+    },
+    {
+      "name": "reconstruccion-restaura-foco-y-estado",
+      "passed": true
+    },
+    {
+      "name": "retirar-seccion-restaura-foco",
+      "passed": true
+    },
+    {
+      "name": "20-ciclos-un-submit-sin-nodos-huerfanos",
+      "passed": true
+    },
+    {
+      "name": "history-back",
+      "passed": true
+    },
+    {
+      "name": "history-forward",
+      "passed": true
+    },
+    {
+      "name": "persisted-pageshow-preserva-formulario",
+      "passed": true
+    },
+    {
+      "name": "sin-red-externa",
+      "passed": true
+    },
+    {
+      "name": "sin-errores-consola",
+      "passed": true
+    }
+  ]
+}

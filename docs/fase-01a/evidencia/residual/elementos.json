@@ -1,0 +1,219 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "rows": [
+    {
+      "port": 5174,
+      "regions": [
+        {
+          "point": {
+            "y": 150,
+            "x": 312
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 150,
+            "x": 369
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 152,
+            "x": 173
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 152,
+            "x": 227
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 249,
+            "x": 409
+          },
+          "tag": "SPAN",
+          "classes": "word",
+          "rect": {
+            "x": 110,
+            "y": 188.78125,
+            "width": 495.96875,
+            "height": 132.953125
+          },
+          "font": "800 116.64px / 123.638px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "-7.5816px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 835,
+            "x": 1239
+          },
+          "tag": "SPAN",
+          "classes": "",
+          "rect": {
+            "x": 1121.65625,
+            "y": 828.21875,
+            "width": 208.34375,
+            "height": 13
+          },
+          "font": "600 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "0.88px",
+          "transform": "none"
+        }
+      ]
+    },
+    {
+      "port": 5173,
+      "regions": [
+        {
+          "point": {
+            "y": 150,
+            "x": 312
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 150,
+            "x": 369
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 152,
+            "x": 173
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 152,
+            "x": 227
+          },
+          "tag": "DIV",
+          "classes": "kicker",
+          "rect": {
+            "x": 110,
+            "y": 147.78125,
+            "width": 702.09375,
+            "height": 13
+          },
+          "font": "700 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "2.09px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 249,
+            "x": 409
+          },
+          "tag": "SPAN",
+          "classes": "word",
+          "rect": {
+            "x": 110,
+            "y": 188.78125,
+            "width": 495.96875,
+            "height": 132.953125
+          },
+          "font": "800 116.64px / 123.638px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "-7.5816px",
+          "transform": "none"
+        },
+        {
+          "point": {
+            "y": 835,
+            "x": 1239
+          },
+          "tag": "SPAN",
+          "classes": "",
+          "rect": {
+            "x": 1121.65625,
+            "y": 828.21875,
+            "width": 208.34375,
+            "height": 13
+          },
+          "font": "600 11px \"Plus Jakarta Sans\", \"Segoe UI\", Arial, sans-serif",
+          "spacing": "0.88px",
+          "transform": "none"
+        }
+      ]
+    }
+  ]
+}

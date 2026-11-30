@@ -1,0 +1,33 @@
+﻿## yesi...origin/yesi
+ M .gitignore
+ M docs/fase-01a/README.md
+ M lab/index.html
+ M lab/main.js
+ M package.json
+ M public/assets/logo.svg
+ M shared/experience/plan.js
+ M shared/experience/registries.json
+ M shared/experience/schema-validator.js
+ M shared/experience/validation.js
+ M src/experience/renderer.js
+ M src/experience/runtime.css
+ M test-support/experience-dom.js
+ M tests/experience-core.test.js
+ M tests/experience-renderer.test.js
+ M vite.config.js
+?? .htaccess
+?? README.md
+?? docs/fase-00/
+?? docs/fase-01a/04-cierre-revision.md
+?? docs/fase-01a/evidencia/cierre/
+?? docs/fase-01b/
+?? scripts/
+?? shared/experience/scene-coverage.js
+?? src/experience/section-views.js
+?? test-support/browser-review.mjs
+?? test-support/cdp-client.mjs
+?? test-support/commercial-review.mjs
+?? test-support/history-review.mjs
+?? test-support/research-invitation.mjs
+?? test-support/research-motion.mjs
+?? test-support/research-reference.mjs

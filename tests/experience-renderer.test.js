@@ -34,3 +34,10 @@ test('01A: runtime y laboratorio no importan main, CSS comercial, APIs ni librer
 test('01A DOM double: raíz estable por sectionId prepara adaptadores de momentos sin clonación',()=>{
  const {renderer,c}=setup();const root=renderer.getSectionRoot('hero-main');c.tokens.accent='#123456';renderer.update(c);assert.equal(renderer.getSectionRoot('hero-main'),root);assert.equal(renderer.getSectionRoot('unknown'),null);renderer.destroy();assert.equal(renderer.getSectionRoot('hero-main'),null);
 });
+test('cierre 01A DOM: dos representaciones comparten datos, servicio y estado, con foco restituido',()=>{
+ const doc=documentDouble(),root=doc.createElement('div'),c=fixture();let submits=0;const renderer=createRenderer(root,{onSimulatedSubmit:()=>submits++});renderer.mount(c);
+ const input=root.querySelector('input');input.value='Estado ficticio';input.dispatch('input');input.focus();
+ c.template.familyId='technical-framed';for(const s of c.sections)s.variant='framed';assert.equal(renderer.update(c).ok,true);
+ assert.equal(root.querySelector('input').value,'Estado ficticio');assert.equal(doc.activeElement,root.querySelector('input'));assert.equal(doc.handlers.size,3);root.querySelector('form').dispatch('submit');assert.equal(submits,1);
+ assert.deepEqual(renderer.getSnapshot().content,c.content);renderer.destroy();assert.equal(doc.handlers.size,0);
+});

@@ -1,0 +1,294 @@
+
+> celebremos-cloud@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: 01A: acepta essential sin ejecutar narrativa
+ok 1 - 01A: acepta essential sin ejecutar narrativa
+  ---
+  duration_ms: 41.7666
+  ...
+# Subtest: 01A: acepta subtle sin ejecutar narrativa
+ok 2 - 01A: acepta subtle sin ejecutar narrativa
+  ---
+  duration_ms: 4.4574
+  ...
+# Subtest: 01A: acepta immersive sin ejecutar narrativa
+ok 3 - 01A: acepta immersive sin ejecutar narrativa
+  ---
+  duration_ms: 4.9472
+  ...
+# Subtest: 01A: schema compartido y validador JS rechazan la misma matriz estructural
+ok 4 - 01A: schema compartido y validador JS rechazan la misma matriz estructural
+  ---
+  duration_ms: 26.6868
+  ...
+# Subtest: 01A: enum, const, anyOf, Unicode, límites, required y additionalProperties del intérprete
+ok 5 - 01A: enum, const, anyOf, Unicode, límites, required y additionalProperties del intérprete
+  ---
+  duration_ms: 0.6693
+  ...
+# Subtest: 01A: rechaza claves peligrosas, funciones, ciclos, tamaños y profundidad
+ok 6 - 01A: rechaza claves peligrosas, funciones, ciclos, tamaños y profundidad
+  ---
+  duration_ms: 4.9296
+  ...
+# Subtest: 01A: rechaza permisos falsos incluso anidados y producción con grants del cliente
+ok 7 - 01A: rechaza permisos falsos incluso anidados y producción con grants del cliente
+  ---
+  duration_ms: 9.7137
+  ...
+# Subtest: 01A: detecta dependencias faltantes y ciclo aunque esté en un nodo inactivo
+ok 8 - 01A: detecta dependencias faltantes y ciclo aunque esté en un nodo inactivo
+  ---
+  duration_ms: 8.1502
+  ...
+# Subtest: 01A: bloquea operaciones dependientes sin cambios parciales
+ok 9 - 01A: bloquea operaciones dependientes sin cambios parciales
+  ---
+  duration_ms: 5.6676
+  ...
+# Subtest: 01A: desactivar/reactivar conserva contenido, comercio y referencias autorales
+ok 10 - 01A: desactivar/reactivar conserva contenido, comercio y referencias autorales
+  ---
+  duration_ms: 12.1501
+  ...
+# Subtest: 01A: rechaza payload externo con módulo off y sección on
+ok 11 - 01A: rechaza payload externo con módulo off y sección on
+  ---
+  duration_ms: 3.3162
+  ...
+# Subtest: 01A: activar sin dependencia no cambia entrada ni activa funciones silenciosamente
+ok 12 - 01A: activar sin dependencia no cambia entrada ni activa funciones silenciosamente
+  ---
+  duration_ms: 4.0157
+  ...
+# Subtest: 01A: IDs, versiones, tipos, opciones y compatibilidades se validan
+ok 13 - 01A: IDs, versiones, tipos, opciones y compatibilidades se validan
+  ---
+  duration_ms: 22.9167
+  ...
+# Subtest: 01A: referencias, fechas reales y offsets coherentes
+ok 14 - 01A: referencias, fechas reales y offsets coherentes
+  ---
+  duration_ms: 10.7069
+  ...
+# Subtest: 01A: escenas inexistentes, duplicadas o interactivas con auto se rechazan
+ok 15 - 01A: escenas inexistentes, duplicadas o interactivas con auto se rechazan
+  ---
+  duration_ms: 8.0085
+  ...
+# Subtest: 01A: normalización/digest deterministas, sin mutación ni datos de sesión
+ok 16 - 01A: normalización/digest deterministas, sin mutación ni datos de sesión
+  ---
+  duration_ms: 20.8992
+  ...
+# Subtest: 01A: migración explícita conserva datos y original, usa essential sin audio
+ok 17 - 01A: migración explícita conserva datos y original, usa essential sin audio
+  ---
+  duration_ms: 9.4778
+  ...
+# Subtest: 01A: recursos de sección deshabilitada no pertenecen al plan efectivo
+ok 18 - 01A: recursos de sección deshabilitada no pertenecen al plan efectivo
+  ---
+  duration_ms: 6.916
+  ...
+# Subtest: 01A: Editorial y direcciones artísticas no se confunden con implementación
+ok 19 - 01A: Editorial y direcciones artísticas no se confunden con implementación
+  ---
+  duration_ms: 2.569
+  ...
+# Subtest: 01A: manifiestos incompatibles y fallbacks cíclicos se rechazan
+ok 20 - 01A: manifiestos incompatibles y fallbacks cíclicos se rechazan
+  ---
+  duration_ms: 5.1066
+  ...
+# Subtest: 01A: contenido inválido profundamente no hace lanzar al validador
+ok 21 - 01A: contenido inválido profundamente no hace lanzar al validador
+  ---
+  duration_ms: 13.3767
+  ...
+# Subtest: 01A: JSON con getters, valores ocultos y propiedades extra de array se rechaza
+ok 22 - 01A: JSON con getters, valores ocultos y propiedades extra de array se rechaza
+  ---
+  duration_ms: 3.3372
+  ...
+# Subtest: cierre 01A: schemas cerrados no aceptan propiedades heredadas
+ok 23 - cierre 01A: schemas cerrados no aceptan propiedades heredadas
+  ---
+  duration_ms: 16.8677
+  ...
+# Subtest: cierre 01A: activar location completa cobertura sin modificar escenas autorales
+ok 24 - cierre 01A: activar location completa cobertura sin modificar escenas autorales
+  ---
+  duration_ms: 11.5926
+  ...
+# Subtest: cierre 01A: documento informativo y secciones sin escena siguen accesibles
+ok 25 - cierre 01A: documento informativo y secciones sin escena siguen accesibles
+  ---
+  duration_ms: 9.8294
+  ...
+# Subtest: cierre 01A: borrador incompleto difiere de preview y publicación
+ok 26 - cierre 01A: borrador incompleto difiere de preview y publicación
+  ---
+  duration_ms: 12.7318
+  ...
+# Subtest: cierre 01A: preview técnico no implica publicación ni permisos
+ok 27 - cierre 01A: preview técnico no implica publicación ni permisos
+  ---
+  duration_ms: 11.113
+  ...
+# Subtest: cierre 01A: módulos con vista seleccionada no quedan inaccesibles en preview
+ok 28 - cierre 01A: módulos con vista seleccionada no quedan inaccesibles en preview
+  ---
+  duration_ms: 4.0704
+  ...
+# Subtest: 01A DOM double: monta solo habilitadas; contenido malicioso siempre es texto
+ok 29 - 01A DOM double: monta solo habilitadas; contenido malicioso siempre es texto
+  ---
+  duration_ms: 41.6727
+  ...
+# Subtest: 01A DOM double: 20 ciclos update/toggle/destroy sin listeners acumulados
+ok 30 - 01A DOM double: 20 ciclos update/toggle/destroy sin listeners acumulados
+  ---
+  duration_ms: 402.4033
+  ...
+# Subtest: 01A DOM double: mantiene inputs y contenido al cambiar tokens/perfiles
+ok 31 - 01A DOM double: mantiene inputs y contenido al cambiar tokens/perfiles
+  ---
+  duration_ms: 7.8762
+  ...
+# Subtest: 01A DOM double: desactivar/reactivar conserva datos simulados y retira navegación
+ok 32 - 01A DOM double: desactivar/reactivar conserva datos simulados y retira navegación
+  ---
+  duration_ms: 9.5883
+  ...
+# Subtest: 01A DOM double: update inválido conserva snapshot y DOM; no hay efectos parciales
+ok 33 - 01A DOM double: update inválido conserva snapshot y DOM; no hay efectos parciales
+  ---
+  duration_ms: 5.3164
+  ...
+# Subtest: 01A DOM double: un submit por evento después de updates repetidos
+ok 34 - 01A DOM double: un submit por evento después de updates repetidos
+  ---
+  duration_ms: 37.6392
+  ...
+# Subtest: 01A: runtime y laboratorio no importan main, CSS comercial, APIs ni librerías de movimiento
+ok 35 - 01A: runtime y laboratorio no importan main, CSS comercial, APIs ni librerías de movimiento
+  ---
+  duration_ms: 3.0909
+  ...
+# Subtest: 01A DOM double: raíz estable por sectionId prepara adaptadores de momentos sin clonación
+ok 36 - 01A DOM double: raíz estable por sectionId prepara adaptadores de momentos sin clonación
+  ---
+  duration_ms: 4.0329
+  ...
+# Subtest: cierre 01A DOM: dos representaciones comparten datos, servicio y estado, con foco restituido
+ok 37 - cierre 01A DOM: dos representaciones comparten datos, servicio y estado, con foco restituido
+  ---
+  duration_ms: 5.3499
+  ...
+# Subtest: normalizeWheelDelta convierte líneas, páginas y píxeles de forma consistente
+ok 38 - normalizeWheelDelta convierte líneas, páginas y píxeles de forma consistente
+  ---
+  duration_ms: 1.6906
+  ...
+# Subtest: createScrollIntentTracker evita disparos por toques leves y exige umbral intencional
+ok 39 - createScrollIntentTracker evita disparos por toques leves y exige umbral intencional
+  ---
+  duration_ms: 1.8949
+  ...
+# Subtest: createScrollIntentTracker filtra cola de inercia de touchpad y evita doble salto
+ok 40 - createScrollIntentTracker filtra cola de inercia de touchpad y evita doble salto
+  ---
+  duration_ms: 0.2994
+  ...
+# Subtest: createScrollIntentTracker reinicia si el usuario cambia de dirección
+ok 41 - createScrollIntentTracker reinicia si el usuario cambia de dirección
+  ---
+  duration_ms: 0.3236
+  ...
+# Subtest: resolveSectionTarget avanza y retrocede estrictamente sección a sección (00↔01↔02↔03→04)
+ok 42 - resolveSectionTarget avanza y retrocede estrictamente sección a sección (00↔01↔02↔03→04)
+  ---
+  duration_ms: 0.4571
+  ...
+# Subtest: easeInOutCubic inicia en 0, cruza 0.5 en el centro y termina en 1
+ok 43 - easeInOutCubic inicia en 0, cruza 0.5 en el centro y termina en 1
+  ---
+  duration_ms: 0.2572
+  ...
+# Subtest: calculateQuote calcula Paquete 1 ($1,200 MXN IVA inc.) con anticipo 50%
+ok 44 - calculateQuote calcula Paquete 1 ($1,200 MXN IVA inc.) con anticipo 50%
+  ---
+  duration_ms: 1.6833
+  ...
+# Subtest: calculateQuote calcula Paquete 2 ($2,500) + App fotos/videos ($3,500) = $6,000 MXN
+ok 45 - calculateQuote calcula Paquete 2 ($2,500) + App fotos/videos ($3,500) = $6,000 MXN
+  ---
+  duration_ms: 0.7568
+  ...
+# Subtest: calculateQuote marca proyecto a medida como custom sin cobro online
+ok 46 - calculateQuote marca proyecto a medida como custom sin cobro online
+  ---
+  duration_ms: 0.1605
+  ...
+# Subtest: calculateQuote rechaza paquetes o módulos manipulados
+ok 47 - calculateQuote rechaza paquetes o módulos manipulados
+  ---
+  duration_ms: 1.018
+  ...
+# Subtest: validateQuotePayload rechaza bots (honeypot), espacios vacíos e emails inválidos
+ok 48 - validateQuotePayload rechaza bots (honeypot), espacios vacíos e emails inválidos
+  ---
+  duration_ms: 3.5261
+  ...
+# Subtest: escapeHtml neutraliza payloads XSS
+ok 49 - escapeHtml neutraliza payloads XSS
+  ---
+  duration_ms: 0.26
+  ...
+# Subtest: verifyStripeSignature valida firmas HMAC auténticas y rechaza alteradas
+ok 50 - verifyStripeSignature valida firmas HMAC auténticas y rechaza alteradas
+  ---
+  duration_ms: 1.5371
+  ...
+# Subtest: verifyMercadoPagoSignature valida firmas HMAC auténticas y rechaza alteradas
+ok 51 - verifyMercadoPagoSignature valida firmas HMAC auténticas y rechaza alteradas
+  ---
+  duration_ms: 0.524
+  ...
+# Subtest: checkRateLimit bloquea exceso de solicitudes por IP
+ok 52 - checkRateLimit bloquea exceso de solicitudes por IP
+  ---
+  duration_ms: 0.4988
+  ...
+# Subtest: morphEase es continua, acotada en [0, 1] y estrictamente creciente
+ok 53 - morphEase es continua, acotada en [0, 1] y estrictamente creciente
+  ---
+  duration_ms: 2.5941
+  ...
+# Subtest: computeArcProgress normaliza y limita el progreso estrictamente al rango 00→03
+ok 54 - computeArcProgress normaliza y limita el progreso estrictamente al rango 00→03
+  ---
+  duration_ms: 1.1117
+  ...
+# Subtest: computeStageTransforms mantiene cada ilustración erguida en 0, 1, 2 y 3
+ok 55 - computeStageTransforms mantiene cada ilustración erguida en 0, 1, 2 y 3
+  ---
+  duration_ms: 1.0605
+  ...
+# Subtest: computeStageTransforms realiza el relevo 3D continuo en 0.5, 1.5 y 2.5 sin saltos
+ok 56 - computeStageTransforms realiza el relevo 3D continuo en 0.5, 1.5 y 2.5 sin saltos
+  ---
+  duration_ms: 0.9358
+  ...
+1..56
+# tests 56
+# suites 0
+# pass 56
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 675.4077

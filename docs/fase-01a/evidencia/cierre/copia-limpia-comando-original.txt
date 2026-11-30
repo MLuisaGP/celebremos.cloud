@@ -1,0 +1,11 @@
+
+> celebremos-cloud@1.0.0 test
+> node --test tests/*.test.js
+
+npm.cmd : Could not find 'C:\Users\innov\AppData\Local\Temp\celebremos-clean-cf55c18-01b1\tests\*.test.js'
+En línea: 9 Carácter: 1
++ npm.cmd test 2>&1 | Out-File -LiteralPath 'C:\xampp\htdocs\celebremos ...
++ ~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not find ...ests\*.test.js':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

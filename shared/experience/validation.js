@@ -4,6 +4,15 @@ import { checkSchema, inspectJson } from './schema-validator.js';
 export { schema };
 export const createRegistry = () => structuredClone(catalog);
 const contentSchemas = Object.fromEntries(['hero','program','location','rsvp'].map(id=>[id,schema.$defs[id+'Content']]));
+// Drafts still require the safe identity/control scaffold; only event content may be incomplete.
+const relaxContent=(value)=>{
+  if(Array.isArray(value))return value.map(relaxContent);
+  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).filter(([key])=>key!=='required'&&key!=='minLength').map(([key,item])=>[key,relaxContent(item)]));
+  return value;
+};
+const draftSchema=structuredClone(schema);
+for(const type of ['hero','program','location','rsvp'])draftSchema.$defs[type+'Content']=relaxContent(schema.$defs[type+'Content']);
+const draftContentSchemas=Object.fromEntries(['hero','program','location','rsvp'].map(id=>[id,draftSchema.$defs[id+'Content']]));
 function validDate(value, timezone) {
   if (typeof value !== 'string') return false;
   if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return false;
@@ -11,10 +20,12 @@ function validDate(value, timezone) {
   const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(x=>[x.type,x.value]));
   return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}`===value.slice(0,19);
 }
-export function validateConfig(config, {registry=catalog, context='lab'}={}) {
+export function validateConfig(config, {registry=catalog, context='lab', purpose='preview'}={}) {
   const diagnostics=inspectJson(config);
   if(diagnostics.length) return {ok:false,diagnostics};
-  diagnostics.push(...checkSchema(config,schema));
+  const draft=purpose==='draft';
+  const activeSchema=draft?draftSchema:schema;
+  diagnostics.push(...checkSchema(config,activeSchema));
   if(diagnostics.length) return {ok:false,diagnostics};
   const error=(code,path,message)=>diagnostics.push({code,path,message,severity:'error'});
   if(context!=='lab') error('PRODUCTION_UNAVAILABLE','', '01A solo admite el laboratorio local; no hay adaptadores productivos.');
@@ -32,7 +43,7 @@ export function validateConfig(config, {registry=catalog, context='lab'}={}) {
   if(config.event.typeId==='other'&&!config.event.typeLabel)error('MISSING_TYPE_LABEL','/event/typeLabel','Otro requiere etiqueta.');
   if(template?.supportedEventTypeIds&&!template.supportedEventTypeIds.includes(config.event.typeId))error('INCOMPATIBLE_EVENT','/event/typeId','Plantilla incompatible con este evento.');
   if(template?.tokens){
-    for(const [key,value] of Object.entries(config.tokens)){const rule=template.tokens[key];if(!rule||(rule.type==='hex-color'&&!/^#[0-9a-f]{6}$/i.test(value))||(rule.enum&&!rule.enum.includes(value)))error('INVALID_TOKEN',`/tokens/${key}`,'Token no admitido por el manifest.');}
+    for(const [key,value] of Object.entries(config.tokens)){const rule=Object.hasOwn(template.tokens,key)?template.tokens[key]:undefined;if(!rule||(rule.type==='hex-color'&&!/^#[0-9a-f]{6}$/i.test(value))||(rule.enum&&!rule.enum.includes(value)))error('INVALID_TOKEN',`/tokens/${key}`,'Token no admitido por el manifest.');}
     for(const key of Object.keys(template.tokens))if(!Object.hasOwn(config.tokens,key))error('MISSING_TOKEN',`/tokens/${key}`,'Falta token del manifest.');
   }
   config.modules.forEach((m,i)=>{
@@ -53,8 +64,9 @@ export function validateConfig(config, {registry=catalog, context='lab'}={}) {
   const usedContent=new Set();
   config.sections.forEach((s,i)=>{
     usedContent.add(s.contentKey);
-    if(!Object.hasOwn(config.content,s.contentKey)){error('MISSING_CONTENT',`/sections/${i}/contentKey`,'Contenido ausente.');return;}
-    const cs=contentSchemas[s.type];if(!cs)error('UNKNOWN_SECTION_TYPE',`/sections/${i}/type`,'Tipo no registrado.');else diagnostics.push(...checkSchema(config.content[s.contentKey],cs,`/content/${s.contentKey}`));
+    if(!Object.hasOwn(config.content,s.contentKey)){if(!draft)error('MISSING_CONTENT',`/sections/${i}/contentKey`,'Contenido ausente.');return;}
+    const shapes=draft?draftContentSchemas:contentSchemas;
+    const cs=Object.hasOwn(shapes,s.type)?shapes[s.type]:undefined;if(!cs)error('UNKNOWN_SECTION_TYPE',`/sections/${i}/type`,'Tipo no registrado.');else diagnostics.push(...checkSchema(config.content[s.contentKey],cs,`/content/${s.contentKey}`));
     const manifest=template?.sections?.find(x=>x.type===s.type);
     if(!manifest?.variantIds.includes(s.variant))error('INCOMPATIBLE_VARIANT',`/sections/${i}/variant`,'Variante no admitida.');
     if(s.moduleId&&(!moduleMap.has(s.moduleId)||(s.enabled&&!moduleMap.get(s.moduleId).enabled)))error('INACTIVE_SECTION_MODULE',`/sections/${i}/moduleId`,'Sección activa sin módulo habilitado.');
@@ -63,7 +75,11 @@ export function validateConfig(config, {registry=catalog, context='lab'}={}) {
     if(timezoneValid){for(const date of [content.startsAt,...(Array.isArray(content.items)?content.items.map(x=>x?.startsAt):[])])if(date!==undefined&&date!==null&&!validDate(date,config.event.timezone))error('INVALID_EVENT_DATE',`/content/${s.contentKey}`,'Fecha inexistente u offset incompatible con la zona.');}
   });
   for(const key of Object.keys(config.content))if(!usedContent.has(key))error('UNREFERENCED_CONTENT',`/content/${key}`,'Bloque sin sección declarada.');
-  if(template?.sections)for(const rule of template.sections){const count=config.sections.filter(s=>s.enabled&&s.type===rule.type).length;if(count>rule.max)error('SECTION_CARDINALITY','/sections','Demasiadas secciones del mismo tipo.');}
+  if(template?.sections)for(const rule of template.sections){const count=config.sections.filter(s=>s.enabled&&s.type===rule.type).length;if(count>rule.max)error('SECTION_CARDINALITY','/sections','Demasiadas secciones del mismo tipo.');if(!draft&&count<rule.min)error('SECTION_MINIMUM','/sections',`Se requiere ${rule.min} secci?n ${rule.type}.`);}
+  if(!draft){
+    const requiredViews={invitation:'hero','event-program':'program','event-location':'location',rsvp:'rsvp'};
+    for(const module of config.modules.filter(m=>m.enabled))if(Object.hasOwn(requiredViews,module.id)&&!config.sections.some(s=>s.enabled&&s.type===requiredViews[module.id]))error('MODULE_SECTION_REQUIRED','/sections',module.id+' requiere una superficie directa habilitada.');
+  }
   if(!moduleMap.get('invitation')?.enabled)error('MISSING_INVITATION','/modules','La experiencia técnica requiere invitation.');
   const narrativeRef=(group,ref,path)=>{const entry=registry.narrative[group].find(x=>x.id===ref.id&&x.version===ref.version);if(!entry)error('UNKNOWN_EXPERIENCE_REF',path,'Referencia narrativa desconocida.');return entry;};
   const e=config.experience;
@@ -96,4 +112,19 @@ export function validateConfig(config, {registry=catalog, context='lab'}={}) {
   if(e.audio.enabled&&!e.audio.musicAssetId)error('MISSING_AUDIO','/experience/audio','Audio habilitado sin recurso.');
   if(e.audio.sfx.enabled&&!e.audio.sfx.assetId)error('MISSING_SFX','/experience/audio/sfx','Efecto sin recurso.');
   return {ok:diagnostics.length===0,diagnostics,template};
+}
+export function assessReadiness(config,options={}) {
+  const draft=validateConfig(config,{...options,purpose:'draft'});
+  const preview=validateConfig(config,{...options,purpose:'preview'});
+  const registry=options.registry||catalog;
+  const diagnostics=[...preview.diagnostics];
+  if(preview.ok){
+    const template=preview.template;
+    if(template.status!=='verified')diagnostics.push({code:'PUBLICATION_TEMPLATE_UNVERIFIED',path:'/template',message:'La familia aún no está verificada para publicación.',severity:'error'});
+    for(const section of config.sections.filter(s=>s.enabled))if(section.type==='hero'&&!config.content[section.contentKey]?.startsAt)diagnostics.push({code:'PUBLICATION_DATE_REQUIRED',path:'/content/'+section.contentKey+'/startsAt',message:'Se requiere fecha para publicación.',severity:'error'});
+    for(const module of config.modules.filter(m=>m.enabled)){const entry=registry.modules.find(m=>m.id===module.id&&m.version===module.version);if(entry.status!=='verified'||!entry.implementations.productionAdapterId)diagnostics.push({code:'PUBLICATION_MODULE_UNVERIFIED',path:'/modules',message:`${module.id} no es productivo.`,severity:'error'});}
+    const assets=registry.assetManifests.find(m=>m.manifestId===config.assets.manifestId&&m.version===config.assets.version);
+    for(const asset of assets.assets)if(asset.rights?.status!=='cleared'||asset.metadataStatus!=='measured'||!asset.variants?.length||asset.variants.some(v=>!v.integrity))diagnostics.push({code:'PUBLICATION_ASSET_UNVERIFIED',path:'/assets',message:'Recursos sin derechos/integridad medidos.',severity:'error'});
+  }
+  return {draft:{accepted:draft.ok,complete:preview.ok,diagnostics:draft.diagnostics},preview:{ok:preview.ok,diagnostics:preview.diagnostics},publication:{requirementsMet:diagnostics.length===0,enabled:false,diagnostics},productionEnabled:false};
 }

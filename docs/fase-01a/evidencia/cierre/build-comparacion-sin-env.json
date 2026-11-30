@@ -1,0 +1,26 @@
+[
+  {
+    "path": "assets\\components-DMgM-MQ5.css",
+    "equal": true
+  },
+  {
+    "path": "assets\\components-DwwTmW3z.js",
+    "equal": true
+  },
+  {
+    "path": "assets\\gracias-BwRuti5I.js",
+    "equal": true
+  },
+  {
+    "path": "assets\\main-Bc0J3JIq.js",
+    "equal": false
+  },
+  {
+    "path": "gracias.html",
+    "equal": true
+  },
+  {
+    "path": "index.html",
+    "equal": false
+  }
+]

@@ -71,7 +71,7 @@ test('01A: migración explícita conserva datos y original, usa essential sin au
 test('01A: recursos de sección deshabilitada no pertenecen al plan efectivo',()=>{
  const registry=createRegistry(),c=fixture();c.content.hero.cover={assetId:'only-hero',alt:'Ilustración sintética de prueba'};
  registry.assetManifests.find(m=>m.manifestId==='technical-empty').assets.push({id:'only-hero',rights:{status:'cleared'},metadataStatus:'measured',variants:[{integrity:'a'.repeat(64)}]});
- assert.deepEqual(createRenderPlan(c,{registry}).resources,['only-hero']);c.sections[0].enabled=false;assert.equal(validateConfig(c,{registry}).ok,true);assert.deepEqual(createRenderPlan(c,{registry}).resources,[]);
+ assert.deepEqual(createRenderPlan(c,{registry}).resources,['only-hero']);c.sections[0].enabled=false;const alternate=structuredClone(c.sections[0]);alternate.id='alternate-hero';alternate.enabled=true;alternate.contentKey='alternate';c.sections.push(alternate);c.content.alternate=structuredClone(c.content.hero);delete c.content.alternate.cover;assert.equal(validateConfig(c,{registry}).ok,true);assert.deepEqual(createRenderPlan(c,{registry}).resources,[]);
 });
 test('01A: Editorial y direcciones artísticas no se confunden con implementación',()=>{const registry=createRegistry(),editorial=registry.templates.find(t=>t.familyId==='editorial');assert.equal(editorial.status,'planned');assert.equal(editorial.implementationId,null);assert.ok(editorial.visualDirections.every(d=>d.status==='exploration'));const c=fixture();c.template.familyId=editorial.familyId;c.template.version=editorial.version;assert.ok(codes(validateConfig(c)).includes('TEMPLATE_NOT_IMPLEMENTED'));});
 test('01A: manifiestos incompatibles y fallbacks cíclicos se rechazan',()=>{
@@ -86,4 +86,39 @@ test('01A: JSON con getters, valores ocultos y propiedades extra de array se rec
  const accessor=fixture();Object.defineProperty(accessor.content.hero,'danger',{get(){throw new Error('No ejecutar getter');},enumerable:true});assert.doesNotThrow(()=>validateConfig(accessor));assert.equal(validateConfig(accessor).ok,false);
  const hidden=fixture();Object.defineProperty(hidden,'grants',{value:['*'],enumerable:false});assert.equal(validateConfig(hidden).ok,false);
  const extra=fixture();extra.sections.extra='not-JSON';assert.equal(validateConfig(extra).ok,false);
+});
+import { assessReadiness } from '../shared/experience/validation.js';
+import { resolvePresentation } from '../src/experience/section-views.js';
+test('cierre 01A: schemas cerrados no aceptan propiedades heredadas',()=>{
+ for(const key of ['toString','valueOf','hasOwnProperty','isPrototypeOf','propertyIsEnumerable','toLocaleString']){
+  const value={[key]:'intruso'};assert.ok(checkSchema(value,{type:'object',properties:{allowed:{type:'string'}},additionalProperties:false}).length,key);
+  const properties=Object.create({[key]:{type:'string'}});assert.ok(checkSchema(value,{type:'object',properties,additionalProperties:false}).length,key);
+  const c=fixture();c.tokens[key]='#000000';assert.ok(codes(validateConfig(c)).includes('INVALID_TOKEN'),key);
+ }
+ assert.throws(()=>checkSchema('x',{$ref:'#/$defs/toString'},'',{$defs:{}}),/Missing schema/);
+ const c=fixture();c.sections[0].type='constructor';assert.ok(codes(validateConfig(c)).includes('UNKNOWN_SECTION_TYPE'));
+ assert.equal(resolvePresentation('toString','hero','centered'),undefined);assert.equal(resolvePresentation('technical-neutral','hero','valueOf'),undefined);
+});
+test('cierre 01A: activar location completa cobertura sin modificar escenas autorales',()=>{
+ const c=fixture('immersive'),before=structuredClone(c.experience.scenes);const result=setModuleEnabled(c,'event-location',true);assert.equal(result.ok,true);
+ const plan=createRenderPlan(result.config);assert.deepEqual(plan.scenes.map(s=>s.sectionId),['hero-main','program-main','location-main','rsvp-main']);const location=plan.scenes.find(s=>s.sectionId==='location-main');assert.equal(location.source,'derived');assert.equal(location.advance,'manual');assert.deepEqual(location.transition,c.experience.defaultTransition);assert.deepEqual(result.config.experience.scenes,before);
+ const off=setModuleEnabled(result.config,'event-location',false);assert.ok(!createRenderPlan(off.config).scenes.some(s=>s.sectionId==='location-main'));
+});
+test('cierre 01A: documento informativo y secciones sin escena siguen accesibles',()=>{
+ const c=fixture();const on=setModuleEnabled(c,'event-location',true);const plan=createRenderPlan(on.config);assert.ok(plan.informationalSections.includes('location-main'));assert.ok(plan.navigation.some(s=>s.id==='location-main'));
+ const cinematic=fixture('immersive');cinematic.experience.scenes=[];assert.equal(createRenderPlan(cinematic).scenes.length,3);assert.ok(createRenderPlan(cinematic).scenes.every(s=>s.source==='derived'));
+});
+test('cierre 01A: borrador incompleto difiere de preview y publicación',()=>{
+ const c=fixture();delete c.content.hero.title;const readiness=assessReadiness(c);assert.equal(readiness.draft.accepted,true);assert.equal(readiness.draft.complete,false);assert.equal(readiness.preview.ok,false);assert.equal(readiness.publication.enabled,false);assert.equal(createRenderPlan(c).ok,false);
+ const unsafe=fixture();unsafe.content.hero.toString='intruso';assert.equal(assessReadiness(unsafe).draft.accepted,false);
+ const noHero=fixture();noHero.sections[0].enabled=false;assert.equal(assessReadiness(noHero).draft.accepted,true);assert.ok(codes(validateConfig(noHero)).includes('SECTION_MINIMUM'));
+ const duplicate=fixture();duplicate.sections.push({...duplicate.sections[0],id:'second-hero'});assert.ok(codes(validateConfig(duplicate)).includes('SECTION_CARDINALITY'));
+});
+test('cierre 01A: preview técnico no implica publicación ni permisos',()=>{
+ const c=fixture();let readiness=assessReadiness(c);assert.equal(readiness.preview.ok,true);assert.equal(readiness.publication.requirementsMet,false);assert.equal(readiness.productionEnabled,false);
+ const registry=createRegistry();registry.templates.find(t=>t.familyId==='technical-neutral').status='verified';for(const m of registry.modules){m.status='verified';m.implementations.productionAdapterId='trusted-test-double';}readiness=assessReadiness(c,{registry});assert.equal(readiness.publication.requirementsMet,true);assert.equal(readiness.publication.enabled,false);assert.equal(validateConfig(c,{registry,context:'production'}).ok,false);
+ c.content.hero.startsAt=null;assert.equal(assessReadiness(c,{registry}).publication.requirementsMet,false);
+});
+test('cierre 01A: módulos con vista seleccionada no quedan inaccesibles en preview',()=>{
+ const c=fixture();c.sections.find(s=>s.type==='rsvp').enabled=false;assert.ok(codes(validateConfig(c)).includes('MODULE_SECTION_REQUIRED'));assert.equal(createRenderPlan(c).ok,false);
 });

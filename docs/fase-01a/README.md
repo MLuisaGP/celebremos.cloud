@@ -1,5 +1,7 @@
 ﻿# Fase 01A — Núcleo modular técnico
 
+> Actualizacion posterior: ver [cierre tecnico y revision](04-cierre-revision.md) para las correcciones, 56 pruebas y evidencia de navegador real. Este README conserva el resultado historico de la entrega cf55c18.
+
 Estado: implementación del núcleo entregada; revisión visual/responsive pendiente por indisponibilidad de navegador automatizado. Editorial sigue en exploración. No se inició 01B.
 
 ## Ejecutar localmente

@@ -5,6 +5,8 @@ export class Element {
   get textContent(){return this.text+this.children.map(c=>c.textContent).join('');}
   set id(v){this.attributes.id=v;}get id(){return this.attributes.id;}
   setAttribute(k,v){this.attributes[k]=String(v);}
+  getAttribute(k){return this.attributes[k]??null;}
+  contains(other){return this===other||this.children.some(child=>child.contains(other));}
   append(...nodes){for(const node of nodes){node.remove();node.parentNode=this;this.children.push(node);}}
   insertBefore(node,before){node.remove();node.parentNode=this;if(before===null)this.children.push(node);else this.children.splice(this.children.indexOf(before),0,node);}
   remove(){if(this.parentNode){const siblings=this.parentNode.children;siblings.splice(siblings.indexOf(this),1);this.parentNode=null;}}

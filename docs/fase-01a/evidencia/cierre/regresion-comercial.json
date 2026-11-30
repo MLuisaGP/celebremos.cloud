@@ -1,0 +1,39 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "comparisons": [
+    {
+      "width": 360,
+      "equalPixels": true
+    },
+    {
+      "width": 390,
+      "equalPixels": false
+    },
+    {
+      "width": 768,
+      "equalPixels": true
+    },
+    {
+      "width": 1024,
+      "equalPixels": true
+    },
+    {
+      "width": 1440,
+      "equalPixels": true
+    }
+  ],
+  "wizardEqual": true,
+  "wizard": [
+    {
+      "badge": "Paso 4 de 4",
+      "amount": "$600 MXN",
+      "lines": "Paquete 1 · Esencial$1,200 MXN"
+    },
+    {
+      "badge": "Paso 4 de 4",
+      "amount": "$600 MXN",
+      "lines": "Paquete 1 · Esencial$1,200 MXN"
+    }
+  ],
+  "baselineNote": "cf55c18; logo concurrente y solo variables publicas VITE alineados en copia temporal. Reduce motion, fuentes cargadas y scrollbarWidth none en ambos documentos para capturas deterministas. Sin envios de formularios."
+}

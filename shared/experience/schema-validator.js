@@ -9,11 +9,12 @@ export function checkSchema(value, schema, path = '', root = schema) {
   for (const key of Object.keys(schema)) if (!keywords.has(key)) throw new Error(`Unsupported owned-schema keyword: ${key}`);
   if (schema.$ref) {
     if (!schema.$ref.startsWith('#/$defs/')) throw new Error('Only local owned $defs are supported');
-    const target = root.$defs?.[schema.$ref.slice(8)];
+    const key = schema.$ref.slice(8);
+    const target = root.$defs && Object.hasOwn(root.$defs, key) ? root.$defs[key] : undefined;
     if (!target) throw new Error('Missing schema definition');
     return checkSchema(value, target, path, root);
   }
-  if ('const' in schema && !equal(value, schema.const)) issue('Valor constante incorrecto.');
+  if (Object.hasOwn(schema, 'const') && !equal(value, schema.const)) issue('Valor constante incorrecto.');
   if (schema.enum && !schema.enum.some((item) => equal(value, item))) issue('Valor fuera del catálogo permitido.');
   if (schema.anyOf && !schema.anyOf.some((branch) => checkSchema(value, branch, path, root).length === 0)) issue('Ninguna alternativa de tipo es válida.');
   const type = schema.type;
@@ -38,7 +39,7 @@ export function checkSchema(value, schema, path = '', root = schema) {
     if (schema.maxProperties !== undefined && Object.keys(value).length > schema.maxProperties) issue('Demasiadas propiedades.');
     for (const key of schema.required || []) if (!Object.hasOwn(value, key)) issue('Campo obligatorio ausente.', `${path}/${escape(key)}`);
     for (const [key, item] of Object.entries(value)) {
-      const property = schema.properties?.[key];
+      const property = schema.properties && Object.hasOwn(schema.properties, key) ? schema.properties[key] : undefined;
       if (property) errors.push(...checkSchema(item, property, `${path}/${escape(key)}`, root));
       else if (schema.additionalProperties === false) issue('Propiedad no permitida.', `${path}/${escape(key)}`);
       else if (schema.additionalProperties && typeof schema.additionalProperties === 'object') errors.push(...checkSchema(item, schema.additionalProperties, `${path}/${escape(key)}`, root));

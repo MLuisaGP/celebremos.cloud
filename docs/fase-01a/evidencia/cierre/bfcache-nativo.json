@@ -1,0 +1,10 @@
+{
+  "url": "/lab/",
+  "marker": "technical-session",
+  "shows": [
+    true
+  ],
+  "value": "Dato ficticio",
+  "nativeBfCache": true,
+  "failures": []
+}
