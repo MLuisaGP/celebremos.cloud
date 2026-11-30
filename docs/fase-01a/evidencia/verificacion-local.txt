@@ -1,0 +1,8 @@
+Verificacion local 01A:
+- HTTP 200: /lab/, /lab/main.js, /src/experience/renderer.js, /shared/experience/validation.js en localhost:5173.
+- dist/lab/index.html no existe tras npm run build.
+- El diff rastreado previo coincide con el baseline de fase 00B.
+- SHA256 logo: 6A1B17B94ED979226125276D0A5CE8F4047018186F4FEBE69103D0275D9CFCA5.
+- Navegador automatizado: intento de crear pestaña local fallido al iniciar kernel (trusted Node process exited unexpectedly; kernel reset).
+- No hay capturas ni aprobacion responsive/visual; los tests DOM usan un doble.
+- No se instalaron dependencias, no se uso la red de pagos/correo y no se ejecuto despliegue.

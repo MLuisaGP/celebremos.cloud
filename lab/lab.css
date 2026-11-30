@@ -1,0 +1,10 @@
+﻿.lab-body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #202020; background: #eef0f3; }
+.lab-shell { max-width: 90rem; padding: clamp(.75rem, 3vw, 2rem); margin: auto; }
+.lab-layout { display: grid; grid-template-columns: minmax(15rem, 22rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.lab-controls { min-width: 0; padding: 1rem; background: white; border: 1px solid #616161; }
+.lab-controls label, .lab-actions { display: grid; gap: .4rem; margin-bottom: .8rem; }
+.lab-controls fieldset label { display: flex; align-items: center; }
+.lab-controls input, .lab-controls select, .lab-controls button { font: inherit; padding: .4rem; max-width: 100%; }
+.lab-controls pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: .8rem; }
+.lab-shell :focus-visible { outline: 3px solid #004e8c; outline-offset: 3px; }
+@media(max-width: 760px) { .lab-layout { grid-template-columns: 1fr; } }

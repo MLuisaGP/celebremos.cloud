@@ -1,0 +1,511 @@
+
+> celebremos-cloud@1.0.0 test
+> node --test
+
+TAP version 13
+# Subtest: 01A: acepta essential sin ejecutar narrativa
+not ok 1 - 01A: acepta essential sin ejecutar narrativa
+  ---
+  duration_ms: 45.0281
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-core.test.js:10:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-core.test.js:10:147)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: 01A: acepta subtle sin ejecutar narrativa
+not ok 2 - 01A: acepta subtle sin ejecutar narrativa
+  ---
+  duration_ms: 3.1655
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-core.test.js:10:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-core.test.js:10:147)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A: acepta immersive sin ejecutar narrativa
+not ok 3 - 01A: acepta immersive sin ejecutar narrativa
+  ---
+  duration_ms: 5.8213
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-core.test.js:10:57'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-core.test.js:10:147)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A: schema compartido y validador JS rechazan la misma matriz estructural
+ok 4 - 01A: schema compartido y validador JS rechazan la misma matriz estructural
+  ---
+  duration_ms: 23.7168
+  ...
+# Subtest: 01A: enum, const, anyOf, Unicode, límites, required y additionalProperties del intérprete
+ok 5 - 01A: enum, const, anyOf, Unicode, límites, required y additionalProperties del intérprete
+  ---
+  duration_ms: 0.5772
+  ...
+# Subtest: 01A: rechaza claves peligrosas, funciones, ciclos, tamaños y profundidad
+ok 6 - 01A: rechaza claves peligrosas, funciones, ciclos, tamaños y profundidad
+  ---
+  duration_ms: 6.4815
+  ...
+# Subtest: 01A: rechaza permisos falsos incluso anidados y producción con grants del cliente
+ok 7 - 01A: rechaza permisos falsos incluso anidados y producción con grants del cliente
+  ---
+  duration_ms: 7.7633
+  ...
+# Subtest: 01A: detecta dependencias faltantes y ciclo aunque esté en un nodo inactivo
+ok 8 - 01A: detecta dependencias faltantes y ciclo aunque esté en un nodo inactivo
+  ---
+  duration_ms: 9.6577
+  ...
+# Subtest: 01A: bloquea operaciones dependientes sin cambios parciales
+not ok 9 - 01A: bloquea operaciones dependientes sin cambios parciales
+  ---
+  duration_ms: 14.6099
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-core.test.js:38:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    The expression evaluated to a falsy value:
+
+      assert.ok(codes(result).includes('ACTIVE_DEPENDENTS'))
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-core.test.js:39:192)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A: desactivar/reactivar conserva contenido, comercio y referencias autorales
+not ok 10 - 01A: desactivar/reactivar conserva contenido, comercio y referencias autorales
+  ---
+  duration_ms: 3.1666
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-core.test.js:41:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-core.test.js:42:107)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A: rechaza payload externo con módulo off y sección on
+ok 11 - 01A: rechaza payload externo con módulo off y sección on
+  ---
+  duration_ms: 2.6767
+  ...
+# Subtest: 01A: activar sin dependencia no cambia entrada ni activa funciones silenciosamente
+ok 12 - 01A: activar sin dependencia no cambia entrada ni activa funciones silenciosamente
+  ---
+  duration_ms: 3.6367
+  ...
+# Subtest: 01A: IDs, versiones, tipos, opciones y compatibilidades se validan
+ok 13 - 01A: IDs, versiones, tipos, opciones y compatibilidades se validan
+  ---
+  duration_ms: 20.198
+  ...
+# Subtest: 01A: referencias, fechas reales y offsets coherentes
+ok 14 - 01A: referencias, fechas reales y offsets coherentes
+  ---
+  duration_ms: 9.1533
+  ...
+# Subtest: 01A: escenas inexistentes, duplicadas o interactivas con auto se rechazan
+ok 15 - 01A: escenas inexistentes, duplicadas o interactivas con auto se rechazan
+  ---
+  duration_ms: 11.3792
+  ...
+# Subtest: 01A: normalización/digest deterministas, sin mutación ni datos de sesión
+ok 16 - 01A: normalización/digest deterministas, sin mutación ni datos de sesión
+  ---
+  duration_ms: 100.3984
+  ...
+# Subtest: 01A: migración explícita conserva datos y original, usa essential sin audio
+not ok 17 - 01A: migración explícita conserva datos y original, usa essential sin audio
+  ---
+  duration_ms: 4.944
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-core.test.js:67:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    [{"code":"ASSET_MANIFEST_MISMATCH","path":"/assets","message":"Manifiesto incompatible con esta plantilla.","severity":"error"}]
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-core.test.js:68:246)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A: recursos de sección deshabilitada no pertenecen al plan efectivo
+not ok 18 - 01A: recursos de sección deshabilitada no pertenecen al plan efectivo
+  ---
+  duration_ms: 5.0596
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-core.test.js:71:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly deep-equal:
+    + actual - expected
+
+    + undefined
+    - [
+    -   'only-hero'
+    - ]
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected:
+    0: 'only-hero'
+  operator: 'deepStrictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-core.test.js:74:9)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A: Editorial y direcciones artísticas no se confunden con implementación
+ok 19 - 01A: Editorial y direcciones artísticas no se confunden con implementación
+  ---
+  duration_ms: 3.8272
+  ...
+# Subtest: 01A: manifiestos incompatibles y fallbacks cíclicos se rechazan
+ok 20 - 01A: manifiestos incompatibles y fallbacks cíclicos se rechazan
+  ---
+  duration_ms: 9.7162
+  ...
+# Subtest: 01A: contenido inválido profundamente no hace lanzar al validador
+ok 21 - 01A: contenido inválido profundamente no hace lanzar al validador
+  ---
+  duration_ms: 23.183
+  ...
+# Subtest: 01A DOM double: monta solo habilitadas; contenido malicioso siempre es texto
+not ok 22 - 01A DOM double: monta solo habilitadas; contenido malicioso siempre es texto
+  ---
+  duration_ms: 36.4278
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-renderer.test.js:9:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    setup (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:8:130)
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:9:114)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    node:internal/test_runner/harness:255:12
+    node:internal/process/task_queues:140:7
+    AsyncResource.runInAsyncScope (node:async_hooks:206:9)
+    AsyncResource.runMicrotask (node:internal/process/task_queues:137:8)
+  ...
+# Subtest: 01A DOM double: 20 ciclos update/toggle/destroy sin listeners acumulados
+not ok 23 - 01A DOM double: 20 ciclos update/toggle/destroy sin listeners acumulados
+  ---
+  duration_ms: 5.9278
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-renderer.test.js:10:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    0 !== 3
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: 3
+  actual: 0
+  operator: 'strictEqual'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:12:101)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A DOM double: mantiene inputs y contenido al cambiar tokens/perfiles
+not ok 24 - 01A DOM double: mantiene inputs y contenido al cambiar tokens/perfiles
+  ---
+  duration_ms: 3.5004
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-renderer.test.js:14:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    setup (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:8:130)
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:15:30)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A DOM double: desactivar/reactivar conserva datos simulados y retira navegación
+not ok 25 - 01A DOM double: desactivar/reactivar conserva datos simulados y retira navegación
+  ---
+  duration_ms: 4.1149
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-renderer.test.js:19:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    setup (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:8:130)
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:20:30)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A DOM double: update inválido conserva snapshot y DOM; no hay efectos parciales
+not ok 26 - 01A DOM double: update inválido conserva snapshot y DOM; no hay efectos parciales
+  ---
+  duration_ms: 5.6855
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-renderer.test.js:22:1'
+  failureType: 'testCodeFailure'
+  error: |-
+    Expected values to be strictly equal:
+
+    false !== true
+
+  code: 'ERR_ASSERTION'
+  name: 'AssertionError'
+  expected: true
+  actual: false
+  operator: 'strictEqual'
+  stack: |-
+    setup (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:8:130)
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:23:26)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A DOM double: un submit por evento después de updates repetidos
+not ok 27 - 01A DOM double: un submit por evento después de updates repetidos
+  ---
+  duration_ms: 40.8469
+  location: 'C:\\xampp\\htdocs\\celebremos.cloud\\tests\\experience-renderer.test.js:25:1'
+  failureType: 'testCodeFailure'
+  error: "Cannot read properties of null (reading 'dispatch')"
+  code: 'ERR_TEST_FAILURE'
+  name: 'TypeError'
+  stack: |-
+    TestContext.<anonymous> (file:///C:/xampp/htdocs/celebremos.cloud/tests/experience-renderer.test.js:26:235)
+    Test.runInAsyncScope (node:async_hooks:206:9)
+    Test.run (node:internal/test_runner/test:796:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:526:18)
+    Test.postRun (node:internal/test_runner/test:889:19)
+    Test.run (node:internal/test_runner/test:835:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:526:7)
+  ...
+# Subtest: 01A: runtime y laboratorio no importan main, CSS comercial, APIs ni librerías de movimiento
+ok 28 - 01A: runtime y laboratorio no importan main, CSS comercial, APIs ni librerías de movimiento
+  ---
+  duration_ms: 2.2354
+  ...
+# Subtest: normalizeWheelDelta convierte líneas, páginas y píxeles de forma consistente
+ok 29 - normalizeWheelDelta convierte líneas, páginas y píxeles de forma consistente
+  ---
+  duration_ms: 3.3132
+  ...
+# Subtest: createScrollIntentTracker evita disparos por toques leves y exige umbral intencional
+ok 30 - createScrollIntentTracker evita disparos por toques leves y exige umbral intencional
+  ---
+  duration_ms: 1.7298
+  ...
+# Subtest: createScrollIntentTracker filtra cola de inercia de touchpad y evita doble salto
+ok 31 - createScrollIntentTracker filtra cola de inercia de touchpad y evita doble salto
+  ---
+  duration_ms: 0.3756
+  ...
+# Subtest: createScrollIntentTracker reinicia si el usuario cambia de dirección
+ok 32 - createScrollIntentTracker reinicia si el usuario cambia de dirección
+  ---
+  duration_ms: 0.2834
+  ...
+# Subtest: resolveSectionTarget avanza y retrocede estrictamente sección a sección (00↔01↔02↔03→04)
+ok 33 - resolveSectionTarget avanza y retrocede estrictamente sección a sección (00↔01↔02↔03→04)
+  ---
+  duration_ms: 0.2885
+  ...
+# Subtest: easeInOutCubic inicia en 0, cruza 0.5 en el centro y termina en 1
+ok 34 - easeInOutCubic inicia en 0, cruza 0.5 en el centro y termina en 1
+  ---
+  duration_ms: 0.2881
+  ...
+# Subtest: calculateQuote calcula Paquete 1 ($1,200 MXN IVA inc.) con anticipo 50%
+ok 35 - calculateQuote calcula Paquete 1 ($1,200 MXN IVA inc.) con anticipo 50%
+  ---
+  duration_ms: 2.9535
+  ...
+# Subtest: calculateQuote calcula Paquete 2 ($2,500) + App fotos/videos ($3,500) = $6,000 MXN
+ok 36 - calculateQuote calcula Paquete 2 ($2,500) + App fotos/videos ($3,500) = $6,000 MXN
+  ---
+  duration_ms: 1.0613
+  ...
+# Subtest: calculateQuote marca proyecto a medida como custom sin cobro online
+ok 37 - calculateQuote marca proyecto a medida como custom sin cobro online
+  ---
+  duration_ms: 0.2372
+  ...
+# Subtest: calculateQuote rechaza paquetes o módulos manipulados
+ok 38 - calculateQuote rechaza paquetes o módulos manipulados
+  ---
+  duration_ms: 0.3543
+  ...
+# Subtest: validateQuotePayload rechaza bots (honeypot), espacios vacíos e emails inválidos
+ok 39 - validateQuotePayload rechaza bots (honeypot), espacios vacíos e emails inválidos
+  ---
+  duration_ms: 6.1753
+  ...
+# Subtest: escapeHtml neutraliza payloads XSS
+ok 40 - escapeHtml neutraliza payloads XSS
+  ---
+  duration_ms: 0.3423
+  ...
+# Subtest: verifyStripeSignature valida firmas HMAC auténticas y rechaza alteradas
+ok 41 - verifyStripeSignature valida firmas HMAC auténticas y rechaza alteradas
+  ---
+  duration_ms: 2.512
+  ...
+# Subtest: verifyMercadoPagoSignature valida firmas HMAC auténticas y rechaza alteradas
+ok 42 - verifyMercadoPagoSignature valida firmas HMAC auténticas y rechaza alteradas
+  ---
+  duration_ms: 0.4144
+  ...
+# Subtest: checkRateLimit bloquea exceso de solicitudes por IP
+ok 43 - checkRateLimit bloquea exceso de solicitudes por IP
+  ---
+  duration_ms: 0.3738
+  ...
+# Subtest: morphEase es continua, acotada en [0, 1] y estrictamente creciente
+ok 44 - morphEase es continua, acotada en [0, 1] y estrictamente creciente
+  ---
+  duration_ms: 2.5298
+  ...
+# Subtest: computeArcProgress normaliza y limita el progreso estrictamente al rango 00→03
+ok 45 - computeArcProgress normaliza y limita el progreso estrictamente al rango 00→03
+  ---
+  duration_ms: 1.0525
+  ...
+# Subtest: computeStageTransforms mantiene cada ilustración erguida en 0, 1, 2 y 3
+ok 46 - computeStageTransforms mantiene cada ilustración erguida en 0, 1, 2 y 3
+  ---
+  duration_ms: 0.6606
+  ...
+# Subtest: computeStageTransforms realiza el relevo 3D continuo en 0.5, 1.5 y 2.5 sin saltos
+ok 47 - computeStageTransforms realiza el relevo 3D continuo en 0.5, 1.5 y 2.5 sin saltos
+  ---
+  duration_ms: 0.5299
+  ...
+1..47
+# tests 47
+# suites 0
+# pass 34
+# fail 13
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 491.9028

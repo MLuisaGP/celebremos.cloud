@@ -1,0 +1,1290 @@
+{
+  "version": "1.0.0-draft.2",
+  "narrative": {
+    "registryId": "experience-core",
+    "version": "1.0.0-draft.2",
+    "status": "proposal",
+    "profiles": [
+      {
+        "id": "immersive",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "navigationModes": [
+          "scenes",
+          "document"
+        ],
+        "openingIds": [
+          "envelope-simple",
+          "none"
+        ],
+        "motionPresetIds": [
+          "cinematic-controlled",
+          "gentle",
+          "none"
+        ],
+        "defaultNavigationMode": "scenes"
+      },
+      {
+        "id": "subtle",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "navigationModes": [
+          "document"
+        ],
+        "openingIds": [
+          "none"
+        ],
+        "motionPresetIds": [
+          "gentle",
+          "none"
+        ],
+        "defaultNavigationMode": "document"
+      },
+      {
+        "id": "essential",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "navigationModes": [
+          "document"
+        ],
+        "openingIds": [
+          "none"
+        ],
+        "motionPresetIds": [
+          "none"
+        ],
+        "defaultNavigationMode": "document"
+      }
+    ],
+    "openings": [
+      {
+        "id": "none",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "variantIds": [
+          "none"
+        ],
+        "motionRequired": false,
+        "fallbackId": null
+      },
+      {
+        "id": "envelope-simple",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "variantIds": [
+          "paper"
+        ],
+        "motionRequired": true,
+        "fallbackId": "none",
+        "requiredCapabilities": [
+          "css-transforms"
+        ]
+      }
+    ],
+    "sceneTypes": [
+      {
+        "id": "section-scene",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "requiresModule": false,
+        "allowedAdvance": [
+          "timed",
+          "manual"
+        ]
+      },
+      {
+        "id": "module-scene",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "requiresModule": true,
+        "allowedAdvance": [
+          "manual"
+        ]
+      }
+    ],
+    "motionPresets": [
+      {
+        "id": "none",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "backend": "none",
+        "reducedFallbackId": null
+      },
+      {
+        "id": "gentle",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "backend": "native-candidate",
+        "reducedFallbackId": "none"
+      },
+      {
+        "id": "cinematic-controlled",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "backend": "evaluation-pending",
+        "reducedFallbackId": "none"
+      }
+    ],
+    "transitions": [
+      {
+        "id": "none",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "fallbackId": null
+      },
+      {
+        "id": "crossfade",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "fallbackId": "none"
+      },
+      {
+        "id": "page-fold",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "fallbackId": "crossfade",
+        "requiredCapabilities": [
+          "css-3d"
+        ]
+      }
+    ],
+    "dwellPresets": [
+      {
+        "id": "reading-standard",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "minMs": 8000,
+        "maxMs": 30000,
+        "policyId": "content-length-bounded"
+      }
+    ],
+    "sfxPresets": [
+      {
+        "id": "ui-soft",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "eventIds": [
+          "opening-complete",
+          "manual-navigation"
+        ],
+        "maxConcurrent": 1
+      }
+    ],
+    "controlsPresets": [
+      {
+        "id": "accessible-standard",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "directAccess": "always",
+        "keyboard": true,
+        "pause": true,
+        "mute": true
+      }
+    ],
+    "announcerPresets": [
+      {
+        "id": "polite-scene-changes",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "live": "polite",
+        "announceAutomaticChanges": false
+      }
+    ],
+    "compatibilityPolicies": [
+      {
+        "id": "progressive-safe",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "fallbackProfileId": "essential",
+        "fallbackNavigationMode": "document",
+        "reducedMotionCannotBeOverridden": true
+      }
+    ],
+    "assetCompatibilityRules": [
+      {
+        "id": "static-common",
+        "version": "0.1.0-proposal",
+        "status": "planned"
+      },
+      {
+        "id": "vp9-alpha-candidate",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "tested": false
+      },
+      {
+        "id": "hevc-alpha-candidate",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "tested": false
+      },
+      {
+        "id": "h264-opaque-candidate",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "tested": false
+      },
+      {
+        "id": "audio-mp3-candidate",
+        "version": "0.1.0-proposal",
+        "status": "planned",
+        "tested": false
+      }
+    ]
+  },
+  "templates": [
+    {
+      "familyId": "technical-neutral",
+      "version": "0.1.0",
+      "status": "prototype",
+      "supportedConfigVersions": [
+        "1.0.0-draft.2"
+      ],
+      "moduleRegistryVersion": "1.0.0-draft.2",
+      "experienceRegistry": {
+        "id": "experience-core",
+        "version": "1.0.0-draft.2"
+      },
+      "assetManifest": {
+        "version": "0.1.0",
+        "manifestId": "technical-empty"
+      },
+      "supportedEventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "profiles": [
+        {
+          "id": "immersive",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "scenes",
+            "document"
+          ],
+          "openingIds": [
+            "envelope-simple",
+            "none"
+          ]
+        },
+        {
+          "id": "subtle",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "document"
+          ],
+          "openingIds": [
+            "none"
+          ]
+        },
+        {
+          "id": "essential",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "document"
+          ],
+          "openingIds": [
+            "none"
+          ]
+        }
+      ],
+      "motionPresetIds": [
+        "none",
+        "gentle",
+        "cinematic-controlled"
+      ],
+      "transitionIds": [
+        "none",
+        "crossfade",
+        "page-fold"
+      ],
+      "sections": [
+        {
+          "type": "hero",
+          "variantIds": [
+            "centered"
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "type": "program",
+          "variantIds": [
+            "timeline"
+          ],
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "location",
+          "variantIds": [
+            "address"
+          ],
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "rsvp",
+          "variantIds": [
+            "inline-form"
+          ],
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "moduleVersions": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "event-program",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "event-location",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "rsvp",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "tokens": {
+        "accent": {
+          "type": "hex-color"
+        },
+        "background": {
+          "type": "hex-color"
+        },
+        "text": {
+          "type": "hex-color"
+        },
+        "fontPreset": {
+          "enum": [
+            "system"
+          ]
+        },
+        "spacingScale": {
+          "enum": [
+            "comfortable",
+            "compact"
+          ]
+        }
+      },
+      "deviceTestMatrix": [],
+      "fallback": {
+        "profileId": "essential",
+        "navigationMode": "document"
+      },
+      "implementationId": "technical-neutral"
+    },
+    {
+      "familyId": "creative-first",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "supportedConfigVersions": [
+        "1.0.0-draft.2"
+      ],
+      "moduleRegistryVersion": "1.0.0-draft.2",
+      "experienceRegistry": {
+        "id": "experience-core",
+        "version": "1.0.0-draft.2"
+      },
+      "assetManifest": {
+        "version": "0.1.0-proposal",
+        "manifestId": "demo-av"
+      },
+      "supportedEventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "profiles": [
+        {
+          "id": "immersive",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "scenes",
+            "document"
+          ],
+          "openingIds": [
+            "envelope-simple",
+            "none"
+          ]
+        },
+        {
+          "id": "subtle",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "document"
+          ],
+          "openingIds": [
+            "none"
+          ]
+        },
+        {
+          "id": "essential",
+          "version": "0.1.0-proposal",
+          "navigationModes": [
+            "document"
+          ],
+          "openingIds": [
+            "none"
+          ]
+        }
+      ],
+      "motionPresetIds": [
+        "none",
+        "gentle",
+        "cinematic-controlled"
+      ],
+      "transitionIds": [
+        "none",
+        "crossfade",
+        "page-fold"
+      ],
+      "sections": [
+        {
+          "type": "hero",
+          "variantIds": [
+            "centered"
+          ],
+          "min": 1,
+          "max": 1
+        },
+        {
+          "type": "program",
+          "variantIds": [
+            "timeline"
+          ],
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "location",
+          "variantIds": [
+            "address"
+          ],
+          "min": 0,
+          "max": 1
+        },
+        {
+          "type": "rsvp",
+          "variantIds": [
+            "inline-form"
+          ],
+          "min": 0,
+          "max": 1
+        }
+      ],
+      "moduleVersions": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "event-program",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "event-location",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "rsvp",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "tokens": {
+        "accent": {
+          "type": "hex-color"
+        },
+        "background": {
+          "type": "hex-color"
+        },
+        "text": {
+          "type": "hex-color"
+        },
+        "fontPreset": {
+          "enum": [
+            "editorial-demo"
+          ]
+        },
+        "spacingScale": {
+          "enum": [
+            "comfortable"
+          ]
+        }
+      },
+      "deviceTestMatrix": [
+        {
+          "id": "safari-ios",
+          "status": "untested"
+        },
+        {
+          "id": "chrome-android",
+          "status": "untested"
+        },
+        {
+          "id": "tablet-safari",
+          "status": "untested"
+        },
+        {
+          "id": "desktop-chromium",
+          "status": "untested"
+        },
+        {
+          "id": "desktop-firefox",
+          "status": "untested"
+        },
+        {
+          "id": "desktop-safari",
+          "status": "untested"
+        }
+      ],
+      "fallback": {
+        "profileId": "essential",
+        "navigationMode": "document"
+      },
+      "implementationId": null
+    },
+    {
+      "familyId": "editorial",
+      "version": "0.1.0-exploration",
+      "status": "planned",
+      "implementationId": null,
+      "visualDirections": [
+        {
+          "id": "nocturna",
+          "status": "exploration"
+        },
+        {
+          "id": "intima",
+          "status": "exploration"
+        },
+        {
+          "id": "de-autor",
+          "status": "exploration"
+        }
+      ]
+    }
+  ],
+  "modules": [
+    {
+      "id": "invitation",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": "invitation",
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "invitation.read",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "event-program",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": "event-program",
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "event-program.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "event-location",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": "event-location",
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "event-location.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "rsvp",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": "rsvp",
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "rsvp.open.write",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "enum": [
+              "open",
+              "invite_only"
+            ]
+          }
+        },
+        "required": [
+          "mode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "guestbook",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "guestbook.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "host-dashboard",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "rsvp",
+          "version": "0.1.0-proposal"
+        },
+        {
+          "id": "guestbook",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "host-dashboard.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "guest-import",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "rsvp",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "guest-import.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "family-passes",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "guest-import",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "family-passes.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "access-qr",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "family-passes",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "access-qr.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "qr-scanner",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "access-qr",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "qr-scanner.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {
+          "offlineMode": {
+            "const": false
+          }
+        },
+        "required": [
+          "offlineMode"
+        ],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "guestbook-pdf",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "guestbook",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "guestbook-pdf.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "media-upload",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "invitation",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "media-upload.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    },
+    {
+      "id": "collaborative-gallery",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "dependencies": [
+        {
+          "id": "media-upload",
+          "version": "0.1.0-proposal"
+        }
+      ],
+      "conflicts": [],
+      "eventTypeIds": [
+        "wedding",
+        "quinceanera",
+        "birthday-family",
+        "shower",
+        "corporate",
+        "other"
+      ],
+      "configVersions": [
+        "1.0.0-draft.2"
+      ],
+      "implementations": {
+        "labAdapterId": null,
+        "productionAdapterId": null
+      },
+      "capabilities": [
+        {
+          "id": "collaborative-gallery.use",
+          "scope": "project"
+        }
+      ],
+      "optionsSchema": {
+        "type": "object",
+        "properties": {},
+        "required": [],
+        "additionalProperties": false
+      }
+    }
+  ],
+  "assetManifests": [
+    {
+      "manifestId": "technical-empty",
+      "version": "0.1.0",
+      "assets": []
+    },
+    {
+      "manifestId": "demo-av",
+      "version": "0.1.0-proposal",
+      "status": "proposal",
+      "metadataStatus": "planned",
+      "urlPolicy": "reserved-fixture-paths-not-present",
+      "assets": [
+        {
+          "id": "demo-illustration-cover",
+          "version": "0.1.0-proposal",
+          "kind": "image",
+          "role": "informative",
+          "decorative": false,
+          "alt": "Ilustraci?n ficticia de una celebraci?n",
+          "metadataStatus": "planned",
+          "preload": "critical",
+          "rights": {
+            "status": "pending",
+            "ownerRef": "demo-team",
+            "licenseRef": "synthetic-assets-to-be-created",
+            "allowedUses": [
+              "technical-demo"
+            ],
+            "expiresAt": null
+          },
+          "fallbackAssetId": null,
+          "variants": [
+            {
+              "id": "cover-webp",
+              "url": "/demo-assets/v1/cover.webp",
+              "mime": "image/webp",
+              "width": 960,
+              "height": 640,
+              "byteSize": 120000,
+              "durationMs": null,
+              "alpha": false,
+              "compatibilityRuleId": "static-common",
+              "integrity": null
+            },
+            {
+              "id": "cover-svg",
+              "url": "/demo-assets/v1/cover.svg",
+              "mime": "image/svg+xml",
+              "width": 960,
+              "height": 640,
+              "byteSize": 20000,
+              "durationMs": null,
+              "alpha": false,
+              "compatibilityRuleId": "static-common",
+              "integrity": null
+            }
+          ]
+        },
+        {
+          "id": "demo-opening-decoration",
+          "version": "0.1.0-proposal",
+          "kind": "video",
+          "role": "decorative",
+          "decorative": true,
+          "alt": "",
+          "metadataStatus": "planned",
+          "preload": "on-demand",
+          "rights": {
+            "status": "pending",
+            "ownerRef": "demo-team",
+            "licenseRef": "synthetic-assets-to-be-created",
+            "allowedUses": [
+              "technical-demo"
+            ],
+            "expiresAt": null
+          },
+          "fallbackAssetId": "demo-illustration-cover",
+          "variants": [
+            {
+              "id": "opening-vp9-alpha",
+              "url": "/demo-assets/v1/opening-alpha.webm",
+              "mime": "video/webm; codecs=\"vp9\"",
+              "width": 960,
+              "height": 640,
+              "byteSize": 700000,
+              "durationMs": 2500,
+              "alpha": true,
+              "compatibilityRuleId": "vp9-alpha-candidate",
+              "integrity": null
+            },
+            {
+              "id": "opening-hevc-alpha",
+              "url": "/demo-assets/v1/opening-alpha.mov",
+              "mime": "video/quicktime; codecs=\"hvc1\"",
+              "width": 960,
+              "height": 640,
+              "byteSize": 650000,
+              "durationMs": 2500,
+              "alpha": true,
+              "compatibilityRuleId": "hevc-alpha-candidate",
+              "integrity": null
+            },
+            {
+              "id": "opening-h264-opaque",
+              "url": "/demo-assets/v1/opening-opaque.mp4",
+              "mime": "video/mp4; codecs=\"avc1.42E01E\"",
+              "width": 960,
+              "height": 640,
+              "byteSize": 500000,
+              "durationMs": 2500,
+              "alpha": false,
+              "compatibilityRuleId": "h264-opaque-candidate",
+              "integrity": null
+            }
+          ]
+        },
+        {
+          "id": "demo-music",
+          "version": "0.1.0-proposal",
+          "kind": "audio",
+          "role": "decorative",
+          "decorative": true,
+          "alt": "",
+          "metadataStatus": "planned",
+          "preload": "after-audio-consent",
+          "rights": {
+            "status": "pending",
+            "ownerRef": "demo-team",
+            "licenseRef": "synthetic-assets-to-be-created",
+            "allowedUses": [
+              "technical-demo"
+            ],
+            "expiresAt": null
+          },
+          "fallbackAssetId": null,
+          "variants": [
+            {
+              "id": "music-mp3",
+              "url": "/demo-assets/v1/music.mp3",
+              "mime": "audio/mpeg",
+              "width": null,
+              "height": null,
+              "byteSize": 900000,
+              "durationMs": 60000,
+              "alpha": false,
+              "compatibilityRuleId": "audio-mp3-candidate",
+              "integrity": null
+            }
+          ]
+        },
+        {
+          "id": "demo-soft-effect",
+          "version": "0.1.0-proposal",
+          "kind": "audio",
+          "role": "decorative",
+          "decorative": true,
+          "alt": "",
+          "metadataStatus": "planned",
+          "preload": "after-audio-consent",
+          "rights": {
+            "status": "pending",
+            "ownerRef": "demo-team",
+            "licenseRef": "synthetic-assets-to-be-created",
+            "allowedUses": [
+              "technical-demo"
+            ],
+            "expiresAt": null
+          },
+          "fallbackAssetId": null,
+          "variants": [
+            {
+              "id": "effect-mp3",
+              "url": "/demo-assets/v1/soft-effect.mp3",
+              "mime": "audio/mpeg",
+              "width": null,
+              "height": null,
+              "byteSize": 12000,
+              "durationMs": 300,
+              "alpha": false,
+              "compatibilityRuleId": "audio-mp3-candidate",
+              "integrity": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

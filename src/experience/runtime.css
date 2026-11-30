@@ -1,0 +1,12 @@
+﻿.exp-root { font-family: system-ui, sans-serif; color: var(--exp-text, #382b35); background: var(--exp-background, #fffaf7); padding: 1rem; overflow-wrap: anywhere; }
+.exp-root *, .exp-root *::before, .exp-root *::after { box-sizing: border-box; }
+.exp-root .exp-notice { padding: .75rem; border: 1px dashed currentColor; }
+.exp-root nav { display: flex; flex-wrap: wrap; gap: .75rem; }
+.exp-root a { color: var(--exp-accent, #704050); }
+.exp-root .exp-section { padding: 1.5rem 0; border-bottom: 1px solid currentColor; }
+.exp-root[data-spacing="compact"] .exp-section { padding: .75rem 0; }
+.exp-root form, .exp-root label { display: grid; gap: .5rem; }
+.exp-root form { max-width: 28rem; }
+.exp-root input, .exp-root select, .exp-root button { font: inherit; padding: .6rem; max-width: 100%; }
+.exp-root :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+.exp-root h1 { font-size: clamp(1.5rem, 5vw, 2.5rem); }
