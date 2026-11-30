@@ -1,9 +1,9 @@
-const DEFAULT_THRESHOLD = 150;
-const DEFAULT_DECAY_MS = 320;
-const DEFAULT_INERTIA_GAP_MS = 120;
-const DEFAULT_ANIM_DURATION_MS = 820;
-const DEFAULT_POST_LOCK_MS = 240;
-const TOUCH_SWIPE_THRESHOLD = 95;
+const DEFAULT_THRESHOLD = 55;
+const DEFAULT_DECAY_MS = 420;
+const DEFAULT_INERTIA_GAP_MS = 85;
+const DEFAULT_ANIM_DURATION_MS = 620;
+const DEFAULT_POST_LOCK_MS = 110;
+const TOUCH_SWIPE_THRESHOLD = 45;
 const EDGE_TOLERANCE_PX = 24;
 
 export function clamp(value, min, max) {
@@ -71,7 +71,7 @@ export function createScrollIntentTracker({
       // hasta detectar una pausa breve o un nuevo impulso claro del usuario.
       if (waitingForInertiaEnd) {
         const isQuietPause = gap >= inertiaGapMs;
-        const isFreshImpulse = absDelta > lastAbsDelta * 1.45 && absDelta >= 24;
+        const isFreshImpulse = absDelta > lastAbsDelta * 1.3 && absDelta >= 16;
         lastAbsDelta = absDelta;
         if (!isQuietPause && !isFreshImpulse) {
           return { trigger: 0, accumulated: 0 };
@@ -381,7 +381,7 @@ export function initSectionSnap() {
     const dx = Math.abs(touchStartX - touch.clientX);
     const elapsed = performance.now() - touchStartTime;
 
-    if (Math.abs(dy) < TOUCH_SWIPE_THRESHOLD || dx > Math.abs(dy) * 0.7 || elapsed > 650) return;
+    if (Math.abs(dy) < TOUCH_SWIPE_THRESHOLD || dx > Math.abs(dy) * 0.7 || elapsed > 750) return;
 
     const direction = Math.sign(dy);
     const { inArc, currentIndex } = getArcState();

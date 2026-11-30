@@ -61,6 +61,63 @@ test('validateQuotePayload rechaza bots (honeypot), espacios vacíos e emails in
   });
   assert.equal(bad.ok, false);
   assert.ok(bad.errors.length >= 3);
+
+  const other = validateQuotePayload({
+    clientName: 'Ana López',
+    clientEmail: 'ana@example.com',
+    eventType: 'Otro',
+    eventTypeOther: '  Bautizo   familiar ',
+    eventName: 'Bautizo de Mateo',
+    packageId: 'pkg_esencial',
+  });
+  assert.equal(other.ok, true);
+  assert.equal(other.data.eventType, 'Otro');
+  assert.equal(other.data.eventTypeOther, 'Bautizo familiar');
+  assert.equal(other.data.eventTypeLabel, 'Bautizo familiar');
+
+  const shortName = validateQuotePayload({
+    clientName: 'Ana López',
+    clientEmail: 'ana@example.com',
+    eventType: 'Boda',
+    eventName: 'ABC',
+    packageId: 'pkg_esencial',
+  });
+  assert.equal(shortName.ok, false);
+
+  const longName = validateQuotePayload({
+    clientName: 'Ana López',
+    clientEmail: 'ana@example.com',
+    eventType: 'Boda',
+    eventName: 'A'.repeat(200),
+    packageId: 'pkg_esencial',
+  });
+  assert.equal(longName.ok, false);
+
+  const now = new Date();
+  const formatIso = (d) =>
+    `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const inThreeDays = formatIso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3));
+  const inFourDays = formatIso(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 4));
+
+  const tooSoon = validateQuotePayload({
+    clientName: 'Ana López',
+    clientEmail: 'ana@example.com',
+    eventType: 'Boda',
+    eventName: 'Boda Ana y Luis',
+    eventDate: inThreeDays,
+    packageId: 'pkg_esencial',
+  });
+  assert.equal(tooSoon.ok, false);
+
+  const validDate = validateQuotePayload({
+    clientName: 'Ana López',
+    clientEmail: 'ana@example.com',
+    eventType: 'Boda',
+    eventName: 'Boda Ana y Luis',
+    eventDate: inFourDays,
+    packageId: 'pkg_esencial',
+  });
+  assert.equal(validDate.ok, true);
 });
 
 test('escapeHtml neutraliza payloads XSS', () => {

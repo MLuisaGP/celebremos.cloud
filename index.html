@@ -135,7 +135,7 @@
                 <ul>
                   <li><i class="fa-solid fa-circle-check list-icon" aria-hidden="true"></i><span>Invitaciones digitales con tu identidad y programa</span></li>
                   <li><i class="fa-solid fa-circle-check list-icon" aria-hidden="true"></i><span>Panel en vivo de confirmaciones RSVP y libro de firmas</span></li>
-                  <li><i class="fa-solid fa-circle-check list-icon" aria-hidden="true"></i><span>Listas individuales o por grupos familiares (Paquete 2)</span></li>
+                  <li><i class="fa-solid fa-circle-check list-icon" aria-hidden="true"></i><span>Listas individuales o por grupos familiares</span></li>
                 </ul>
               </div>
 
@@ -236,7 +236,7 @@
                 <h2>Recuerda.</h2>
                 <h3>Hay momentos que merecen quedarse para siempre.</h3>
                 <p>
-                  Conserva cada dedicatoria en tu libro de firmas —con descarga en PDF en el Paquete 2— y revive las
+                  Conserva cada dedicatoria en tu libro de firmas —con descarga en PDF— y revive las
                   fotografías y videos que tus invitados capturaron contigo.
                 </p>
                 <ul>
@@ -411,18 +411,20 @@
               </div>
             </div>
 
-            <div class="quote-launcher-preview" aria-label="Vista previa de tu simulación">
+            <div class="quote-launcher-preview" aria-label="Aparta tu evento desde $600 MXN">
               <div class="preview-card-top">
-                <span class="kicker text-melon"><span class="dot dot-melon"></span> ESTIMACIÓN RÁPIDA</span>
-                <span class="preview-pill" id="launcher-preview-mode">50% anticipo</span>
+                <span class="kicker text-melon"><span class="dot dot-melon"></span> APARTA TU FECHA</span>
+                <span class="preview-pill">50% de anticipo</span>
               </div>
-              <div class="preview-card-pkg" id="launcher-preview-pkg">Paquete 1 · Esencial</div>
-              <div class="preview-card-amount" id="launcher-preview-amount">$600 MXN</div>
-              <p class="preview-card-meta" id="launcher-preview-meta">
-                Total paquete: $1,200 MXN (IVA incluido)
-              </p>
-              <button class="cta outline-light preview-edit-btn" type="button" id="btn-open-quote-preview">
-                Personalizar paso a paso <i class="fa-solid fa-sliders" aria-hidden="true"></i>
+              <div class="preview-card-offer">
+                <span class="preview-card-lead">Puedes apartar desde</span>
+                <div class="preview-card-amount">$600 MXN</div>
+                <p class="preview-card-meta">
+                  Reserva hoy con el 50% de anticipo y liquida el resto antes de tu evento. Precios con IVA incluido.
+                </p>
+              </div>
+              <button class="cta light preview-edit-btn" type="button" id="btn-open-quote-preview">
+                Cotiza ya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
               </button>
             </div>
           </div>
@@ -457,9 +459,15 @@
 
     <footer class="footer">
       <div class="wrap">
-        <a href="#inicio">
-          <img src="/assets/logo.svg" alt="Celebremos.cloud" width="170" height="38" />
-        </a>
+        <div class="footer-brand">
+          <a href="#inicio">
+            <img src="/assets/logo.svg" alt="Celebremos.cloud" width="170" height="38" />
+          </a>
+          <span class="footer-credit">
+            by
+            <a href="https://www.moregadev.com/" target="_blank" rel="noopener noreferrer">moregadev</a>
+          </span>
+        </div>
         <span>Organiza · Celebra · Recuerda · Precios en MXN con IVA incluido</span>
         <a href="#inicio">Volver arriba <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
       </div>
@@ -521,6 +529,7 @@
               <div class="field">
                 <span class="field-label">Tipo de evento</span>
                 <div id="event-type-grid" class="event-type-grid" role="radiogroup" aria-label="Tipo de evento"></div>
+                <p class="field-error" id="err-eventTypeOther" role="alert" hidden></p>
               </div>
 
               <div class="field-row">
@@ -531,13 +540,17 @@
                     name="eventName"
                     type="text"
                     required
-                    maxlength="100"
+                    minlength="4"
+                    maxlength="200"
+                    aria-describedby="err-eventName"
                     placeholder="Ej. Boda Ana y Luis · Mis XV Sofía"
                   />
+                  <p class="field-error" id="err-eventName" role="alert" hidden></p>
                 </div>
                 <div class="field">
                   <label for="eventDate">Fecha estimada (opcional)</label>
-                  <input id="eventDate" name="eventDate" type="date" />
+                  <input id="eventDate" name="eventDate" type="date" aria-describedby="err-eventDate" />
+                  <p class="field-error" id="err-eventDate" role="alert" hidden></p>
                 </div>
               </div>
             </section>
@@ -593,7 +606,7 @@
               </div>
 
               <div id="custom-payment-note" class="wizard-info-box" hidden>
-                <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                 <div>
                   <strong>Proyecto 100% a medida</strong>
                   <p>
@@ -636,8 +649,10 @@
                       required
                       maxlength="80"
                       autocomplete="name"
+                      aria-describedby="err-clientName"
                       placeholder="Nombre y apellido"
                     />
+                    <p class="field-error" id="err-clientName" role="alert" hidden></p>
                   </div>
 
                   <div class="field">
@@ -649,8 +664,10 @@
                       required
                       maxlength="120"
                       autocomplete="email"
+                      aria-describedby="err-clientEmail"
                       placeholder="tu@correo.com"
                     />
+                    <p class="field-error" id="err-clientEmail" role="alert" hidden></p>
                   </div>
 
                   <div class="field">
@@ -661,8 +678,10 @@
                       type="tel"
                       maxlength="22"
                       autocomplete="tel"
+                      aria-describedby="err-clientPhone"
                       placeholder="Ej. 55 1234 5678"
                     />
+                    <p class="field-error" id="err-clientPhone" role="alert" hidden></p>
                   </div>
 
                   <div class="field">

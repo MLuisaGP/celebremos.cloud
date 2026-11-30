@@ -132,10 +132,71 @@ export function initMotion() {
     counterObserver.observe(organizeSection);
   }
 
-  // Interacción del puntero en el Hero (comportamiento original)
+  // Interacción del puntero en el Hero: parallax del isotipo + efecto luces de bengala
   const hero = document.querySelector('.hero');
   const mark = document.querySelector('.mark');
-  let lastParticle = 0;
+  let lastBurst = 0;
+
+  const SPARK_PALETTE = [
+    { color: '#ffd166', glow: 'rgba(255, 209, 102, 0.85)' },
+    { color: '#ff9a50', glow: 'rgba(255, 154, 80, 0.85)' },
+    { color: '#fd6417', glow: 'rgba(253, 100, 23, 0.8)' },
+    { color: '#fff2b2', glow: 'rgba(255, 242, 178, 0.9)' },
+    { color: '#ff5e8e', glow: 'rgba(214, 7, 101, 0.65)' },
+  ];
+
+  const spawnSparklerBurst = (x, y) => {
+    const core = document.createElement('i');
+    core.className = 'cursor-spark-core';
+    core.style.left = `${x}px`;
+    core.style.top = `${y}px`;
+    document.body.append(core);
+    core.addEventListener('animationend', () => core.remove(), { once: true });
+    setTimeout(() => core.remove(), 400);
+
+    const sparkCount = 4 + Math.floor(Math.random() * 2);
+    const frag = document.createDocumentFragment();
+    const created = [];
+
+    for (let i = 0; i < sparkCount; i += 1) {
+      const spark = document.createElement('i');
+      const isStar = i === 0 || Math.random() < 0.25;
+      spark.className = isStar ? 'cursor-spark cursor-spark--star' : 'cursor-spark';
+
+      const angle = (Math.PI * 2 * i) / sparkCount + (Math.random() - 0.5) * 0.7;
+      const distance = 22 + Math.random() * 34;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance;
+      const gravity = 16 + Math.random() * 22;
+      const deg = (Math.atan2(dy, dx) * 180) / Math.PI;
+      const spin = (dx >= 0 ? 1 : -1) * (10 + Math.random() * 18);
+      const dur = 0.42 + Math.random() * 0.3;
+      const len = 8 + Math.random() * 9;
+      const tone = SPARK_PALETTE[Math.floor(Math.random() * SPARK_PALETTE.length)];
+
+      spark.style.left = `${x}px`;
+      spark.style.top = `${y}px`;
+      spark.style.setProperty('--spark-dx', `${dx.toFixed(1)}px`);
+      spark.style.setProperty('--spark-dy', `${dy.toFixed(1)}px`);
+      spark.style.setProperty('--spark-gravity', `${gravity.toFixed(1)}px`);
+      spark.style.setProperty('--spark-rot', `${deg.toFixed(1)}deg`);
+      spark.style.setProperty('--spark-spin', `${spin.toFixed(1)}deg`);
+      spark.style.setProperty('--spark-dur', `${dur.toFixed(2)}s`);
+      spark.style.setProperty('--spark-len', `${len.toFixed(1)}px`);
+      spark.style.setProperty('--spark-color', tone.color);
+      spark.style.setProperty('--spark-glow', tone.glow);
+
+      frag.append(spark);
+      created.push(spark);
+    }
+
+    document.body.append(frag);
+    created.forEach((spark) => {
+      const cleanup = () => spark.remove();
+      spark.addEventListener('animationend', cleanup, { once: true });
+      setTimeout(cleanup, 900);
+    });
+  };
 
   const resetHeroPointer = () => {
     if (mark) {
@@ -154,17 +215,10 @@ export function initMotion() {
     mark.style.setProperty('--my', `${(event.clientY - rect.top - rect.height / 2) * 0.035}px`);
     mark.style.setProperty('--rot', `${(event.clientX - rect.left - rect.width / 2) * 0.009}deg`);
 
-    if (performance.now() - lastParticle > 70) {
-      lastParticle = performance.now();
-      const particle = document.createElement('i');
-      particle.className = 'cursor-particle';
-      particle.style.left = `${event.clientX}px`;
-      particle.style.top = `${event.clientY}px`;
-      document.body.append(particle);
-
-      const cleanup = () => particle.remove();
-      particle.addEventListener('animationend', cleanup, { once: true });
-      setTimeout(cleanup, 1000);
+    const now = performance.now();
+    if (now - lastBurst > 42) {
+      lastBurst = now;
+      spawnSparklerBurst(event.clientX, event.clientY);
     }
   };
 

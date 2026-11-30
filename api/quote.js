@@ -24,7 +24,7 @@ function buildEmailHtml(data, quote) {
       <p><strong>Cliente:</strong> ${escapeHtml(data.clientName)}</p>
       <p><strong>Correo:</strong> ${escapeHtml(data.clientEmail)}</p>
       <p><strong>WhatsApp / Teléfono:</strong> ${escapeHtml(data.clientPhone || 'No proporcionado')}</p>
-      <p><strong>Evento:</strong> ${escapeHtml(data.eventName)} (${escapeHtml(data.eventType)})</p>
+      <p><strong>Evento:</strong> ${escapeHtml(data.eventName)} (${escapeHtml(data.eventTypeLabel || data.eventType)})</p>
       <p><strong>Fecha estimada:</strong> ${escapeHtml(data.eventDate || 'Por definir')}</p>
       <hr style="border:none;border-top:1px solid #e7d6de;margin:16px 0">
       <h3 style="margin-bottom:8px">Selección</h3>

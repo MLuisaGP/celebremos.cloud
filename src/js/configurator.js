@@ -6,7 +6,7 @@ const EVENT_TYPE_ICONS = {
   'Cumpleaños o reunión familiar': 'fa-solid fa-cake-candles',
   'Despedida / Shower': 'fa-solid fa-champagne-glasses',
   'Evento empresarial': 'fa-solid fa-briefcase',
-  Otro: 'fa-solid fa-sparkles',
+  Otro: 'fa-solid fa-wand-magic-sparkles',
 };
 
 const STEP_META = {
@@ -60,6 +60,29 @@ function formatDateReadable(isoDate) {
   }).format(date);
 }
 
+function getMinAllowedEventDateIso(minDaysAhead = 3, now = new Date()) {
+  const minDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() + minDaysAhead + 1);
+  const y = minDate.getFullYear();
+  const m = String(minDate.getMonth() + 1).padStart(2, '0');
+  const d = String(minDate.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+function isEventDateAfterMinDays(isoDate, minDaysAhead = 3, now = new Date()) {
+  if (!isoDate || !/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return false;
+  const [year, month, day] = isoDate.split('-').map(Number);
+  const selected = new Date(year, month - 1, day);
+  if (
+    selected.getFullYear() !== year ||
+    selected.getMonth() !== month - 1 ||
+    selected.getDate() !== day
+  ) {
+    return false;
+  }
+  const threshold = new Date(now.getFullYear(), now.getMonth(), now.getDate() + minDaysAhead);
+  return selected.getTime() > threshold.getTime();
+}
+
 export function initConfigurator() {
   const packagesGrid = document.querySelector('#packages-grid');
   const modal = document.querySelector('#quote-modal');
@@ -90,11 +113,6 @@ export function initConfigurator() {
   const liveAmount = document.querySelector('#wizard-live-amount');
   const liveSub = document.querySelector('#wizard-live-sub');
 
-  const launcherMode = document.querySelector('#launcher-preview-mode');
-  const launcherPkg = document.querySelector('#launcher-preview-pkg');
-  const launcherAmount = document.querySelector('#launcher-preview-amount');
-  const launcherMeta = document.querySelector('#launcher-preview-meta');
-
   const btnOpenModal = document.querySelector('#btn-open-quote-modal');
   const btnOpenPreview = document.querySelector('#btn-open-quote-preview');
   const btnCloseModal = document.querySelector('#btn-close-quote-modal');
@@ -110,6 +128,11 @@ export function initConfigurator() {
 
   if (!form || !modal || !eventTypeGrid || !packageOptions) {
     return { applyPreset: () => {}, openModal: () => {} };
+  }
+
+  const eventDateInput = form.querySelector('#eventDate');
+  if (eventDateInput) {
+    eventDateInput.min = getMinAllowedEventDateIso(3);
   }
 
   let currentStep = 1;
@@ -192,24 +215,75 @@ export function initConfigurator() {
   // 2. Renderizar tarjetas interactivas de tipo de evento (Paso 1)
   const typeFrag = document.createDocumentFragment();
   EVENT_TYPES.forEach((type, idx) => {
-    const label = document.createElement('label');
-    label.className = 'event-type-card';
+    const isOther = type === 'Otro';
+    const card = document.createElement(isOther ? 'div' : 'label');
+    card.className = isOther ? 'event-type-card event-type-card-other' : 'event-type-card';
 
     const input = document.createElement('input');
     input.type = 'radio';
     input.name = 'eventType';
     input.value = type;
     input.checked = idx === 0;
+    if (isOther) {
+      input.setAttribute('aria-label', 'Otro tipo de evento');
+    }
 
+    const iconWrap = document.createElement('span');
+    iconWrap.className = 'event-type-icon';
+    iconWrap.setAttribute('aria-hidden', 'true');
     const icon = document.createElement('i');
-    icon.className = EVENT_TYPE_ICONS[type] || 'fa-solid fa-sparkles';
-    icon.setAttribute('aria-hidden', 'true');
+    icon.className = EVENT_TYPE_ICONS[type] || 'fa-solid fa-wand-magic-sparkles';
+    iconWrap.append(icon);
 
-    const text = document.createElement('span');
-    text.textContent = type;
+    const check = document.createElement('span');
+    check.className = 'event-type-check';
+    check.setAttribute('aria-hidden', 'true');
+    check.innerHTML = '<i class="fa-solid fa-check"></i>';
 
-    label.append(input, icon, text);
-    typeFrag.append(label);
+    if (isOther) {
+      const body = document.createElement('span');
+      body.className = 'event-type-other-body';
+
+      const text = document.createElement('span');
+      text.className = 'event-type-name';
+      text.textContent = type;
+
+      const otherInput = document.createElement('input');
+      otherInput.type = 'text';
+      otherInput.id = 'eventTypeOther';
+      otherInput.name = 'eventTypeOther';
+      otherInput.className = 'event-type-other-input';
+      otherInput.maxLength = 60;
+      otherInput.placeholder = 'Escribe cuál (ej. Bautizo)';
+      otherInput.setAttribute('aria-label', 'Especifica otro tipo de evento');
+
+      otherInput.addEventListener('focus', () => {
+        if (!input.checked) {
+          input.checked = true;
+          updateSummary();
+        }
+      });
+
+      card.addEventListener('click', (event) => {
+        if (!input.checked) {
+          input.checked = true;
+          updateSummary();
+        }
+        if (event.target !== otherInput) {
+          otherInput.focus();
+        }
+      });
+
+      body.append(text, otherInput);
+      card.append(input, iconWrap, body, check);
+    } else {
+      const text = document.createElement('span');
+      text.className = 'event-type-name';
+      text.textContent = type;
+      card.append(input, iconWrap, text, check);
+    }
+
+    typeFrag.append(card);
   });
   eventTypeGrid.append(typeFrag);
 
@@ -268,6 +342,8 @@ export function initConfigurator() {
 
   function readPayload() {
     const eventType = form.querySelector('input[name="eventType"]:checked')?.value || EVENT_TYPES[0];
+    const eventTypeOther =
+      eventType === 'Otro' ? (form.querySelector('#eventTypeOther')?.value || '').trim() : '';
     const selectedPkg = form.querySelector('input[name="packageId"]:checked')?.value || 'pkg_esencial';
     const paymentMode = form.querySelector('input[name="paymentMode"]:checked')?.value || 'deposit';
     const addonIds = addonCheckbox?.checked ? [addonCheckbox.value] : [];
@@ -275,6 +351,7 @@ export function initConfigurator() {
     return {
       website: form.querySelector('#website')?.value || '',
       eventType,
+      eventTypeOther,
       eventDate: form.querySelector('#eventDate')?.value || '',
       eventName: (form.querySelector('#eventName')?.value || '').trim(),
       packageId: selectedPkg,
@@ -287,10 +364,52 @@ export function initConfigurator() {
     };
   }
 
+  function getEventTypeLabel(payload) {
+    return payload.eventType === 'Otro' && payload.eventTypeOther
+      ? payload.eventTypeOther
+      : payload.eventType;
+  }
+
   function setStatus(message, type = '') {
     if (!statusEl) return;
     statusEl.textContent = message;
     statusEl.className = `form-status wizard-status ${type}`.trim();
+  }
+
+  function setFieldError(fieldId, message = '') {
+    const inputEl = form.querySelector(`#${fieldId}`);
+    const errEl = form.querySelector(`#err-${fieldId}`);
+    const hasError = Boolean(message);
+
+    if (inputEl) {
+      inputEl.classList.toggle('is-invalid', hasError);
+      if (hasError) {
+        inputEl.setAttribute('aria-invalid', 'true');
+      } else {
+        inputEl.removeAttribute('aria-invalid');
+      }
+    }
+    if (errEl) {
+      errEl.textContent = message;
+      errEl.hidden = !hasError;
+    }
+  }
+
+  function clearStepErrors(step) {
+    if (step === 1) {
+      setFieldError('eventTypeOther', '');
+      setFieldError('eventName', '');
+      setFieldError('eventDate', '');
+    } else if (step === 4) {
+      setFieldError('clientName', '');
+      setFieldError('clientEmail', '');
+      setFieldError('clientPhone', '');
+    }
+  }
+
+  function clearAllFieldErrors() {
+    clearStepErrors(1);
+    clearStepErrors(4);
   }
 
   function pulseElement(el) {
@@ -317,7 +436,7 @@ export function initConfigurator() {
     // Resumen del evento en Paso 4
     if (eventRecap) {
       eventRecap.replaceChildren();
-      const chips = [payload.eventType];
+      const chips = [getEventTypeLabel(payload)];
       if (payload.eventName) chips.push(payload.eventName);
       const readableDate = formatDateReadable(payload.eventDate);
       if (readableDate) chips.push(readableDate);
@@ -358,10 +477,6 @@ export function initConfigurator() {
       }
       if (liveAmount) liveAmount.textContent = 'A medida';
       if (liveSub) liveSub.textContent = 'Propuesta personalizada';
-      if (launcherMode) launcherMode.textContent = 'A medida';
-      if (launcherPkg) launcherPkg.textContent = preview.pkg.name;
-      if (launcherAmount) launcherAmount.textContent = 'Personalizado';
-      if (launcherMeta) launcherMeta.textContent = 'Propuesta diseñada según el alcance de tu evento';
     } else {
       const isDeposit = payload.paymentMode === 'deposit';
       if (summaryDueLabel) {
@@ -380,15 +495,6 @@ export function initConfigurator() {
           ? `Hoy: ${formatMxn(preview.dueNowMxn)} MXN (50%)`
           : 'Pago completo · IVA incluido';
       }
-      if (launcherMode) launcherMode.textContent = isDeposit ? '50% anticipo' : '100% completo';
-      if (launcherPkg) {
-        launcherPkg.textContent =
-          payload.addonIds.length > 0 ? `${preview.pkg.name} + App Fotos` : preview.pkg.name;
-      }
-      if (launcherAmount) launcherAmount.textContent = `${formatMxn(preview.dueNowMxn)} MXN`;
-      if (launcherMeta) {
-        launcherMeta.textContent = `Total paquete: ${formatMxn(preview.totalMxn)} MXN (IVA incluido)`;
-      }
     }
 
     if (hasRenderedSummary && nextAmountText !== lastAmountText) {
@@ -399,39 +505,80 @@ export function initConfigurator() {
     hasRenderedSummary = true;
   }
 
+  function validateStep1Fields(payload) {
+    clearStepErrors(1);
+    let firstInvalidId = null;
+
+    if (payload.eventType === 'Otro' && payload.eventTypeOther.length < 2) {
+      setFieldError('eventTypeOther', 'Escribe qué tipo de evento vas a celebrar en la opción "Otro".');
+      firstInvalidId ||= 'eventTypeOther';
+    }
+
+    if (payload.eventName.length <= 3) {
+      setFieldError('eventName', 'El nombre del evento debe tener más de 3 caracteres.');
+      firstInvalidId ||= 'eventName';
+    } else if (payload.eventName.length >= 200) {
+      setFieldError('eventName', 'El nombre del evento debe tener menos de 200 caracteres.');
+      firstInvalidId ||= 'eventName';
+    }
+
+    if (payload.eventDate && !isEventDateAfterMinDays(payload.eventDate, 3)) {
+      setFieldError('eventDate', 'La fecha estimada debe ser mayor a 3 días a partir de hoy.');
+      firstInvalidId ||= 'eventDate';
+    }
+
+    return firstInvalidId;
+  }
+
+  function validateStep4Fields(payload) {
+    clearStepErrors(4);
+    let firstInvalidId = null;
+
+    if (payload.clientName.length < 2) {
+      setFieldError('clientName', 'Por favor escribe tu nombre completo (mínimo 2 caracteres).');
+      firstInvalidId ||= 'clientName';
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.clientEmail)) {
+      setFieldError('clientEmail', 'Ingresa un correo electrónico válido.');
+      firstInvalidId ||= 'clientEmail';
+    }
+
+    if (payload.clientPhone && !/^[0-9+\-\s()]{7,22}$/.test(payload.clientPhone)) {
+      setFieldError('clientPhone', 'El formato de WhatsApp/teléfono no es válido.');
+      firstInvalidId ||= 'clientPhone';
+    }
+
+    return firstInvalidId;
+  }
+
   function validateStep(step) {
     const payload = readPayload();
-    if (step === 1) {
-      if (payload.eventName.length < 2) {
-        setStatus('Escribe el nombre de tu evento para continuar al siguiente paso.', 'err');
-        form.querySelector('#eventName')?.focus();
-        return false;
-      }
-    }
-    if (step === 4) {
-      if (payload.eventName.length < 2) {
-        setStatus('Por favor escribe el nombre de tu evento en el Paso 1.', 'err');
-        goToStep(1, { skipValidation: true });
-        form.querySelector('#eventName')?.focus();
-        return false;
-      }
-      if (payload.clientName.length < 2) {
-        setStatus('Por favor escribe tu nombre para enviarte la cotización.', 'err');
-        form.querySelector('#clientName')?.focus();
-        return false;
-      }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(payload.clientEmail)) {
-        setStatus('Ingresa un correo electrónico válido.', 'err');
-        form.querySelector('#clientEmail')?.focus();
-        return false;
-      }
-      if (payload.clientPhone && !/^[0-9+\-\s()]{7,22}$/.test(payload.clientPhone)) {
-        setStatus('El formato de WhatsApp/teléfono no es válido.', 'err');
-        form.querySelector('#clientPhone')?.focus();
-        return false;
-      }
-    }
     setStatus('');
+
+    if (step === 1) {
+      const firstInvalid = validateStep1Fields(payload);
+      if (firstInvalid) {
+        form.querySelector(`#${firstInvalid}`)?.focus();
+        return false;
+      }
+    }
+
+    if (step === 4) {
+      const firstStep1Invalid = validateStep1Fields(payload);
+      if (firstStep1Invalid) {
+        goToStep(1, { skipValidation: true });
+        validateStep1Fields(payload);
+        form.querySelector(`#${firstStep1Invalid}`)?.focus();
+        return false;
+      }
+      const firstStep4Invalid = validateStep4Fields(payload);
+      if (firstStep4Invalid) {
+        form.querySelector(`#${firstStep4Invalid}`)?.focus();
+        return false;
+      }
+    }
+
     return true;
   }
 
@@ -484,6 +631,7 @@ export function initConfigurator() {
     form.hidden = false;
     if (modalFoot) modalFoot.hidden = false;
     setStatus('');
+    clearAllFieldErrors();
   }
 
   function openModal({ step = 1 } = {}) {
@@ -557,7 +705,7 @@ export function initConfigurator() {
     if (successRecap) {
       successRecap.replaceChildren();
       const rows = [
-        ['Evento', `${payload.eventName} (${payload.eventType})`],
+        ['Evento', `${payload.eventName} (${getEventTypeLabel(payload)})`],
         ['Paquete', preview.pkg.name],
       ];
       if (payload.addonIds.length > 0) {
@@ -645,8 +793,21 @@ export function initConfigurator() {
     }
   });
 
-  form.addEventListener('input', updateSummary);
-  form.addEventListener('change', updateSummary);
+  form.addEventListener('input', (event) => {
+    if (event.target instanceof HTMLElement && event.target.id) {
+      setFieldError(event.target.id, '');
+    }
+    updateSummary();
+  });
+  form.addEventListener('change', (event) => {
+    if (event.target instanceof HTMLInputElement && event.target.name === 'eventType' && event.target.value !== 'Otro') {
+      setFieldError('eventTypeOther', '');
+    }
+    if (event.target instanceof HTMLElement && event.target.id) {
+      setFieldError(event.target.id, '');
+    }
+    updateSummary();
+  });
 
   // Botones externos que precargan y abren el simulador
   document.querySelector('#select-addon-cta')?.addEventListener('click', () => {

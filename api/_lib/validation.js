@@ -50,14 +50,33 @@ export function validateQuotePayload(body) {
     errors.push('Selecciona un tipo de evento válido.');
   }
 
-  const eventName = cleanText(body.eventName, 100);
-  if (eventName.length < 2) {
-    errors.push('Ingresa el nombre o título de tu evento.');
+  const eventTypeOther = eventType === 'Otro' ? cleanText(body.eventTypeOther, 60) : '';
+  const eventTypeLabel = eventType === 'Otro' && eventTypeOther ? eventTypeOther : eventType;
+
+  const eventName = cleanText(body.eventName, 205);
+  if (eventName.length <= 3) {
+    errors.push('El nombre del evento debe tener más de 3 caracteres.');
+  } else if (eventName.length >= 200) {
+    errors.push('El nombre del evento debe tener menos de 200 caracteres.');
   }
 
   const eventDate = cleanText(body.eventDate, 10);
-  if (eventDate && !DATE_RE.test(eventDate)) {
-    errors.push('La fecha del evento debe tener formato AAAA-MM-DD.');
+  if (eventDate) {
+    if (!DATE_RE.test(eventDate)) {
+      errors.push('La fecha del evento debe tener formato AAAA-MM-DD.');
+    } else {
+      const [year, month, day] = eventDate.split('-').map(Number);
+      const selected = new Date(year, month - 1, day);
+      const now = new Date();
+      const threshold = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 3);
+      const validCalendarDate =
+        selected.getFullYear() === year &&
+        selected.getMonth() === month - 1 &&
+        selected.getDate() === day;
+      if (!validCalendarDate || selected.getTime() <= threshold.getTime()) {
+        errors.push('La fecha estimada debe ser mayor a 3 días a partir de hoy.');
+      }
+    }
   }
 
   const packageId = cleanText(body.packageId, 40);
@@ -87,6 +106,8 @@ export function validateQuotePayload(body) {
       clientEmail,
       clientPhone,
       eventType,
+      eventTypeOther,
+      eventTypeLabel,
       eventName,
       eventDate,
       packageId,
