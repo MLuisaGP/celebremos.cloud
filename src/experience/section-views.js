@@ -1,6 +1,7 @@
 ﻿// Trusted presentation registry. JSON can select IDs, never supply render functions.
-const neutral={className:'exp-neutral',overline:false};
-const framed={className:'exp-framed',overline:true};
+import {connectSimulatedRsvp} from './rsvp-service.js';
+const neutral={className:'exp-neutral',mount:mountNeutral};
+const framed={className:'exp-framed',mount:mountFramed};
 const own=(object,key)=>Object.hasOwn(object,key)?object[key]:undefined;
 const presentations={
  'technical-neutral':{hero:{centered:neutral},program:{timeline:neutral},location:{address:neutral},rsvp:{'inline-form':neutral}},
@@ -17,23 +18,32 @@ const renderContent={
   const form=node('form'),label=node('label','Nombre ficticio '),input=node('input');input.name='demo-name';input.value=state.name;input.required=true;input.maxLength=80;label.append(input);
   const choiceLabel=node('label','Asistencia simulada '),select=node('select');select.name='demo-attending';for(const [value,text]of [['yes','Sí'],['no','No']]){const option=node('option',text);option.value=value;select.append(option);}select.value=state.attending;choiceLabel.append(select);
   const submit=node('button','Confirmar solo en memoria');submit.type='submit';const status=node('p',state.submitted?'Simulación registrada en memoria; ningún dato fue enviado.':'');status.setAttribute('role','status');
-  const change=()=>{state.name=input.value;state.attending=select.value;};
-  const send=event=>{event.preventDefault();change();state.submitted=true;status.textContent='Simulación registrada en memoria; ningún dato fue enviado.';onSubmit?.({...state});};
-  input.addEventListener('input',change);select.addEventListener('change',change);form.addEventListener('submit',send);
-  disposers.push(()=>input.removeEventListener('input',change),()=>select.removeEventListener('change',change),()=>form.removeEventListener('submit',send));
+  disposers.push(connectSimulatedRsvp({form,input,select,status,state,onSubmit}));
   form.append(label,choiceLabel,submit,status);element.append(form);
  }
 };
+function mountNeutral({element,section,node,context}) {
+ const heading=node(section.type==='hero'?'h1':'h2',section.content.title||own(headings,section.type));
+ element.append(heading);renderContent[section.type](element,section.content,context);
+ return {heading,content:element};
+}
+// A separate HTML tree, still consuming the same content and RSVP service.
+function mountFramed({element,section,node,context}) {
+ const header=node('header'),content=node('div');
+ const heading=node(section.type==='hero'?'h1':'h2',section.content.title||own(headings,section.type));
+ header.append(node('p','Representación técnica en panel'),heading);
+ content.className='exp-panel-content';renderContent[section.type](content,section.content,context);
+ element.append(header,content);return {heading,content};
+}
 export function mountSectionView(section,presentationId,{node,states,onSubmit}){
  const presentation=resolvePresentation(presentationId,section.type,section.variant);
  const render=own(renderContent,section.type);
  if(!presentation||!render)throw new Error('Unregistered owned section view');
  const element=node('section');element.id='exp-'+section.id;element.className='exp-section '+presentation.className;element.dataset.sectionId=section.id;
- if(presentation.overline)element.append(node('p','Representación técnica en panel'));
- element.append(node(section.type==='hero'?'h1':'h2',section.content.title||own(headings,section.type)));
  const disposers=[];
  const state=states.get(section.id)||{name:'',attending:'yes',submitted:false};if(section.type==='rsvp')states.set(section.id,state);
- render(element,section.content,{node,state,onSubmit,disposers});
+ const roles=presentation.mount({element,section,node,context:{node,state,onSubmit,disposers}});
  if(section.content.cover)element.append(node('p',`Recurso técnico omitido: ${section.content.cover.alt}. 01A no descarga medios.`));
- return {element,fingerprint:presentationId+JSON.stringify(section),dispose:()=>{disposers.forEach(fn=>fn());element.remove();}};
+ let disposed=false;
+ return {element,roles,fingerprint:presentationId+JSON.stringify(section),dispose:()=>{if(disposed)return;disposed=true;disposers.forEach(fn=>fn());element.remove();}};
 }

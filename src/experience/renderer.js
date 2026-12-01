@@ -1,5 +1,6 @@
-﻿import { createRenderPlan } from '../../shared/experience/plan.js';
+import { createRenderPlan } from '../../shared/experience/plan.js';
 import { mountSectionView, resolvePresentation } from './section-views.js';
+import {createMountScope} from './integration/mount-scope.js';
 export function createRenderer(root,options={}) {
   if(!root?.ownerDocument)throw new TypeError('Se requiere una raíz DOM.');
   const doc=root.ownerDocument;
@@ -9,6 +10,25 @@ export function createRenderer(root,options={}) {
   const nav=node('nav');nav.setAttribute('aria-label','Información del evento de prueba');
   const body=node('div');body.className='exp-sections';
   const notice=node('p','Material técnico ficticio. Los perfiles narrativos se validan, pero 01A solo muestra información directa.');notice.className='exp-notice';
+  function mountRecord(section,plan) {
+    const view=mountSectionView(section,plan.presentationId,{node,states,onSubmit:options.onSimulatedSubmit});
+    const scope=createMountScope(),originalChildren=new Set(view.element.children);
+    let disposed=false;
+    try { scope.own(options.mountDecoration?.({section,element:view.element,roles:{...view.roles},scope})); }
+    catch(error) {
+      const cleanupErrors=scope.dispose();
+      for(const child of [...view.element.children])if(!originalChildren.has(child))child.remove();
+      plan.diagnostics.push({code:'DECORATION_FAILED',path:'/sections/'+section.id,message:String(error),severity:'warning'});
+      for(const failure of cleanupErrors)plan.diagnostics.push({code:'DECORATION_CLEANUP_FAILED',path:'/sections/'+section.id,message:String(failure),severity:'warning'});
+      options.onDecorationError?.(error);
+    }
+    return {...view,dispose(){
+      if(disposed)return;
+      disposed=true;
+      const errors=scope.dispose();view.dispose();
+      errors.forEach(error=>options.onDecorationError?.(error));
+    }};
+  }
   function update(config) {
     if(destroyed)return {ok:false,diagnostics:[{code:'RENDERER_DESTROYED',path:'',message:'Crea una instancia nueva.',severity:'error'}]};
     const plan=createRenderPlan(config,options);if(!plan.ok)return plan;
@@ -16,7 +36,7 @@ export function createRenderer(root,options={}) {
     const active=doc.activeElement,activeSection=active?.closest?.('[data-section-id]')?.dataset.sectionId;
     const activeName=active?.name,activeHref=active?.tagName==='A'?active.getAttribute('href'):null;
     for(const [id,record]of records)if(!plan.sections.some(s=>s.id===id)){record.dispose();records.delete(id);}
-    for(const section of plan.sections){let record=records.get(section.id);if(record&&record.fingerprint!==plan.presentationId+JSON.stringify(section)){record.dispose();records.delete(section.id);record=null;}if(!record){record=mountSectionView(section,plan.presentationId,{node,states,onSubmit:options.onSimulatedSubmit});records.set(section.id,record);}const index=plan.sections.indexOf(section);if(body.children[index]!==record.element)body.insertBefore(record.element,body.children[index]||null);}
+    for(const section of plan.sections){let record=records.get(section.id);if(record&&record.fingerprint!==plan.presentationId+JSON.stringify(section)){record.dispose();records.delete(section.id);record=null;}if(!record){record=mountRecord(section,plan);records.set(section.id,record);}const index=plan.sections.indexOf(section);if(body.children[index]!==record.element)body.insertBefore(record.element,body.children[index]||null);}
     nav.replaceChildren();for(const link of plan.navigation){const a=node('a',link.label);a.href='#exp-'+link.id;nav.append(a);}
     const colors={accent:'--exp-accent',background:'--exp-background',text:'--exp-text'};
     for(const [key,variable]of Object.entries(colors))root.style.setProperty(variable,plan.tokens[key]);
@@ -35,5 +55,5 @@ export function createRenderer(root,options={}) {
     }
     return plan;
   }
-  return {mount:update,update,destroy(){if(destroyed)return;for(const record of records.values())record.dispose();records.clear();states.clear();root.replaceChildren();root.classList.remove('exp-root');for(const p of ['--exp-accent','--exp-background','--exp-text'])root.style.removeProperty(p);delete root.dataset.spacing;current=null;destroyed=true;},getSectionRoot:sectionId=>records.get(sectionId)?.element||null,getSnapshot:()=>current?structuredClone(current):null};
+  return {mount:update,update,destroy(){if(destroyed)return;for(const record of records.values())record.dispose();records.clear();states.clear();root.replaceChildren();root.classList.remove('exp-root');for(const p of ['--exp-accent','--exp-background','--exp-text'])root.style.removeProperty(p);delete root.dataset.spacing;current=null;destroyed=true;},getSectionRoot:sectionId=>records.get(sectionId)?.element||null,getSectionRoles:sectionId=>{const roles=records.get(sectionId)?.roles;return roles?{...roles}:null;},getSnapshot:()=>current?structuredClone(current):null};
 }
