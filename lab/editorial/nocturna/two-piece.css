@@ -1,0 +1,51 @@
+#invitation[data-opening=true] .nocturna-date-section,#invitation[data-opening=true] .nocturna-rsvp{display:none}
+#invitation .two-piece-opening{position:absolute;inset:0;z-index:20;overflow:hidden;isolation:isolate;--paper:#302824;--liner:#65503e}
+#invitation .opening-surface{position:absolute;inset:0;background:radial-gradient(ellipse at 40% 36%,#8a64434a,transparent 50%),linear-gradient(120deg,#1c1513a8,#140f0cdb),var(--scenario) 44% 50%/cover no-repeat}
+#invitation .opening-surface:before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 43%,transparent 10%,#100b08a0 90%)}
+#invitation .wax-camera{position:absolute;inset:0;perspective:1000px;pointer-events:none}
+#invitation .back-layer{z-index:2}#invitation .piece{z-index:4}#invitation .pocket-layer{z-index:5}#invitation .flap-layer{z-index:6}#invitation .flap-layer.is-open{z-index:3}
+#invitation .wax-env{position:absolute;transform-style:preserve-3d;transform-origin:center;will-change:transform}
+#invitation .wax-back,#invitation .wax-front,#invitation .wax-flap{position:absolute;inset:0}
+#invitation .wax-back{background:linear-gradient(128deg,#b2967640,#130d0b77),var(--material-tile) center/480px repeat;border:1px solid #8c79565e;box-shadow:0 24px 42px #080503c9,0 4px 7px #21160f3d,inset 0 0 24px #0b070780}
+#invitation .wax-front svg>path:nth-of-type(1),#invitation .wax-front svg>path:nth-of-type(3),#invitation .wax-front svg>path:nth-of-type(5),#invitation .wax-flapface:first-child>svg>path:nth-of-type(1),#invitation .wax-reverse>svg>path:nth-of-type(1){fill:var(--paper);stroke:#2b1a10;stroke-opacity:.8;stroke-width:.8}
+#invitation .wax-front svg>path:nth-of-type(2),#invitation .wax-front svg>path:nth-of-type(4){fill:var(--mat-side)}
+#invitation .wax-front svg>path:nth-of-type(6){fill:var(--mat-bottom)}
+#invitation .wax-front svg>path:nth-of-type(7),#invitation .wax-flapface:first-child>svg>path:nth-of-type(3),#invitation .wax-reverse>svg>path:nth-of-type(3){opacity:0}
+#invitation .wax-front svg>path:nth-of-type(8),#invitation .wax-flapface:first-child>svg>path:nth-of-type(4){stroke:#e1b48a;stroke-opacity:.30;opacity:.65;stroke-width:.8}
+#invitation .wax-flapface:first-child>svg>path:nth-of-type(2){fill:var(--mat-flap)}
+#invitation .wax-liner{position:absolute;inset:7px;background:linear-gradient(130deg,#f9d9ae0a,#1d100d1a),var(--liner-tile) center/480px repeat;clip-path:polygon(0 0,100% 0,100% 73%,50% 92%,0 73%);opacity:.9}
+#invitation .wax-front svg,#invitation .wax-flap svg{width:100%;height:100%;overflow:visible;display:block}
+#invitation .wax-flap{height:64%;transform-origin:50% 0;transform-style:preserve-3d;will-change:transform}
+#invitation .wax-flapface{position:absolute;inset:0;backface-visibility:hidden}
+#invitation .wax-flapface:first-child{filter:drop-shadow(0 2px 2px #1c100c68)}
+#invitation .wax-flapface.wax-reverse{transform:rotateX(180deg)}#invitation .wax-flapface.wax-reverse svg{transform:scaleY(-1)}
+#invitation .wax-flapface.wax-reverse svg>path:nth-of-type(2){fill:var(--liner-pattern);stroke-opacity:.23}
+#invitation .wax-seal{position:absolute;width:17%;aspect-ratio:1;left:41.5%;top:70%;filter:drop-shadow(0 .8px 1px #23100865) drop-shadow(0 1.6px 2px #23100828)}
+#invitation .wax-body{position:absolute;inset:-4%;background-position:center;background-size:contain;background-repeat:no-repeat}
+#invitation .wax-body svg{position:absolute;inset:0;width:100%;height:100%}
+#invitation .piece{position:absolute;transform-origin:0 0;pointer-events:none}
+#invitation .piece-paper{position:absolute;inset:calc(-1 * var(--pad-y)) calc(-1 * var(--pad-x));background:var(--letter-tile) center/480px repeat;border:1px solid #b0967355;box-shadow:0 12px 28px #09060399}
+#invitation .piece-paper:after{content:'';position:absolute;inset:8px;border:1px solid #8e663f80;background:var(--ornament-tile) right bottom/min(18%,110px) auto no-repeat;opacity:.6}
+#invitation .text-piece>.copy{position:relative;visibility:visible!important;opacity:1!important;width:100%;height:100%;overflow:visible}
+#invitation .photo-piece>.portrait-plane{position:relative!important;left:0!important;top:0!important;width:100%!important;height:100%!important;visibility:visible!important;opacity:1!important}
+#invitation .photo-piece .portrait-clip{mask-image:none}
+#invitation .photo-piece .piece-paper:after{background:none}
+#invitation .photo-piece .piece-paper{background:linear-gradient(135deg,#edc89427,#10080550),var(--photo-tile) center/480px repeat;border-color:#ae85555c}
+#invitation [data-letter=ivory] .text-piece .piece-paper{background:linear-gradient(130deg,#fff5de1c,#8f5e321c),var(--letter-tile) center/480px repeat;border-color:#b28b60}
+#invitation [data-letter=dark] .text-piece .piece-paper{background:linear-gradient(135deg,#e8b67f19,#10080550),var(--letter-tile) center/480px repeat;border-color:#ae85555c}
+#invitation [data-letter=ivory] .text-piece{color:var(--piece-ink,#493325)}
+#invitation [data-letter=ivory] .text-piece .eyebrow,#invitation [data-letter=ivory] .text-piece .micro{color:inherit}
+#invitation [data-ornament=dry] .piece-paper:after{filter:grayscale(1) contrast(.55) drop-shadow(.6px .6px 0 #fff6df99);opacity:.57}
+#invitation [data-ornament=foil] .piece-paper:after{filter:sepia(1) saturate(1.5) brightness(1.12);opacity:.75}
+#invitation [data-material=dorado] .wax-back{background:linear-gradient(135deg,#fff4df10,#48291b10),var(--material-tile) center/480px repeat;box-shadow:0 12px 26px #08050366,0 2px 4px #21160f1c,inset 0 0 8px #4229110c}
+#invitation [data-material=dorado] .wax-front svg>path:nth-of-type(2),#invitation [data-material=dorado] .wax-front svg>path:nth-of-type(4){fill:var(--light-side)}
+#invitation [data-material=dorado] .wax-front svg>path:nth-of-type(6){fill:var(--light-bottom)}
+#invitation [data-material=dorado] .wax-flapface:first-child>svg>path:nth-of-type(2){fill:var(--light-flap)}
+#invitation [data-material=dorado] .wax-flapface:first-child{filter:drop-shadow(0 1px 1.5px #57391e40)}
+#invitation .opening-controls{position:absolute;z-index:12;inset:auto 18px 18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#invitation .opening-controls button{min-height:44px;padding:12px 18px;color:var(--ink);background:#18120ee8;border:1px solid #dec09a8c;cursor:pointer}
+#invitation .opening-controls button[hidden]{display:none}
+#invitation .opening-caption{position:absolute;z-index:11;bottom:85px;left:18px;right:18px;text-align:center;font:italic clamp(24px,2.6vw,36px)/1.1 var(--serif)}
+#invitation .opening-caption[hidden]{display:none}
+#invitation .opening-caption p{margin:9px 0 17px;font:inherit}
+@media(max-width:640px){#invitation .text-piece>.copy{text-align:center}#invitation .opening-controls{bottom:12px}#invitation .opening-controls button{padding:9px 12px;font-size:12px}}

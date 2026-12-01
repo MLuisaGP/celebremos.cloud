@@ -78,7 +78,7 @@ export class ExperienceController {
   this.state.phase=this.hasOpening()?'closed':this.isDocument()?'direct':'touring';this.state.resumePhase=this.state.phase;this.emit();if(this.state.phase==='touring')this.enterScene();}
  update(config){
   if(this.state.phase==='destroyed')return {ok:false,diagnostics:[{code:'DESTROYED'}]};const plan=createRenderPlan(config,this.planOptions);if(!plan.ok)return plan;
-  const oldIndex=Math.max(0,this.index()),oldPhase=this.state.phase,oldResume=this.state.resumePhase;this.state.runGeneration++;this.stopAll();
+  const oldIndex=Math.max(0,this.index()),oldPhase=this.state.phase,oldResume=this.state.resumePhase,openingProgress=this.handles.get('opening')?.progress;this.state.runGeneration++;this.stopAll();
   this.audio?.cancel();const survivors=new Set(config.sections.map(s=>s.id));for(const id of this.revealed)if(!survivors.has(id))this.revealed.delete(id);this.config=structuredClone(config);this.plan=plan;this.render(config);if(!plan.scenes.some(s=>s.id===this.state.activeSceneId))this.state.activeSceneId=plan.scenes[Math.min(oldIndex,plan.scenes.length-1)]?.id||null;
   if(this.interactions.size){this.state.pauseReasons.add('user');this.audio?.suspend('user');this.interactions.clear();this.state.pauseReasons.delete('interaction');this.audio?.resume('interaction');}
   if(!config.experience.audio.enabled)this.audio?.cancel();
@@ -87,7 +87,7 @@ export class ExperienceController {
   else if(oldPhase==='closed')this.state.phase=this.hasOpening()?'closed':this.isDocument()?'direct':'touring';
   else if(oldPhase==='opening'||oldPhase==='paused'&&oldResume==='opening'){
     if(!this.hasOpening())this.enterContent();
-    else{this.state.phase='opening';this.state.resumePhase='opening';if(this.state.pauseReasons.size)this.state.phase='paused';this.run('opening','opening',null,()=>this.enterContent());}
+    else{this.state.phase='opening';this.state.resumePhase='opening';if(this.state.pauseReasons.size)this.state.phase='paused';this.run('opening','opening',null,()=>this.enterContent());const opening=this.handles.get('opening');if(openingProgress!==undefined){opening?.seek?.(openingProgress);if(!this.state.pauseReasons.size)opening?.play();}}
   }else{this.state.phase=this.isDocument()?'direct':this.state.pauseReasons.size?'paused':'touring';this.state.resumePhase=this.isDocument()?'direct':'touring';}
   if(this.state.phase==='touring')this.enterScene();else this.emit();return plan;
  }

@@ -9,7 +9,7 @@ function hero({element,section,node}){
  const link=node('a',section.nextSectionId==='rsvp-main'?'Confirmar asistencia →':'Descubrir el gran día ↓');link.className='jump';link.href='#exp-'+section.nextSectionId;
  copy.append(eyebrow,heading,line(node),description,date);if(section.nextSectionId)copy.append(link);element.append(copy);
  let portrait;
- if(section.variant!=='type-only'&&section.media){const plane=node('div');plane.className='portrait-plane';const clip=node('div');clip.className='portrait-clip';portrait=node('img');portrait.src=section.media.url;portrait.alt=section.content.cover.alt;portrait.width=section.media.width;portrait.height=section.media.height;portrait.className='portrait';clip.append(portrait);plane.append(clip);element.append(plane);}
+ if(section.variant!=='type-only'&&section.media){const plane=node('div');plane.className='portrait-plane';const clip=node('div');clip.className='portrait-clip';portrait=node('img');if(!section.media.defer)portrait.src=section.media.url;portrait.alt=section.content.cover.alt;portrait.width=section.media.width;portrait.height=section.media.height;portrait.className='portrait';clip.append(portrait);plane.append(clip);element.append(plane);}
  return {heading,content:copy,portrait};
 }
 function date({element,section,node}){

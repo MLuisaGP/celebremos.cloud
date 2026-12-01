@@ -67,6 +67,27 @@ with zipfile.ZipFile(args.zip_path) as archive:
                           ('liner.webp', 'cafe-leche.webp')]:
         assets[alias] = assets[source]
     html = archive.read(prefix + 'referencia/Nocturna_Champagne_Referencia_Artistica_M05.html').decode('utf-8-sig')
+    # Keep the source envelope SVG locally, rather than publishing its artwork.
+    def capture_div(class_name):
+        start = re.search(r'<div\b[^>]*class="[^"]*\b' + re.escape(class_name) + r'\b[^"]*"[^>]*>', html)
+        if start is None:
+            raise SystemExit('Missing frozen envelope part: ' + class_name)
+        depth = 0
+        for token in re.finditer(r'</?div\b[^>]*>', html[start.start():]):
+            depth += -1 if token.group().startswith('</') else 1
+            if depth == 0:
+                return html[start.start():start.start() + token.end()]
+        raise SystemExit('Incomplete frozen envelope part.')
+    urls = {asset['sha256']: asset['url'] for asset in assets.values()}
+    def local_image(match):
+        import base64
+        digest = sha(base64.b64decode(match.group(1)))
+        if digest not in urls:
+            raise SystemExit('Unknown embedded envelope resource.')
+        return urls[digest]
+    opening_art = {name: re.sub(r'data:image/[^;]+;base64,([A-Za-z0-9+/=]+)', local_image, capture_div(name))
+                   for name in ['wax-back', 'wax-front', 'wax-flap']}
+    (pilot / 'opening-art.local.json').write_text(json.dumps(opening_art, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     engraving = re.search(r'<svg class="m04-engraving".*?</svg>', html, re.S).group(0)
     (pilot / 'engraving.local.js').write_text('export const engraving=' + json.dumps(engraving) + ';\n', encoding='utf-8')
     (pilot / 'assets.local.json').write_text(json.dumps(assets, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

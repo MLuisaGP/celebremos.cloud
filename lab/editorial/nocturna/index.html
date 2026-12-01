@@ -4,8 +4,14 @@
 <aside class="pilot-controls" id="inspector" aria-label="Inspector artístico local" hidden>
 <strong>Nocturna Champagne M05</strong><button id="minimize">Minimizar inspector</button><span>Ensayo interno autorizado. Sin derechos comerciales aprobados.</span>
 <label>Composición <select id="variant"><option value="portrait-full">Retrato completo</option><option value="portrait-close" selected>Acercamiento</option><option value="type-only">Sin retrato</option></select></label>
-<label>Perfil <select id="profile"><option value="essential">Esencial · estático</option><option value="subtle">Sutil · composición final</option><option value="immersive">Inmersiva · composición final</option></select></label>
-<label>Protagonista <input id="hosts" value="Valentina" maxlength="150"></label>
+<label>Perfil <select id="profile"><option value="essential">Esencial · acceso directo</option><option value="subtle">Sutil · 1100 ms</option><option value="immersive" selected>Inmersiva · 2600 ms</option></select></label>
+<label>Entrada <select id="entry"><option value="pieces">Sobre de dos piezas</option><option value="direct">Entrada directa</option></select></label>
+<div><button id="open">Abrir invitación</button><button id="direct">Omitir / directo</button><button id="replay">Repetir apertura</button></div><p id="opening-phase" role="status"></p>
+<label>Material del sobre <select id="opening-material"><option value="champagne">Champagne</option><option value="cafe-leche">Café con leche</option><option value="dorado">Dorado</option></select></label>
+<label>Carta <select id="opening-letter"><option value="ivory">Marfil</option><option value="dark">Oscura</option></select></label>
+<label>Lacre <select id="opening-seal"><option value="laurel">Bronce · laurel</option><option value="plain">Bronce · clásico</option><option value="dark">Bronce oscuro</option></select></label>
+<label>Ornamento <select id="opening-ornament"><option value="botanical">Botánico</option><option value="dry">Seco</option><option value="foil">Foil suave</option><option value="none">Ninguno</option></select></label>
+<label>Protagonista <input id="hosts" value="Valentina" maxlength="80"></label>
 <label>Descripción <input id="description" value="Una noche para recordar." maxlength="500"></label>
 <label><input id="date" type="checkbox" checked> Mostrar fecha</label><label><input id="rsvp" type="checkbox" checked> Mostrar RSVP simulado</label>
 <details id="materials"><summary>Materiales M05 · inspección estática</summary><div id="material-host"></div></details>
