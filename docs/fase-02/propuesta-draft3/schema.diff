@@ -1,0 +1,132 @@
+--- a/shared/experience/config.schema.json
++++ b/PROPOSAL_ONLY/config.schema.json
+@@ -1,11 +1,11 @@
+ {
+   "$schema": "https://json-schema.org/draft/2020-12/schema",
+-  "$id": "https://celebremos.cloud/contracts/experience/1.0.0-draft.2",
+-  "title": "ExperienceConfig 1.0.0-draft.2 ? technical core",
++  "$id": "https://celebremos.cloud/contracts/experience/1.0.0-draft.3",
++  "title": "PROPOSAL ONLY - ExperienceConfig draft.3",
+   "type": "object",
+   "properties": {
+     "schemaVersion": {
+-      "const": "1.0.0-draft.2"
++      "const": "1.0.0-draft.3"
+     },
+     "configId": {
+       "type": "string",
+@@ -36,12 +36,24 @@
+           "type": "string",
+           "minLength": 2,
+           "maxLength": 60
++        },
++        "startsAt": {
++          "anyOf": [
++            {
++              "type": "string",
++              "maxLength": 40
++            },
++            {
++              "type": "null"
++            }
++          ]
+         }
+       },
+       "required": [
+         "typeId",
+         "locale",
+-        "timezone"
++        "timezone",
++        "startsAt"
+       ],
+       "additionalProperties": false
+     },
+@@ -57,13 +69,25 @@
+           "maxLength": 60
+         },
+         "registryVersion": {
+-          "const": "1.0.0-draft.2"
++          "const": "1.0.0-draft.3"
++        },
++        "direction": {
++          "$ref": "#/$defs/ref"
++        },
++        "palettePreset": {
++          "$ref": "#/$defs/ref"
++        },
++        "typographyPreset": {
++          "$ref": "#/$defs/ref"
+         }
+       },
+       "required": [
+         "familyId",
+         "version",
+-        "registryVersion"
++        "registryVersion",
++        "direction",
++        "palettePreset",
++        "typographyPreset"
+       ],
+       "additionalProperties": false
+     },
+@@ -160,6 +184,9 @@
+           },
+           {
+             "$ref": "#/$defs/rsvpContent"
++          },
++          {
++            "$ref": "#/$defs/dateContent"
+           }
+         ]
+       },
+@@ -559,17 +586,6 @@
+           },
+           "maxItems": 20
+         },
+-        "startsAt": {
+-          "anyOf": [
+-            {
+-              "type": "string",
+-              "maxLength": 40
+-            },
+-            {
+-              "type": "null"
+-            }
+-          ]
+-        },
+         "description": {
+           "type": "string",
+           "maxLength": 2000
+@@ -596,7 +612,6 @@
+       "required": [
+         "title",
+         "hosts",
+-        "startsAt",
+         "description"
+       ],
+       "additionalProperties": false
+@@ -672,6 +687,24 @@
+         "description"
+       ],
+       "additionalProperties": false
++    },
++    "dateContent": {
++      "type": "object",
++      "properties": {
++        "title": {
++          "type": "string",
++          "minLength": 1,
++          "maxLength": 199
++        },
++        "source": {
++          "const": "event-start"
++        }
++      },
++      "required": [
++        "title",
++        "source"
++      ],
++      "additionalProperties": false
+     }
+   }
+ }

@@ -1,5 +1,7 @@
 # Arquitectura propuesta de Editorial y compatibilidad
 
+Actualización ejecutiva: la dirección será explícita y registrada, y date una sección independiente con fuente temporal única. La alternativa de inferir dirección que se estudia abajo queda descartada por instrucción posterior. Ver [propuesta efectiva para aprobación](08-contrato-minimo-draft3.md).
+
 **Propuesta, no implementación ni modificación de draft.2.** Archivos revisados: `shared/experience/{config.schema.json,registries.json,validation.js,plan.js}`, `src/experience/{renderer.js,section-views.js}`, `src/experience/immersive/{controller.js,native-motion.js,compositions.js,audio.js}`, laboratorios y pruebas de núcleo/immersive. La familia editorial ya existe como `0.1.0-exploration`, planned, implementationId null: declarar una familia no la hace renderizable.
 
 ## Representaciones independientes

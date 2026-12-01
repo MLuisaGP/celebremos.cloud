@@ -1,5 +1,7 @@
 # Propuesta de corte vertical 02A y aceptación
 
+Actualización ejecutiva: se seleccionaron sobre de dos piezas y entrada directa; fecha será sección independiente. Animated Mailing se difiere. Las decisiones abiertas anteriores se conservan abajo como historial, pero prevalece [el control ejecutivo](07-control-ejecutivo.md) y la [revisión mínima propuesta](08-contrato-minimo-draft3.md). P01–P12 permanecen vigentes. Se autorizaron extensiones técnicas sin arte, no la aplicación del contrato ni la integración artística completa.
+
 **Detenerse para revisión. Nada de este corte está implementado.** Ruta propuesta local aislada: `/lab/editorial/nocturna/`, sin entrada comercial, links públicos ni despliegue. Stack JavaScript/Vite, renderer, servicios simulados compartidos y ExperienceController existentes.
 
 ## Alcance propuesto

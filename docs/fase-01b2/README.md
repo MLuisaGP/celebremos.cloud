@@ -2,6 +2,8 @@
 
 Estado actualizado 2026-12-01: **01B.2 ya fue publicado con autorización posterior** en `43131cb7be800b221b22b20c581b6d3b9c6a1a16`, verificado contra `origin/yesi`. Las nuevas correcciones de cierre siguen locales y sin commit/push. Ver [cierre técnico](01-cierre-tecnico.md) y [preparación artística 02.0](../fase-02/README.md).
 
+Actualización de consolidación: las correcciones de cierre y documentación técnica 02.0 también se publicaron con autorización en `a843cb623eb1b49fe1a51551f1adc13f23cfcf22`. Referencias artísticas excluidas. El [control ejecutivo](../fase-02/07-control-ejecutivo.md) distingue esa publicación de la infraestructura técnica nueva que sigue local.
+
 El reporte siguiente conserva las mediciones de la entrega original. No es Editorial ni producto terminado. No se instalaron dependencias ni se ejecutó despliegue. ExperienceConfig sigue en `1.0.0-draft.2` y el schema no se modificó.
 
 ## Rutas locales

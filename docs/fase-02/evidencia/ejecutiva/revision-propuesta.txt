@@ -1,0 +1,1 @@
+﻿Proposal structural review passed: shape, required refs, single date source, optional view and draft.2 separation. Semantic registry/migration tests pending approval.

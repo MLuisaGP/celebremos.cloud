@@ -1,0 +1,57 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "checks": [
+    {
+      "name": "mounted",
+      "passed": true
+    },
+    {
+      "name": "one-form",
+      "passed": true
+    },
+    {
+      "name": "neutral-tree",
+      "passed": true
+    },
+    {
+      "name": "independent-tree",
+      "passed": true
+    },
+    {
+      "name": "state-and-focus",
+      "passed": true
+    },
+    {
+      "name": "same-content",
+      "passed": true
+    },
+    {
+      "name": "single-form-after-switch",
+      "passed": true
+    },
+    {
+      "name": "live-geometry",
+      "passed": true
+    },
+    {
+      "name": "scroll-reversible",
+      "passed": true
+    },
+    {
+      "name": "reduced-cleans-motion",
+      "passed": true
+    },
+    {
+      "name": "twenty-cycles-clean",
+      "passed": true
+    },
+    {
+      "name": "no-uncaught-errors",
+      "passed": true
+    },
+    {
+      "name": "no-external-network",
+      "passed": true
+    }
+  ]
+}

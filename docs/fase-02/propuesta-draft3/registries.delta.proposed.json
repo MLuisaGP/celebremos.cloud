@@ -1,0 +1,106 @@
+{
+  "proposalOnly": true,
+  "version": "1.0.0-draft.3",
+  "family": {
+    "id": "editorial",
+    "creativeCode": "CC-F01",
+    "version": "0.2.0-proposal",
+    "status": "planned",
+    "implementationId": null
+  },
+  "directions": [
+    {
+      "id": "nocturna",
+      "version": "0.1.0-proposal",
+      "status": "experimental"
+    },
+    {
+      "id": "intima",
+      "version": "0.1.0-proposal",
+      "status": "exploration"
+    },
+    {
+      "id": "de-autor",
+      "version": "0.1.0-proposal",
+      "status": "exploration"
+    }
+  ],
+  "presets": {
+    "palette": [
+      {
+        "id": "nocturna-base-v24",
+        "version": "0.1.0-proposal",
+        "directionId": "nocturna",
+        "status": "pending-art-approval",
+        "implementationId": null
+      }
+    ],
+    "typography": [
+      {
+        "id": "nocturna-system-v24",
+        "version": "0.1.0-proposal",
+        "directionId": "nocturna",
+        "status": "reference-only",
+        "implementationId": null
+      }
+    ]
+  },
+  "representations": [
+    {
+      "directionId": "nocturna",
+      "type": "hero",
+      "variants": [
+        "portrait-full",
+        "portrait-close",
+        "type-only"
+      ]
+    },
+    {
+      "directionId": "nocturna",
+      "type": "date",
+      "variants": [
+        "editorial-date"
+      ]
+    },
+    {
+      "directionId": "nocturna",
+      "type": "rsvp",
+      "variants": [
+        "inline-form"
+      ]
+    }
+  ],
+  "contentSchemas": {
+    "date": "dateContent"
+  },
+  "openings": [
+    {
+      "id": "editorial-two-piece",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "profiles": [
+        "immersive",
+        "subtle"
+      ],
+      "fallback": "none",
+      "implementationId": null
+    }
+  ],
+  "motion": [
+    {
+      "id": "editorial-native-pilot",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "implementationId": null,
+      "passages": [
+        {
+          "sourceType": "hero",
+          "destinationType": "date",
+          "driver": "natural-scroll",
+          "fallback": "static",
+          "onDisabledSection": "omit"
+        }
+      ]
+    }
+  ]
+}

@@ -4,6 +4,8 @@ Estado: propuesta para revisión, **sin integración artística de 02A**. Fecha:
 
 Actualización ejecutiva: autorizada la consolidación selectiva del cierre/documentación. Las referencias creativas y capturas se conservan **solo localmente**, excluidas mediante `.gitignore` de este directorio; sus enlaces no estarán disponibles en un clon remoto. La revisión mínima de contrato y los puntos de extensión se describen en [control ejecutivo](07-control-ejecutivo.md). No se autoriza aplicar el nuevo contrato ni desplegar.
 
+Último punto de control: [propuesta concreta draft.3](08-contrato-minimo-draft3.md), [extensiones preparadas y primer hito](09-infraestructura-hito.md). Sustituyen las alternativas abiertas de los documentos iniciales en dirección explícita, apertura de dos piezas y fecha independiente. Los documentos iniciales se conservan como auditoría histórica.
+
 Actualización: se comparó también `Nocturna_v24_Entrega_Artistica_Codex_r1.zip`. El HTML, las 111 capturas y los 22 recursos son idénticos al paquete anterior; solo hay correcciones documentales. Ver [comparación r1](06-revision-paquete-r1.md). La referencia original se conserva intacta.
 
 Se encontró `Nocturna_v24_Entrega_Artistica_Codex.zip` en Descargas. Se conservó el HTML exacto, documentación original y metadata de recursos en [referencia](referencia/). Esa copia es evidencia local de dirección creativa, no código del runtime, fixture funcional ni medio aprobado para publicar. No se incluyeron las 111 capturas ni los recursos extraídos por separado. El HTML contiene sus imágenes embebidas; mantenerlo fuera de publicaciones y revisión pública hasta aclarar derechos.
