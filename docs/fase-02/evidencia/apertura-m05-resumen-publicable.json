@@ -1,0 +1,702 @@
+{
+  "baseline": "c7346084be57b0e11d1572a20aba5aac9251c7aa",
+  "scope": "first functional two-piece opening; artistic binaries and local manifests excluded",
+  "checks": [
+    {
+      "name": "390-portrait-full-champagne",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-dorado",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-champagne",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-dorado",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-champagne",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-dorado",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-champagne",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-dorado",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-champagne",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-dorado",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-champagne",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-dorado",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-champagne",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-dorado",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-champagne",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-dorado",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-champagne",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-champagne-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-champagne-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-champagne-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-cafe-leche",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-cafe-leche-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-cafe-leche-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-cafe-leche-clean",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-dorado",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-dorado-update-progress",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-dorado-landing",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-dorado-clean",
+      "passed": true
+    },
+    {
+      "name": "resize-preserves-progress",
+      "passed": true
+    },
+    {
+      "name": "reduced-cancels-overlay",
+      "passed": true
+    },
+    {
+      "name": "restoring-motion-does-not-replay",
+      "passed": true
+    },
+    {
+      "name": "twenty-cycles",
+      "passed": true
+    },
+    {
+      "name": "no-uncaught-errors",
+      "passed": true
+    }
+  ],
+  "profiles": [
+    {
+      "name": "subtle-1100-real-completion",
+      "passed": true
+    },
+    {
+      "name": "essential-no-opening",
+      "passed": true
+    },
+    {
+      "name": "initial-reduced-no-opening",
+      "passed": true
+    }
+  ],
+  "fallback": {
+    "fallback": true,
+    "message": "Medios M05 ausentes. Ejecuta python test-support/prepare-m05-local.py con el ZIP autorizado. Fallback técnico ficticio; no es Nocturna artística.",
+    "forms": 1,
+    "images": 0
+  },
+  "performance": {
+    "budgetBytes": 358400,
+    "samplesPerScenario": 1,
+    "rows": [
+      {
+        "width": 390,
+        "port": 5173,
+        "entry": "pieces",
+        "preloadMs": 68,
+        "samples": [
+          {
+            "stage": "closed",
+            "transferBytes": 1046995
+          },
+          {
+            "stage": "opening-preloaded",
+            "transferBytes": 1511600
+          },
+          {
+            "stage": "final",
+            "transferBytes": 1511600
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 1511600
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 1530192
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "port": 5173,
+        "entry": "direct",
+        "preloadMs": null,
+        "samples": [
+          {
+            "stage": "direct",
+            "transferBytes": 1101996
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 1101996
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 1399251
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "port": 5176,
+        "entry": "pieces",
+        "preloadMs": 59,
+        "samples": [
+          {
+            "stage": "closed",
+            "transferBytes": 239529
+          },
+          {
+            "stage": "opening-preloaded",
+            "transferBytes": 704134
+          },
+          {
+            "stage": "final",
+            "transferBytes": 704134
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 704134
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 705912
+          }
+        ]
+      },
+      {
+        "width": 390,
+        "port": 5176,
+        "entry": "direct",
+        "preloadMs": null,
+        "samples": [
+          {
+            "stage": "direct",
+            "transferBytes": 330221
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 330221
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 610662
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "port": 5173,
+        "entry": "pieces",
+        "preloadMs": 103,
+        "samples": [
+          {
+            "stage": "closed",
+            "transferBytes": 1076794
+          },
+          {
+            "stage": "opening-preloaded",
+            "transferBytes": 1616039
+          },
+          {
+            "stage": "final",
+            "transferBytes": 1616039
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 1616039
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 1634631
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "port": 5173,
+        "entry": "direct",
+        "preloadMs": null,
+        "samples": [
+          {
+            "stage": "direct",
+            "transferBytes": 1238564
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 1238564
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 1535819
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "port": 5176,
+        "entry": "pieces",
+        "preloadMs": 119,
+        "samples": [
+          {
+            "stage": "closed",
+            "transferBytes": 301457
+          },
+          {
+            "stage": "opening-preloaded",
+            "transferBytes": 840702
+          },
+          {
+            "stage": "final",
+            "transferBytes": 840702
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 840702
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 842480
+          }
+        ]
+      },
+      {
+        "width": 1440,
+        "port": 5176,
+        "entry": "direct",
+        "preloadMs": null,
+        "samples": [
+          {
+            "stage": "direct",
+            "transferBytes": 466789
+          },
+          {
+            "stage": "route-complete",
+            "transferBytes": 466789
+          },
+          {
+            "stage": "inspector-default",
+            "transferBytes": 747230
+          }
+        ]
+      }
+    ]
+  },
+  "recordings": [
+    {
+      "width": 390,
+      "height": 844,
+      "supported": true,
+      "phaseAtEnd": "direct",
+      "capturedFrames": 36,
+      "elapsedMs": 6025,
+      "method": "real WAAPI playback + CDP frames encoded by browser MediaRecorder VP8; capture overhead; not FPS benchmark"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "supported": true,
+      "phaseAtEnd": "direct",
+      "capturedFrames": 36,
+      "elapsedMs": 6988,
+      "method": "real WAAPI playback + CDP frames encoded by browser MediaRecorder VP8; capture overhead; not FPS benchmark"
+    }
+  ],
+  "unitTests": {
+    "passed": 97,
+    "failed": 0,
+    "skipped": 0
+  },
+  "artisticApproval": false
+}

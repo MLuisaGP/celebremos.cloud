@@ -1,5 +1,7 @@
 # Fase 02.0 — auditoría y preparación de Editorial
 
+Hito actual: [primera apertura artística de dos piezas M05](12-apertura-dos-piezas-m05.md), con comparación, grabaciones y ZIP locales. Se detiene para revisión del sobre antes de ampliar las técnicas cinematográficas o Animated Mailing.
+
 Avance vigente: [primer hito de contrato/estructura](10-primer-control-02a.md), [integración visual M05 y resultados](11-control-visual-m05.md), [código y preparación del laboratorio interno](../../lab/editorial/nocturna/README.md). La publicación del código no incluye los recursos artísticos ni las comparaciones visuales restringidas a ensayo local.
 
 Estado: propuesta para revisión, **sin integración artística de 02A**. Fecha: 2026-12-01. Rama yesi, baseline remoto verificado `43131cb7be800b221b22b20c581b6d3b9c6a1a16`. Sin commit, push ni despliegue de esta entrega.
