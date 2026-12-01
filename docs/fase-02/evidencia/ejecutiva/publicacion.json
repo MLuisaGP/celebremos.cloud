@@ -1,0 +1,72 @@
+{
+  "date": "2026-12-01",
+  "branch": "yesi",
+  "baseline": "43131cb7be800b221b22b20c581b6d3b9c6a1a16",
+  "closureCommit": "a843cb623eb1b49fe1a51551f1adc13f23cfcf22",
+  "executiveDocumentationCommit": "b8ce8a223cbf8e78bf3115d9c8db6e15f6c18bfe",
+  "verifiedRemoteAtCheckpoint": "b8ce8a223cbf8e78bf3115d9c8db6e15f6c18bfe\trefs/heads/yesi",
+  "artisticBinaryMatches": [],
+  "publishedCaptures": [
+    {
+      "path": "docs/fase-01b2/evidencia/cierre/depth-390.png",
+      "sha256": "547615ad2c0ecc62eb7fa8b2d9889eccabf240e0c0bbcb3f30ccec46e967c5c1",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-01b2/evidencia/cierre/experience-1024.png",
+      "sha256": "3e686b5ab6a4f0c43a43ffd3dd3a6047b9995c7d913d2d0a9d80d3099197054e",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-01b2/evidencia/cierre/experience-1440.png",
+      "sha256": "30278df88162472b57c300bb750b9d3b09e10c152d46025e7abad57eccaf84b2",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-01b2/evidencia/cierre/experience-360.png",
+      "sha256": "e469218cfd14a6b57e9508f18720021e8a163b4e7a3d1f61c33836aab52603a3",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-01b2/evidencia/cierre/experience-390.png",
+      "sha256": "6815365d5a61da8088344ba51cd54e0f7d633dee2ddc62d4fea43ee25d8f849c",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-01b2/evidencia/cierre/experience-768.png",
+      "sha256": "ef76110ab728a751f8ba79929899c9733677d10623b37e5cb49af53b333b329a",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-02/evidencia/ejecutiva/regresion-01b2/depth-390.png",
+      "sha256": "a1e375804afae56628403f7040a3664e0f068325696a613a1647d467789a6f51",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-02/evidencia/ejecutiva/regresion-01b2/experience-1024.png",
+      "sha256": "3e686b5ab6a4f0c43a43ffd3dd3a6047b9995c7d913d2d0a9d80d3099197054e",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-02/evidencia/ejecutiva/regresion-01b2/experience-1440.png",
+      "sha256": "30278df88162472b57c300bb750b9d3b09e10c152d46025e7abad57eccaf84b2",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-02/evidencia/ejecutiva/regresion-01b2/experience-360.png",
+      "sha256": "e469218cfd14a6b57e9508f18720021e8a163b4e7a3d1f61c33836aab52603a3",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-02/evidencia/ejecutiva/regresion-01b2/experience-390.png",
+      "sha256": "9c0025b6bc78f6488a1512e6e1c37c36a814b4ac7aac6e3e1e3a1aa1597a4f0d",
+      "source": "synthetic technical lab browser capture"
+    },
+    {
+      "path": "docs/fase-02/evidencia/ejecutiva/regresion-01b2/experience-768.png",
+      "sha256": "ef76110ab728a751f8ba79929899c9733677d10623b37e5cb49af53b333b329a",
+      "source": "synthetic technical lab browser capture"
+    }
+  ],
+  "infrastructurePublished": false
+}

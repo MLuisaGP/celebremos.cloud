@@ -7,6 +7,7 @@ Estado: **código técnico local**, sin arte Editorial ni cambio del contrato. S
 | Archivo | Punto preparado |
 | --- | --- |
 | src/experience/section-views.js | Descriptor confiable con función mount por representación. Neutral monta contenido directo; framed monta header + panel independiente, sin crear Íntima/De autor. |
+| src/experience/runtime.css | Selector del rótulo técnico ajustado al nuevo header; estilos siguen limitados a exp-root. |
 | src/experience/rsvp-service.js | Servicio simulado compartido; una conexión de listeners por formulario, estado externo a composición y dispose idempotente. Ningún fetch o persistencia. |
 | src/experience/renderer.js | Roles por sección y callback confiable mountDecoration; desmonta decoración antes de retirar vista y restaura foco/estado. Errores decorativos pueden reportarse sin autorizar contenido externo. |
 | src/experience/integration/registry.js | Resolución por ID+versión de assets, motion y geometría importados desde código propio; rechaza IDs/versiones desconocidos, roles ausentes y derechos no cleared. No recibe registros del cliente. |

@@ -8,7 +8,9 @@ Baseline remoto conocido/verificado: `43131cb7be800b221b22b20c581b6d3b9c6a1a16`.
 
 Primer commit publicado: **`a843cb623eb1b49fe1a51551f1adc13f23cfcf22`** — cierre de ciclo de vida 01B.2 y auditoría/documentación 02.0. Push realizado a origin/yesi y verificado con ls-remote. El índice se revisó: 38 archivos de esa fase, sin cambios concurrentes ni binarios artísticos. Las capturas incluidas bajo fase-01b2/evidencia/cierre son del laboratorio técnico propio, no del HTML artístico.
 
-La propuesta y este reporte se consolidan en otro commit documental; su hash se entrega al finalizar y puede verificarse con `git log -1 -- docs/fase-02/07-control-ejecutivo.md`. Ningún documento puede contener su propio hash de commit definitivo sin cambiar ese hash. El código de infraestructura nueva queda local para revisión y no se incluye en los commits de cierre/documentación.
+Segundo commit publicado: **`b8ce8a223cbf8e78bf3115d9c8db6e15f6c18bfe`** — propuesta documental draft.3, alcance ejecutivo, inventario y evidencia de pruebas. Ambos pushes se verificaron contra origin/yesi. [Registro de publicación y hashes de capturas técnicas](evidencia/ejecutiva/publicacion.json). El código de infraestructura nueva queda local para revisión y no se incluye en los commits de cierre/documentación.
+
+Una actualización documental posterior registra estos hashes y normaliza codificación/espacios de las salidas de terminal sin alterar sus resultados. El hash de esa actualización se entrega al finalizar; un documento no puede contener su propio hash definitivo sin cambiarlo.
 
 Referencias creativas protegidas por `docs/fase-02/.gitignore`: referencia/, referencia-r1/ e imágenes de evidencia artística. ZIP y HTML exactos permanecen localmente. No se subieron capturas del prototipo ni imágenes con derechos pendientes. No se desplegó ni se modificó main.
 
@@ -31,6 +33,8 @@ Navegador real Edge headless, viewport 390×844: **13 comprobaciones funcionales
 Se repitieron además las **26 comprobaciones de regresión 01B.2**, todas correctas: [resultado](evidencia/ejecutiva/regresion-01b2/browser.json). Se conservaron intactas las evidencias históricas y se guardó la nueva salida por separado. [Aislamiento](evidencia/ejecutiva/aislamiento.json): schema/registro vigentes y archivos comerciales sin diff, referencias artísticas fuera de Git, laboratorios fuera de dist y logo con hash conservado.
 
 En el primer harness de scroll se probaron 250 px cuando el inicio de hero estaba más abajo, por lo que el progreso permanecía correctamente en cero y el test falló. Se corrigió el escenario para medir un punto intermedio entre los rectángulos reales; no se cambió el driver para aprobarlo. No se oculta ese fallo de preparación.
+
+El control inicial del índice documental también rechazó por extensión las capturas PNG propias de la regresión técnica. La revisión por procedencia y hashes confirmó que son del laboratorio sintético, no del ZIP artístico; se registraron por separado en publicacion.json. Ningún HTML, imagen o captura del paquete creativo fue publicado.
 
 No son pruebas visuales del piloto ni aprobación artística. Pendientes: lector de pantalla, Safari/móviles físicos, matriz responsive completa, contraste artístico y presupuestos con recursos aprobados. Los contadores de métricas del laboratorio cubren motion; las pruebas del driver verifican además cancelación de RAF/listeners/observer, sin afirmar una auditoría completa de memoria del navegador. La medición anterior de transferencia es histórica y no se reusa como benchmark de este laboratorio nuevo.
 

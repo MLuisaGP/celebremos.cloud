@@ -1,4 +1,4 @@
-﻿
+
 > celebremos-cloud@1.0.0 build
 > vite build
 
@@ -17,4 +17,4 @@ dist/assets/components-DMgM-MQ5.css            140.25 kB │ gzip: 34.42 kB
 dist/assets/gracias-BwRuti5I.js                  0.40 kB │ gzip:  0.29 kB
 dist/assets/components-DwwTmW3z.js               0.71 kB │ gzip:  0.40 kB
 dist/assets/main-BXbzSmZ3.js                    44.27 kB │ gzip: 14.72 kB
-✓ built in 421ms
+✓ built in 442ms
