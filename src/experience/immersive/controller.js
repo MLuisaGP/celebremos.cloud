@@ -1,8 +1,8 @@
 import {createRenderPlan} from '../../../shared/experience/plan.js';
 const systemClock={now:()=>performance.now(),set:(fn,ms)=>setTimeout(fn,ms),clear:id=>clearTimeout(id)};
 export class ExperienceController {
- constructor({config,render=()=>{},makeMotion,audio,metrics,onChange=()=>{},clock=systemClock,dwellMs=8000}){
-  this.render=render;this.makeMotion=makeMotion;this.audio=audio;this.metrics=metrics;this.onChange=onChange;this.clock=clock;this.dwellMs=dwellMs;this.handles=new Map();this.revealed=new Set();this.interactions=new Set();this.timer=null;this.remaining=dwellMs;
+ constructor({planOptions={},config,render=()=>{},makeMotion,audio,metrics,onChange=()=>{},clock=systemClock,dwellMs=8000}){
+  this.planOptions=planOptions;this.render=render;this.makeMotion=makeMotion;this.audio=audio;this.metrics=metrics;this.onChange=onChange;this.clock=clock;this.dwellMs=dwellMs;this.handles=new Map();this.revealed=new Set();this.interactions=new Set();this.timer=null;this.remaining=dwellMs;
   this.state={phase:'closed',resumePhase:'closed',pauseReasons:new Set(),runGeneration:0,activeSceneId:null,progress:0,autoRequested:false,preferences:{direct:false,reduced:false},errors:[]};
   const result=this.update(config);if(!result.ok)throw new Error('Invalid experience config');
  }
@@ -77,7 +77,7 @@ export class ExperienceController {
  repeat(){if(this.state.phase==='destroyed')return;this.revealed.clear();this.state.preferences.direct=false;this.state.runGeneration++;this.stopAll();this.state.autoRequested=false;this.audio?.cancel();this.interactions.clear();for(const reason of ['user','manual-scroll','interaction']){this.state.pauseReasons.delete(reason);this.audio?.resume(reason);}this.state.activeSceneId=this.plan.scenes[0]?.id||null;this.state.progress=0;
   this.state.phase=this.hasOpening()?'closed':this.isDocument()?'direct':'touring';this.state.resumePhase=this.state.phase;this.emit();if(this.state.phase==='touring')this.enterScene();}
  update(config){
-  if(this.state.phase==='destroyed')return {ok:false,diagnostics:[{code:'DESTROYED'}]};const plan=createRenderPlan(config);if(!plan.ok)return plan;
+  if(this.state.phase==='destroyed')return {ok:false,diagnostics:[{code:'DESTROYED'}]};const plan=createRenderPlan(config,this.planOptions);if(!plan.ok)return plan;
   const oldIndex=Math.max(0,this.index()),oldPhase=this.state.phase,oldResume=this.state.resumePhase;this.state.runGeneration++;this.stopAll();
   this.audio?.cancel();const survivors=new Set(config.sections.map(s=>s.id));for(const id of this.revealed)if(!survivors.has(id))this.revealed.delete(id);this.config=structuredClone(config);this.plan=plan;this.render(config);if(!plan.scenes.some(s=>s.id===this.state.activeSceneId))this.state.activeSceneId=plan.scenes[Math.min(oldIndex,plan.scenes.length-1)]?.id||null;
   if(this.interactions.size){this.state.pauseReasons.add('user');this.audio?.suspend('user');this.interactions.clear();this.state.pauseReasons.delete('interaction');this.audio?.resume('interaction');}

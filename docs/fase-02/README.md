@@ -1,5 +1,7 @@
 # Fase 02.0 — auditoría y preparación de Editorial
 
+Avance vigente: [primer hito de contrato/estructura](10-primer-control-02a.md), [integración visual M05 y resultados](11-control-visual-m05.md), [código y preparación del laboratorio interno](../../lab/editorial/nocturna/README.md). La publicación del código no incluye los recursos artísticos ni las comparaciones visuales restringidas a ensayo local.
+
 Estado: propuesta para revisión, **sin integración artística de 02A**. Fecha: 2026-12-01. Rama yesi, baseline remoto verificado `43131cb7be800b221b22b20c581b6d3b9c6a1a16`. Sin commit, push ni despliegue de esta entrega.
 
 Actualización ejecutiva: autorizada la consolidación selectiva del cierre/documentación. Las referencias creativas y capturas se conservan **solo localmente**, excluidas mediante `.gitignore` de este directorio; sus enlaces no estarán disponibles en un clon remoto. La revisión mínima de contrato y los puntos de extensión se describen en [control ejecutivo](07-control-ejecutivo.md). No se autoriza aplicar el nuevo contrato ni desplegar.

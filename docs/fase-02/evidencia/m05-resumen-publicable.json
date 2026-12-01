@@ -1,0 +1,978 @@
+{
+  "scope": "M05 internal local-only static visual checkpoint; artistic resources and captures not distributed",
+  "browser": "Edg/158.0.4370.45",
+  "checks": [
+    {
+      "name": "390-portrait-full",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-full-unicode",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close",
+      "passed": true
+    },
+    {
+      "name": "390-portrait-close-unicode",
+      "passed": true
+    },
+    {
+      "name": "390-type-only",
+      "passed": true
+    },
+    {
+      "name": "390-type-only-unicode",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-full-unicode",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close",
+      "passed": true
+    },
+    {
+      "name": "768-portrait-close-unicode",
+      "passed": true
+    },
+    {
+      "name": "768-type-only",
+      "passed": true
+    },
+    {
+      "name": "768-type-only-unicode",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-full-unicode",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close",
+      "passed": true
+    },
+    {
+      "name": "1440-portrait-close-unicode",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only",
+      "passed": true
+    },
+    {
+      "name": "1440-type-only-unicode",
+      "passed": true
+    },
+    {
+      "name": "inspector-no-width-change",
+      "passed": true
+    },
+    {
+      "name": "inspector-keyboard-return",
+      "passed": true
+    },
+    {
+      "name": "state-and-focus",
+      "passed": true
+    },
+    {
+      "name": "module-and-date-retention",
+      "passed": true
+    },
+    {
+      "name": "twenty-cycles",
+      "passed": true
+    },
+    {
+      "name": "no-uncaught-errors",
+      "passed": true
+    }
+  ],
+  "additionalResponsiveCases": [
+    {
+      "width": 320,
+      "variant": "portrait-full",
+      "scroll": 320,
+      "forms": 1
+    },
+    {
+      "width": 320,
+      "variant": "portrait-close",
+      "scroll": 320,
+      "forms": 1
+    },
+    {
+      "width": 320,
+      "variant": "type-only",
+      "scroll": 320,
+      "forms": 1
+    },
+    {
+      "width": 430,
+      "variant": "portrait-full",
+      "scroll": 430,
+      "forms": 1
+    },
+    {
+      "width": 430,
+      "variant": "portrait-close",
+      "scroll": 430,
+      "forms": 1
+    },
+    {
+      "width": 430,
+      "variant": "type-only",
+      "scroll": 430,
+      "forms": 1
+    },
+    {
+      "width": 447,
+      "variant": "portrait-full",
+      "scroll": 447,
+      "forms": 1
+    },
+    {
+      "width": 447,
+      "variant": "portrait-close",
+      "scroll": 447,
+      "forms": 1
+    },
+    {
+      "width": 447,
+      "variant": "type-only",
+      "scroll": 447,
+      "forms": 1
+    },
+    {
+      "width": 1024,
+      "variant": "portrait-full",
+      "scroll": 1024,
+      "forms": 1
+    },
+    {
+      "width": 1024,
+      "variant": "portrait-close",
+      "scroll": 1024,
+      "forms": 1
+    },
+    {
+      "width": 1024,
+      "variant": "type-only",
+      "scroll": 1024,
+      "forms": 1
+    }
+  ],
+  "dynamicInitialsCheck": [
+    "AB",
+    "AB"
+  ],
+  "performance": {
+    "cacheDisabled": true,
+    "unit": "transferSize bytes including headers",
+    "timing": [
+      {
+        "port": 5173,
+        "initial": [
+          {
+            "path": "/lab/editorial/nocturna/",
+            "transfer": 2127,
+            "decoded": 1827
+          },
+          {
+            "path": "/@vite/client",
+            "transfer": 182835,
+            "decoded": 182535
+          },
+          {
+            "path": "/lab/editorial/nocturna/main.js",
+            "transfer": 39699,
+            "decoded": 39399
+          },
+          {
+            "path": "/node_modules/vite/dist/client/env.mjs",
+            "transfer": 4161,
+            "decoded": 3861
+          },
+          {
+            "path": "/lab/editorial/nocturna/style.css",
+            "transfer": 10215,
+            "decoded": 9915
+          },
+          {
+            "path": "/src/experience/renderer.js",
+            "transfer": 26453,
+            "decoded": 26153
+          },
+          {
+            "path": "/src/experience/immersive/controller.js",
+            "transfer": 55300,
+            "decoded": 55000
+          },
+          {
+            "path": "/src/experience/immersive/metrics.js",
+            "transfer": 4198,
+            "decoded": 3898
+          },
+          {
+            "path": "/shared/experience/operations.js",
+            "transfer": 20532,
+            "decoded": 20232
+          },
+          {
+            "path": "/shared/experience/validation.js",
+            "transfer": 101055,
+            "decoded": 100755
+          },
+          {
+            "path": "/fixtures/experience/draft3-technical.json",
+            "transfer": 4059,
+            "decoded": 3759
+          },
+          {
+            "path": "/lab/editorial/nocturna/assets.local.json",
+            "transfer": 12604,
+            "decoded": 12304
+          },
+          {
+            "path": "/lab/editorial/nocturna/views.js",
+            "transfer": 22382,
+            "decoded": 22082
+          },
+          {
+            "path": "/lab/editorial/nocturna/portrait-geometry.js",
+            "transfer": 5614,
+            "decoded": 5314
+          },
+          {
+            "path": "/shared/experience/plan.js",
+            "transfer": 14476,
+            "decoded": 14176
+          },
+          {
+            "path": "/src/experience/section-views.js",
+            "transfer": 21912,
+            "decoded": 21612
+          },
+          {
+            "path": "/src/experience/integration/mount-scope.js",
+            "transfer": 3790,
+            "decoded": 3490
+          },
+          {
+            "path": "/shared/experience/schema-validator.js",
+            "transfer": 32277,
+            "decoded": 31977
+          },
+          {
+            "path": "/shared/experience/config.schema.json",
+            "transfer": 8196,
+            "decoded": 7896
+          },
+          {
+            "path": "/shared/experience/registries.json",
+            "transfer": 21491,
+            "decoded": 21191
+          },
+          {
+            "path": "/shared/experience/config.draft3.schema.json",
+            "transfer": 8588,
+            "decoded": 8288
+          },
+          {
+            "path": "/shared/experience/registries.draft3.json",
+            "transfer": 26145,
+            "decoded": 25845
+          },
+          {
+            "path": "/shared/experience/event-date.js",
+            "transfer": 12205,
+            "decoded": 11905
+          },
+          {
+            "path": "/shared/experience/appearance.js",
+            "transfer": 4792,
+            "decoded": 4492
+          },
+          {
+            "path": "/shared/experience/asset-policy.js",
+            "transfer": 2233,
+            "decoded": 1933
+          },
+          {
+            "path": "/src/experience/rsvp-service.js",
+            "transfer": 4482,
+            "decoded": 4182
+          },
+          {
+            "path": "/shared/experience/scene-coverage.js",
+            "transfer": 5813,
+            "decoded": 5513
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/32c6e73c8a251d75a60ce48a7c5fd771b73b29dcef2d10f11bcfedabec5059a9.webp",
+            "transfer": 261982,
+            "decoded": 261682
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/06e50d2b91c38bd916a0fc8945ddbed2b7bbcc7044bf26197f6a362edbb68f79.webp",
+            "transfer": 15178,
+            "decoded": 14878
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e9172471e4ea4a79f63ea27ac9041670154636a4105044008481d318bdc202d7.webp",
+            "transfer": 21182,
+            "decoded": 20882
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/0defbb0b2824e0ce86f253f1ac9c5f5da9ec1d309fac320fab68f7e74b36430f.webp",
+            "transfer": 147298,
+            "decoded": 146998
+          }
+        ],
+        "defaultMaterials": [
+          {
+            "path": "/lab/editorial/nocturna/",
+            "transfer": 2127,
+            "decoded": 1827
+          },
+          {
+            "path": "/@vite/client",
+            "transfer": 182835,
+            "decoded": 182535
+          },
+          {
+            "path": "/lab/editorial/nocturna/main.js",
+            "transfer": 39699,
+            "decoded": 39399
+          },
+          {
+            "path": "/node_modules/vite/dist/client/env.mjs",
+            "transfer": 4161,
+            "decoded": 3861
+          },
+          {
+            "path": "/lab/editorial/nocturna/style.css",
+            "transfer": 10215,
+            "decoded": 9915
+          },
+          {
+            "path": "/src/experience/renderer.js",
+            "transfer": 26453,
+            "decoded": 26153
+          },
+          {
+            "path": "/src/experience/immersive/controller.js",
+            "transfer": 55300,
+            "decoded": 55000
+          },
+          {
+            "path": "/src/experience/immersive/metrics.js",
+            "transfer": 4198,
+            "decoded": 3898
+          },
+          {
+            "path": "/shared/experience/operations.js",
+            "transfer": 20532,
+            "decoded": 20232
+          },
+          {
+            "path": "/shared/experience/validation.js",
+            "transfer": 101055,
+            "decoded": 100755
+          },
+          {
+            "path": "/fixtures/experience/draft3-technical.json",
+            "transfer": 4059,
+            "decoded": 3759
+          },
+          {
+            "path": "/lab/editorial/nocturna/assets.local.json",
+            "transfer": 12604,
+            "decoded": 12304
+          },
+          {
+            "path": "/lab/editorial/nocturna/views.js",
+            "transfer": 22382,
+            "decoded": 22082
+          },
+          {
+            "path": "/lab/editorial/nocturna/portrait-geometry.js",
+            "transfer": 5614,
+            "decoded": 5314
+          },
+          {
+            "path": "/shared/experience/plan.js",
+            "transfer": 14476,
+            "decoded": 14176
+          },
+          {
+            "path": "/src/experience/section-views.js",
+            "transfer": 21912,
+            "decoded": 21612
+          },
+          {
+            "path": "/src/experience/integration/mount-scope.js",
+            "transfer": 3790,
+            "decoded": 3490
+          },
+          {
+            "path": "/shared/experience/schema-validator.js",
+            "transfer": 32277,
+            "decoded": 31977
+          },
+          {
+            "path": "/shared/experience/config.schema.json",
+            "transfer": 8196,
+            "decoded": 7896
+          },
+          {
+            "path": "/shared/experience/registries.json",
+            "transfer": 21491,
+            "decoded": 21191
+          },
+          {
+            "path": "/shared/experience/config.draft3.schema.json",
+            "transfer": 8588,
+            "decoded": 8288
+          },
+          {
+            "path": "/shared/experience/registries.draft3.json",
+            "transfer": 26145,
+            "decoded": 25845
+          },
+          {
+            "path": "/shared/experience/event-date.js",
+            "transfer": 12205,
+            "decoded": 11905
+          },
+          {
+            "path": "/shared/experience/appearance.js",
+            "transfer": 4792,
+            "decoded": 4492
+          },
+          {
+            "path": "/shared/experience/asset-policy.js",
+            "transfer": 2233,
+            "decoded": 1933
+          },
+          {
+            "path": "/src/experience/rsvp-service.js",
+            "transfer": 4482,
+            "decoded": 4182
+          },
+          {
+            "path": "/shared/experience/scene-coverage.js",
+            "transfer": 5813,
+            "decoded": 5513
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/32c6e73c8a251d75a60ce48a7c5fd771b73b29dcef2d10f11bcfedabec5059a9.webp",
+            "transfer": 261982,
+            "decoded": 261682
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/06e50d2b91c38bd916a0fc8945ddbed2b7bbcc7044bf26197f6a362edbb68f79.webp",
+            "transfer": 15178,
+            "decoded": 14878
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e9172471e4ea4a79f63ea27ac9041670154636a4105044008481d318bdc202d7.webp",
+            "transfer": 21182,
+            "decoded": 20882
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/0defbb0b2824e0ce86f253f1ac9c5f5da9ec1d309fac320fab68f7e74b36430f.webp",
+            "transfer": 147298,
+            "decoded": 146998
+          },
+          {
+            "path": "/lab/editorial/nocturna/materials.js",
+            "transfer": 15159,
+            "decoded": 14859
+          },
+          {
+            "path": "/lab/editorial/nocturna/engraving.js",
+            "transfer": 7129,
+            "decoded": 6829
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/72391a9e0d87742a4fd98e7ffb6d051fde4cfe4bbd961cc74ffa8623c57189a8.webp",
+            "transfer": 92560,
+            "decoded": 92260
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e6a78a9360204389a78949ab1e8beefcbc63e947a147437c594accb099c20cff.webp",
+            "transfer": 99532,
+            "decoded": 99232
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/d2077f2552e4599a7159f17fdc0cd3fae45458231dfa2b76809be721029b562a.webp",
+            "transfer": 60020,
+            "decoded": 59720
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/33384588e0bd3ac350c8ecea41c42ef922bf204cc7c47cee99cd2b6e5db16430.svg",
+            "transfer": 973,
+            "decoded": 673
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/9671972aaa2904aa3b3b5f8306ad7fc074e34c782e61a81de30f2b34687c5224.webp",
+            "transfer": 25578,
+            "decoded": 25278
+          }
+        ],
+        "allSelected": [
+          {
+            "path": "/lab/editorial/nocturna/",
+            "transfer": 2127,
+            "decoded": 1827
+          },
+          {
+            "path": "/@vite/client",
+            "transfer": 182835,
+            "decoded": 182535
+          },
+          {
+            "path": "/lab/editorial/nocturna/main.js",
+            "transfer": 39699,
+            "decoded": 39399
+          },
+          {
+            "path": "/node_modules/vite/dist/client/env.mjs",
+            "transfer": 4161,
+            "decoded": 3861
+          },
+          {
+            "path": "/lab/editorial/nocturna/style.css",
+            "transfer": 10215,
+            "decoded": 9915
+          },
+          {
+            "path": "/src/experience/renderer.js",
+            "transfer": 26453,
+            "decoded": 26153
+          },
+          {
+            "path": "/src/experience/immersive/controller.js",
+            "transfer": 55300,
+            "decoded": 55000
+          },
+          {
+            "path": "/src/experience/immersive/metrics.js",
+            "transfer": 4198,
+            "decoded": 3898
+          },
+          {
+            "path": "/shared/experience/operations.js",
+            "transfer": 20532,
+            "decoded": 20232
+          },
+          {
+            "path": "/shared/experience/validation.js",
+            "transfer": 101055,
+            "decoded": 100755
+          },
+          {
+            "path": "/fixtures/experience/draft3-technical.json",
+            "transfer": 4059,
+            "decoded": 3759
+          },
+          {
+            "path": "/lab/editorial/nocturna/assets.local.json",
+            "transfer": 12604,
+            "decoded": 12304
+          },
+          {
+            "path": "/lab/editorial/nocturna/views.js",
+            "transfer": 22382,
+            "decoded": 22082
+          },
+          {
+            "path": "/lab/editorial/nocturna/portrait-geometry.js",
+            "transfer": 5614,
+            "decoded": 5314
+          },
+          {
+            "path": "/shared/experience/plan.js",
+            "transfer": 14476,
+            "decoded": 14176
+          },
+          {
+            "path": "/src/experience/section-views.js",
+            "transfer": 21912,
+            "decoded": 21612
+          },
+          {
+            "path": "/src/experience/integration/mount-scope.js",
+            "transfer": 3790,
+            "decoded": 3490
+          },
+          {
+            "path": "/shared/experience/schema-validator.js",
+            "transfer": 32277,
+            "decoded": 31977
+          },
+          {
+            "path": "/shared/experience/config.schema.json",
+            "transfer": 8196,
+            "decoded": 7896
+          },
+          {
+            "path": "/shared/experience/registries.json",
+            "transfer": 21491,
+            "decoded": 21191
+          },
+          {
+            "path": "/shared/experience/config.draft3.schema.json",
+            "transfer": 8588,
+            "decoded": 8288
+          },
+          {
+            "path": "/shared/experience/registries.draft3.json",
+            "transfer": 26145,
+            "decoded": 25845
+          },
+          {
+            "path": "/shared/experience/event-date.js",
+            "transfer": 12205,
+            "decoded": 11905
+          },
+          {
+            "path": "/shared/experience/appearance.js",
+            "transfer": 4792,
+            "decoded": 4492
+          },
+          {
+            "path": "/shared/experience/asset-policy.js",
+            "transfer": 2233,
+            "decoded": 1933
+          },
+          {
+            "path": "/src/experience/rsvp-service.js",
+            "transfer": 4482,
+            "decoded": 4182
+          },
+          {
+            "path": "/shared/experience/scene-coverage.js",
+            "transfer": 5813,
+            "decoded": 5513
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/32c6e73c8a251d75a60ce48a7c5fd771b73b29dcef2d10f11bcfedabec5059a9.webp",
+            "transfer": 261982,
+            "decoded": 261682
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/06e50d2b91c38bd916a0fc8945ddbed2b7bbcc7044bf26197f6a362edbb68f79.webp",
+            "transfer": 15178,
+            "decoded": 14878
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e9172471e4ea4a79f63ea27ac9041670154636a4105044008481d318bdc202d7.webp",
+            "transfer": 21182,
+            "decoded": 20882
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/0defbb0b2824e0ce86f253f1ac9c5f5da9ec1d309fac320fab68f7e74b36430f.webp",
+            "transfer": 147298,
+            "decoded": 146998
+          },
+          {
+            "path": "/lab/editorial/nocturna/materials.js",
+            "transfer": 15159,
+            "decoded": 14859
+          },
+          {
+            "path": "/lab/editorial/nocturna/engraving.js",
+            "transfer": 7129,
+            "decoded": 6829
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/72391a9e0d87742a4fd98e7ffb6d051fde4cfe4bbd961cc74ffa8623c57189a8.webp",
+            "transfer": 92560,
+            "decoded": 92260
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e6a78a9360204389a78949ab1e8beefcbc63e947a147437c594accb099c20cff.webp",
+            "transfer": 99532,
+            "decoded": 99232
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/d2077f2552e4599a7159f17fdc0cd3fae45458231dfa2b76809be721029b562a.webp",
+            "transfer": 60020,
+            "decoded": 59720
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/33384588e0bd3ac350c8ecea41c42ef922bf204cc7c47cee99cd2b6e5db16430.svg",
+            "transfer": 973,
+            "decoded": 673
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/9671972aaa2904aa3b3b5f8306ad7fc074e34c782e61a81de30f2b34687c5224.webp",
+            "transfer": 25578,
+            "decoded": 25278
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/3ceb5bf9f39d64dbb2b1fdf7906162ad3ae32c81efb4f92fbef606b5685c57c6.webp",
+            "transfer": 94650,
+            "decoded": 94350
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/29ed5e12c6225eadb26053a530e6614ff7860c63689e7fa47660f0555d06ce60.webp",
+            "transfer": 81780,
+            "decoded": 81480
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/923d1572ef506ddfa02933c7910262f692e569363c4cc65634e405b1c693786f.webp",
+            "transfer": 81412,
+            "decoded": 81112
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/310587ade4fb5dc1687e65943482d2775e9c1e75157ba33053fec9ac4f545be2.webp",
+            "transfer": 26512,
+            "decoded": 26212
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/7365601a9e9b03d9bd71dcf7483d52fc13f2567cd088a6c31fbc7115abcfdca3.webp",
+            "transfer": 23402,
+            "decoded": 23102
+          }
+        ],
+        "totals": {
+          "initial": 1103274,
+          "defaultMaterials": 1404225,
+          "allSelected": 1711981
+        }
+      },
+      {
+        "port": 5176,
+        "initial": [
+          {
+            "path": "/lab/editorial/nocturna/",
+            "transfer": 1182,
+            "decoded": 1859
+          },
+          {
+            "path": "/assets/index-xLgCCJHE.js",
+            "transfer": 27935,
+            "decoded": 125688
+          },
+          {
+            "path": "/assets/index-Cgrzdab_.css",
+            "transfer": 3193,
+            "decoded": 9597
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/32c6e73c8a251d75a60ce48a7c5fd771b73b29dcef2d10f11bcfedabec5059a9.webp",
+            "transfer": 261982,
+            "decoded": 261682
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/06e50d2b91c38bd916a0fc8945ddbed2b7bbcc7044bf26197f6a362edbb68f79.webp",
+            "transfer": 15178,
+            "decoded": 14878
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e9172471e4ea4a79f63ea27ac9041670154636a4105044008481d318bdc202d7.webp",
+            "transfer": 21182,
+            "decoded": 20882
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/0defbb0b2824e0ce86f253f1ac9c5f5da9ec1d309fac320fab68f7e74b36430f.webp",
+            "transfer": 147298,
+            "decoded": 146998
+          }
+        ],
+        "defaultMaterials": [
+          {
+            "path": "/lab/editorial/nocturna/",
+            "transfer": 1182,
+            "decoded": 1859
+          },
+          {
+            "path": "/assets/index-xLgCCJHE.js",
+            "transfer": 27935,
+            "decoded": 125688
+          },
+          {
+            "path": "/assets/index-Cgrzdab_.css",
+            "transfer": 3193,
+            "decoded": 9597
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/32c6e73c8a251d75a60ce48a7c5fd771b73b29dcef2d10f11bcfedabec5059a9.webp",
+            "transfer": 261982,
+            "decoded": 261682
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/06e50d2b91c38bd916a0fc8945ddbed2b7bbcc7044bf26197f6a362edbb68f79.webp",
+            "transfer": 15178,
+            "decoded": 14878
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e9172471e4ea4a79f63ea27ac9041670154636a4105044008481d318bdc202d7.webp",
+            "transfer": 21182,
+            "decoded": 20882
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/0defbb0b2824e0ce86f253f1ac9c5f5da9ec1d309fac320fab68f7e74b36430f.webp",
+            "transfer": 147298,
+            "decoded": 146998
+          },
+          {
+            "path": "/assets/materials-TRcFSZ9b.js",
+            "transfer": 1974,
+            "decoded": 3339
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/72391a9e0d87742a4fd98e7ffb6d051fde4cfe4bbd961cc74ffa8623c57189a8.webp",
+            "transfer": 92560,
+            "decoded": 92260
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e6a78a9360204389a78949ab1e8beefcbc63e947a147437c594accb099c20cff.webp",
+            "transfer": 99532,
+            "decoded": 99232
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/d2077f2552e4599a7159f17fdc0cd3fae45458231dfa2b76809be721029b562a.webp",
+            "transfer": 60020,
+            "decoded": 59720
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/33384588e0bd3ac350c8ecea41c42ef922bf204cc7c47cee99cd2b6e5db16430.svg",
+            "transfer": 973,
+            "decoded": 673
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/9671972aaa2904aa3b3b5f8306ad7fc074e34c782e61a81de30f2b34687c5224.webp",
+            "transfer": 25578,
+            "decoded": 25278
+          }
+        ],
+        "allSelected": [
+          {
+            "path": "/lab/editorial/nocturna/",
+            "transfer": 1182,
+            "decoded": 1859
+          },
+          {
+            "path": "/assets/index-xLgCCJHE.js",
+            "transfer": 27935,
+            "decoded": 125688
+          },
+          {
+            "path": "/assets/index-Cgrzdab_.css",
+            "transfer": 3193,
+            "decoded": 9597
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/32c6e73c8a251d75a60ce48a7c5fd771b73b29dcef2d10f11bcfedabec5059a9.webp",
+            "transfer": 261982,
+            "decoded": 261682
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/06e50d2b91c38bd916a0fc8945ddbed2b7bbcc7044bf26197f6a362edbb68f79.webp",
+            "transfer": 15178,
+            "decoded": 14878
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e9172471e4ea4a79f63ea27ac9041670154636a4105044008481d318bdc202d7.webp",
+            "transfer": 21182,
+            "decoded": 20882
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/0defbb0b2824e0ce86f253f1ac9c5f5da9ec1d309fac320fab68f7e74b36430f.webp",
+            "transfer": 147298,
+            "decoded": 146998
+          },
+          {
+            "path": "/assets/materials-TRcFSZ9b.js",
+            "transfer": 1974,
+            "decoded": 3339
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/72391a9e0d87742a4fd98e7ffb6d051fde4cfe4bbd961cc74ffa8623c57189a8.webp",
+            "transfer": 92560,
+            "decoded": 92260
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/e6a78a9360204389a78949ab1e8beefcbc63e947a147437c594accb099c20cff.webp",
+            "transfer": 99532,
+            "decoded": 99232
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/d2077f2552e4599a7159f17fdc0cd3fae45458231dfa2b76809be721029b562a.webp",
+            "transfer": 60020,
+            "decoded": 59720
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/33384588e0bd3ac350c8ecea41c42ef922bf204cc7c47cee99cd2b6e5db16430.svg",
+            "transfer": 973,
+            "decoded": 673
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/9671972aaa2904aa3b3b5f8306ad7fc074e34c782e61a81de30f2b34687c5224.webp",
+            "transfer": 25578,
+            "decoded": 25278
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/3ceb5bf9f39d64dbb2b1fdf7906162ad3ae32c81efb4f92fbef606b5685c57c6.webp",
+            "transfer": 94650,
+            "decoded": 94350
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/29ed5e12c6225eadb26053a530e6614ff7860c63689e7fa47660f0555d06ce60.webp",
+            "transfer": 81780,
+            "decoded": 81480
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/923d1572ef506ddfa02933c7910262f692e569363c4cc65634e405b1c693786f.webp",
+            "transfer": 81412,
+            "decoded": 81112
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/310587ade4fb5dc1687e65943482d2775e9c1e75157ba33053fec9ac4f545be2.webp",
+            "transfer": 26512,
+            "decoded": 26212
+          },
+          {
+            "path": "/lab/editorial/nocturna/media-local/7365601a9e9b03d9bd71dcf7483d52fc13f2567cd088a6c31fbc7115abcfdca3.webp",
+            "transfer": 23402,
+            "decoded": 23102
+          }
+        ],
+        "totals": {
+          "initial": 477950,
+          "defaultMaterials": 758587,
+          "allSelected": 1066343
+        }
+      }
+    ]
+  },
+  "isolationAtCheckpoint": {
+    "commercialArtMatches": [],
+    "protectedDiff": [],
+    "trackedArt": "",
+    "logoSHA256": "6a1b17b94ed979226125276d0a5ce8f4047018186f4febe69103d0275d9cfca5",
+    "staged": []
+  },
+  "unitTests": {
+    "passed": 92,
+    "failed": 0,
+    "skipped": 0
+  },
+  "visualApproval": false,
+  "animationsImplemented": false
+}

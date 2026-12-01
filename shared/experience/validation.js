@@ -4,6 +4,7 @@ import schema3 from './config.draft3.schema.json' with { type: 'json' };
 import catalog3 from './registries.draft3.json' with { type: 'json' };
 import {inspectEventDate} from './event-date.js';
 import {resolveAppearance} from './appearance.js';
+import {assetAllowed} from './asset-policy.js';
 import { checkSchema, inspectJson } from './schema-validator.js';
 export { schema };
 export const schemaVersions=Object.freeze({'1.0.0-draft.2':schema,'1.0.0-draft.3':schema3});
@@ -128,7 +129,7 @@ export function validateConfig(config, options={}) {
   const fallbacks={};
   if(v3){
     if(assets?.familyIds&&!assets.familyIds.includes(config.template.familyId)||assets?.directionIds&&!assets.directionIds.includes(config.template.direction.id))error('INCOMPATIBLE_ART_ASSETS','/assets','Manifest incompatible con familia/direccion.');
-    for(const ref of references){const asset=assets?.assets.find(a=>a.id===ref.id);if(asset&&(asset.rights?.status!=='cleared'||!asset.rights.allowedUses?.includes('technical-lab')||asset.metadataStatus!=='measured'||!asset.variants?.length||asset.variants.some(v=>!v.integrity)))error('ASSET_NOT_AUTHORIZED',ref.path,'Recurso sin autorizacion/integridad para este ensayo.');}
+    for(const ref of references){const asset=assets?.assets.find(a=>a.id===ref.id);if(asset&&(!assetAllowed(asset,options)||asset.metadataStatus!=='measured'||!asset.variants?.length||asset.variants.some(v=>!v.integrity)))error('ASSET_NOT_AUTHORIZED',ref.path,'Recurso sin autorizacion/integridad para este ensayo.');}
     for(const section of config.sections.filter(s=>s.type==='hero')){const cover=config.content[section.contentKey]?.cover;if(cover){const asset=assets?.assets.find(a=>a.id===cover.assetId);if(asset&&(asset.kind!=='image'||!asset.variants?.some(v=>v.mime?.startsWith('image/')&&v.width>0&&v.height>0)))error('INVALID_PORTRAIT_RESOURCE','/content/'+section.contentKey+'/cover','Retrato requiere imagen con dimensiones medidas.');}}
     for(const section of config.sections.filter(s=>s.enabled&&s.type==='hero'&&s.variant.startsWith('portrait-'))){
       if(!config.content[section.contentKey]?.cover){const fallback=template?.sections?.find(s=>s.type==='hero')?.fallbackVariantId;if(fallback){fallbacks[section.id]=fallback;warn('PORTRAIT_FALLBACK','/sections/'+section.id,'Sin retrato: composicion tipografica explicita.');}else error('PORTRAIT_REQUIRED','/sections/'+section.id,'Sin recurso de retrato valido.');}
