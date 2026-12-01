@@ -1,0 +1,81 @@
+{
+  "registryVersion": "1.0.0-draft.2",
+  "id": "qr-scanner",
+  "version": "0.1.0-proposal",
+  "status": "planned",
+  "dependencies": [
+    {
+      "id": "access-qr",
+      "versionRange": "0.1.0-proposal"
+    }
+  ],
+  "conflicts": [],
+  "compatibility": {
+    "configVersions": [
+      "1.0.0-draft.2"
+    ],
+    "eventTypeIds": [
+      "wedding",
+      "quinceanera",
+      "birthday-family",
+      "shower",
+      "corporate",
+      "other"
+    ],
+    "contexts": [
+      "demo",
+      "preview",
+      "production"
+    ],
+    "platformRequirements": [
+      "secure-context",
+      "camera-permission",
+      "authorized-staff"
+    ]
+  },
+  "capabilities": [
+    {
+      "id": "access.scan",
+      "actions": [
+        "check-in"
+      ],
+      "scope": "project",
+      "roles": [
+        "owner",
+        "staff"
+      ]
+    }
+  ],
+  "optionsSchema": {
+    "type": "object",
+    "additionalProperties": false,
+    "properties": {
+      "offlineMode": {
+        "const": false
+      }
+    },
+    "required": [
+      "offlineMode"
+    ]
+  },
+  "validationRules": [
+    "qr-dependencies-enabled",
+    "rsvp-invite-only",
+    "staff-project-scope",
+    "verified-required-for-production"
+  ],
+  "presentation": {
+    "sectionTypes": [],
+    "surface": "staff-app",
+    "experiencePolicy": {
+      "interactive": true,
+      "autoAdvance": "suspend-while-active",
+      "resume": "explicit",
+      "directSurfaceRequired": true
+    }
+  },
+  "implementations": {
+    "demoAdapterId": null,
+    "productionAdapterId": null
+  }
+}

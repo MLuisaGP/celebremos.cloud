@@ -1,0 +1,173 @@
+{
+  "familyId": "creative-first",
+  "version": "0.1.0-proposal",
+  "status": "planned",
+  "supportedConfigVersions": [
+    "1.0.0-draft.2"
+  ],
+  "moduleRegistryVersion": "1.0.0-draft.2",
+  "experienceRegistry": {
+    "id": "experience-core",
+    "version": "1.0.0-draft.2"
+  },
+  "assetManifest": {
+    "id": "demo-av",
+    "version": "0.1.0-proposal"
+  },
+  "supportedEventTypeIds": [
+    "wedding",
+    "quinceanera",
+    "birthday-family",
+    "shower",
+    "corporate",
+    "other"
+  ],
+  "profiles": [
+    {
+      "id": "immersive",
+      "version": "0.1.0-proposal",
+      "navigationModes": [
+        "scenes",
+        "document"
+      ],
+      "openingIds": [
+        "envelope-simple",
+        "none"
+      ]
+    },
+    {
+      "id": "subtle",
+      "version": "0.1.0-proposal",
+      "navigationModes": [
+        "document"
+      ],
+      "openingIds": [
+        "none"
+      ]
+    },
+    {
+      "id": "essential",
+      "version": "0.1.0-proposal",
+      "navigationModes": [
+        "document"
+      ],
+      "openingIds": [
+        "none"
+      ]
+    }
+  ],
+  "motionPresetIds": [
+    "none",
+    "gentle",
+    "cinematic-controlled"
+  ],
+  "transitionIds": [
+    "none",
+    "crossfade",
+    "page-fold"
+  ],
+  "sections": [
+    {
+      "type": "hero",
+      "variantIds": [
+        "centered"
+      ],
+      "min": 1,
+      "max": 1
+    },
+    {
+      "type": "program",
+      "variantIds": [
+        "timeline"
+      ],
+      "min": 0,
+      "max": 1
+    },
+    {
+      "type": "location",
+      "variantIds": [
+        "address"
+      ],
+      "min": 0,
+      "max": 1
+    },
+    {
+      "type": "rsvp",
+      "variantIds": [
+        "inline-form"
+      ],
+      "min": 0,
+      "max": 1
+    }
+  ],
+  "moduleVersions": [
+    {
+      "id": "invitation",
+      "version": "0.1.0-proposal"
+    },
+    {
+      "id": "event-program",
+      "version": "0.1.0-proposal"
+    },
+    {
+      "id": "event-location",
+      "version": "0.1.0-proposal"
+    },
+    {
+      "id": "rsvp",
+      "version": "0.1.0-proposal"
+    }
+  ],
+  "tokens": {
+    "accent": {
+      "type": "hex-color"
+    },
+    "background": {
+      "type": "hex-color"
+    },
+    "text": {
+      "type": "hex-color"
+    },
+    "fontPreset": {
+      "enum": [
+        "editorial-demo"
+      ]
+    },
+    "spacingScale": {
+      "enum": [
+        "comfortable"
+      ]
+    }
+  },
+  "deviceTestMatrix": [
+    {
+      "id": "safari-ios",
+      "status": "untested"
+    },
+    {
+      "id": "chrome-android",
+      "status": "untested"
+    },
+    {
+      "id": "tablet-safari",
+      "status": "untested"
+    },
+    {
+      "id": "desktop-chromium",
+      "status": "untested"
+    },
+    {
+      "id": "desktop-firefox",
+      "status": "untested"
+    },
+    {
+      "id": "desktop-safari",
+      "status": "untested"
+    }
+  ],
+  "fallback": {
+    "profileId": "essential",
+    "navigationMode": "document"
+  },
+  "implementationId": null
+}

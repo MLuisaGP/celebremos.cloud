@@ -1,0 +1,62 @@
+﻿diff --git a/.gitignore b/.gitignore
+index 29755cc..5851b72 100644
+--- a/.gitignore
++++ b/.gitignore
+@@ -6,3 +6,6 @@ dist/
+ .vercel/
+ .DS_Store
+ Thumbs.db
++
++.dev-server.*.log
++.htaccess-parent.backup
+diff --git a/package.json b/package.json
+index c51891b..e12a5b5 100644
+--- a/package.json
++++ b/package.json
+@@ -8,7 +8,7 @@
+     "dev": "vite",
+     "build": "vite build",
+     "preview": "vite preview",
+-    "test": "node --test tests/*.test.js"
++    "test": "node --test"
+   },
+   "devDependencies": {
+     "vite": "^6.2.0"
+diff --git a/vite.config.js b/vite.config.js
+index e6cdc53..8d915f9 100644
+--- a/vite.config.js
++++ b/vite.config.js
+@@ -1,14 +1,23 @@
+-import { resolve } from 'node:path';
+-import { defineConfig } from 'vite';
++﻿import { resolve } from 'node:path';
++import { defineConfig, loadEnv } from 'vite';
++import { localApi } from './scripts/local-api.js';
+ 
+-export default defineConfig({
+-  build: {
+-    outDir: 'dist',
+-    rollupOptions: {
+-      input: {
+-        main: resolve(process.cwd(), 'index.html'),
+-        gracias: resolve(process.cwd(), 'gracias.html'),
++export default defineConfig(({ mode }) => {
++  const env = loadEnv(mode, process.cwd(), '');
++  for (const [key, value] of Object.entries(env)) {
++    if (process.env[key] === undefined) process.env[key] = value;
++  }
++  return {
++    plugins: [localApi()],
++    server: { host: 'localhost', port: 5173, strictPort: true },
++    build: {
++      outDir: 'dist',
++      rollupOptions: {
++        input: {
++          main: resolve(process.cwd(), 'index.html'),
++          gracias: resolve(process.cwd(), 'gracias.html'),
++        },
+       },
+     },
+-  },
++  };
+ });

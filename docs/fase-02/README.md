@@ -1,6 +1,6 @@
 # Fase 02.0 — auditoría y preparación de Editorial
 
-Hito actual: [primera apertura artística de dos piezas M05](12-apertura-dos-piezas-m05.md), con comparación, grabaciones y ZIP locales. Se detiene para revisión del sobre antes de ampliar las técnicas cinematográficas o Animated Mailing.
+Hito actual: [pulido de apertura y Cinematic Passage M05](13-pulido-passage-m05.md). Recorrido sobre ? portada ? fecha preparado para revisión artística; Animated Mailing pendiente. Los estados y restricciones de los apartados anteriores se conservan como historia, sustituidos por este control vigente.
 
 Avance vigente: [primer hito de contrato/estructura](10-primer-control-02a.md), [integración visual M05 y resultados](11-control-visual-m05.md), [código y preparación del laboratorio interno](../../lab/editorial/nocturna/README.md). La publicación del código no incluye los recursos artísticos ni las comparaciones visuales restringidas a ensayo local.
 

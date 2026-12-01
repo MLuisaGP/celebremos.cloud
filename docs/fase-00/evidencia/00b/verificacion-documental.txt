@@ -1,0 +1,9 @@
+JSON activos parseados: 7
+Enlaces Markdown locales comprobados: 59
+Aserciones documentales/referenciales: 247
+Mismo contenido y seleccion comercial en tres perfiles: OK
+Resultado: OK
+Alcance: sintaxis y referencias/compatibilidades centrales de ejemplos; no JSON Schema completo, runtime, dispositivos, codecs ni derechos medidos.
+Diff rastreado previo intacto: True
+Logo SHA256 intacto: True
+SHA256 logo: 6A1B17B94ED979226125276D0A5CE8F4047018186F4FEBE69103D0275D9CFCA5

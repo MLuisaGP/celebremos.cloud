@@ -1,0 +1,7 @@
+﻿node : Could not find 'C:\xampp\htdocs\celebremos.cloud\tests\*.test.js'
+En línea: 5 Carácter: 1
++ node --test 'tests/*.test.js' 2>&1 | Out-File docs/fase-00/evidencia/ ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Could not find ...ests\*.test.js':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

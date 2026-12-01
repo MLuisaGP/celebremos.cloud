@@ -25,11 +25,11 @@ function rsvp({element,section,node,context}){
  const copy=node('div');copy.className='rsvp-copy';const eyebrow=node('div','III · PARTICIPACIÓN');eyebrow.className='eyebrow';
  const heading=node('h2'),words=section.content.title.split(' ');heading.setAttribute('aria-label',section.content.title);heading.append(node('span',words[0]));if(words.length>1)heading.append(node('br'),node('span',words.slice(1).join(' ')));copy.append(eyebrow,heading,line(node),node('p',section.content.description));
  const form=node('form'),label=node('label','Tu nombre'),input=node('input');input.name='demo-name';input.required=true;input.maxLength=80;label.append(input);
- const attendance=node('label','Confirma tu asistencia'),select=node('select');select.name='demo-attending';
- for(const [value,text]of [['yes','Sí, ahí estaré.'],['no','No podré asistir.']]){const option=node('option',text);option.value=value;select.append(option);}attendance.append(select);
+ const attendance=node('fieldset');attendance.className='attendance';attendance.append(node('legend','Confirma tu asistencia'));const choices=[];
+ for(const [value,text]of [['yes','S\u00ed, ah\u00ed estar\u00e9.'],['no','No podr\u00e9 asistir.']]){const label=node('label'),choice=node('input');choice.type='radio';choice.name='demo-attending';choice.value=value;choice.required=true;choices.push(choice);label.append(choice,node('span',text));attendance.append(label);}
  const button=node('button','Confirmar respuesta');button.type='submit';button.className='submit';const status=node('div');status.className='status';status.setAttribute('role','status');
  const demo=node('p','Demostración · No se envían ni guardan datos.');demo.className='demo';
- context.disposers.push(connectSimulatedRsvp({form,input,select,status,state:context.state,onSubmit:context.onSubmit}));
+ context.disposers.push(connectSimulatedRsvp({form,input,choices,status,state:context.state,onSubmit:context.onSubmit}));
  form.append(label,attendance,button,status,demo);element.append(copy,form);return {heading,content:form};
 }
 const view=(className,mount)=>({className,mount,rendersMedia:true});

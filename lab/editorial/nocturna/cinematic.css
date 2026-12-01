@@ -1,0 +1,28 @@
+﻿/* Shared live DOM, original M05 camera/plane choreography; no scroll interception. */
+#invitation .nocturna-track{position:relative;height:calc(max(490px,100svh) + 100svh)}
+#invitation .nocturna-stage{position:sticky;top:0;height:max(490px,100svh);overflow:hidden;isolation:isolate;--ha:1;--da:0;--camera:1;--cx:0px;--cy:0px;--faceX:0px;--faceS:1;--faceA:1;--focus:0px;--bgBlur:1.8px;--frontX:0px;--frontY:0px;--frontBlur:8px;--frontA:.72;--heroY:0px;--dateY:30px;--veil:.06;--light:.16}
+#invitation .passage-destination{position:absolute;top:100svh;left:0;pointer-events:none}
+#invitation .nocturna-stage>.exp-section{position:absolute;inset:0;background:none;min-height:0;height:100%;isolation:auto;overflow:visible}
+#invitation .nocturna-stage>.nocturna-hero{z-index:1}
+#invitation .nocturna-stage>.nocturna-date-section{z-index:2;pointer-events:none}
+#invitation .nocturna-stage>.nocturna-date-section:not([inert]){pointer-events:auto}
+#invitation .nocturna-stage .nocturna-hero>.copy{opacity:var(--ha);transform:translateY(var(--heroY))}
+#invitation .nocturna-stage .date-inner{opacity:var(--da);transform:translateY(var(--dateY))}
+#invitation .nocturna-stage>.world{z-index:0}
+#invitation .nocturna-stage .back{transform:translate3d(var(--cx),var(--cy),0) scale(var(--camera));filter:blur(var(--bgBlur))}
+#invitation .nocturna-stage .glow{background:radial-gradient(ellipse at 32% 39%,rgba(255,207,142,var(--light)),transparent 48%)}
+#invitation .nocturna-stage .veil{opacity:var(--veil)}
+#invitation .nocturna-stage .portrait-plane{transform:translate3d(var(--faceX),0,0) scale(var(--faceS));opacity:var(--faceA);transform-origin:50% 60%}
+#invitation .nocturna-stage .portrait{filter:brightness(.79) sepia(.11) saturate(.87) contrast(1.06) blur(var(--focus)) drop-shadow(12px 9px 22px #110b07a0)}
+#invitation .nocturna-stage .front{transform:translate3d(var(--frontX),var(--frontY),0) scale(1.13);filter:blur(var(--frontBlur));opacity:var(--frontA)}
+#invitation .nocturna-stage .front.urn{transform:translate3d(calc(var(--frontX)*1.4),calc(var(--frontY)*1.2),0) scale(1.13);opacity:calc(var(--frontA)*.68)}
+#invitation[data-opening=true] .nocturna-track{height:max(490px,100svh)}
+#invitation[data-opening=true] .nocturna-stage{position:relative}
+#invitation .arrival-focus:focus:not(.keyboard-arrival){outline:none}
+#invitation .attendance{border:0;margin:0 0 24px;padding:0}
+#invitation .attendance legend{margin-bottom:12px;color:var(--gold);font:11px/1.5 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+#invitation .attendance label{display:flex;align-items:center;gap:12px;padding:14px 16px;border:1px solid #dec09a45;background:#17120f70;margin-bottom:10px;font:19px/1.25 var(--serif);cursor:pointer;min-height:52px}
+#invitation .attendance label:has(:checked){border-color:#dec09a;background:#dec09a0c}
+#invitation .attendance input{width:18px;height:18px;flex:0 0 18px;accent-color:var(--gold)}
+#invitation .nocturna-rsvp form{background:linear-gradient(135deg,#30241eeb,#1a1411ed);border-color:#dec09a45;box-shadow:0 18px 60px #0b080560}
+@media(max-width:640px){#invitation .portrait-clip:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#120c09d9 0%,#120c0980 20%,transparent 46%);pointer-events:none}#invitation .portrait-clip{position:relative}#invitation .copy{text-shadow:0 2px 14px #100b08}#invitation [data-variant=portrait-full]{--portrait-fade-start:48%!important;--portrait-fade-end:95%!important}}

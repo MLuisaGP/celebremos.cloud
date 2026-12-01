@@ -1,0 +1,4 @@
+﻿# Local XAMPP entry point; Vite serves modules, assets and API endpoints.
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^localhost(?::[0-9]+)?$ [NC]
+RewriteRule ^$ http://localhost:5173/ [R=302,L]

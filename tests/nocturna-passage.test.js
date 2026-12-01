@@ -1,0 +1,17 @@
+﻿import test from 'node:test';import assert from 'node:assert/strict';
+import {passageFrame,revealPortrait} from '../lab/editorial/nocturna/cinematic.js';
+import {twoPieceGeometry} from '../lab/editorial/nocturna/two-piece-geometry.js';
+import {connectSimulatedRsvp} from '../src/experience/rsvp-service.js';
+import {createMetrics} from '../src/experience/immersive/metrics.js';
+test('M05 passage keeps camera, real planes, light and typography reversible',()=>{
+ for(const width of [320,390,768,1440])for(const variant of ['portrait-full','portrait-close','type-only'])for(const profile of ['immersive','subtle']){
+ const options={width,variant,profile},start=passageFrame(0,options),middle=passageFrame(.6,options),end=passageFrame(1,options);
+ assert.equal(start.ha,1);assert.equal(start.da,0);assert.equal(end.ha,0);assert.equal(end.da,1);assert.ok(end.camera>start.camera);assert.ok(end.frontX<start.frontX);assert.ok(end.veil>start.veil);assert.ok(middle.dateY<start.dateY);assert.deepEqual(passageFrame(.6,options),middle);assert.deepEqual(passageFrame(0,options),start);for(const frame of [start,middle,end])assert.ok(Object.values(frame).every(Number.isFinite));
+ if(variant==='type-only')assert.equal(middle.bgBlur,0);
+ }
+});
+test('M05 subtle limits camera, parallax and selective focus',()=>{for(const key of ['camera','cx','faceX','focus']){const a=passageFrame(1,{width:1440}),b=passageFrame(1,{width:1440,profile:'subtle'});assert.ok(Math.abs(b[key]-(key==='camera'?1:0))<Math.abs(a[key]-(key==='camera'?1:0)));}});
+test('M05 short stage keeps unfolded flap above the envelope inside the stage',()=>{for(const [width,height]of [[844,490],[1440,490],[390,490],[1440,900]]){const g=twoPieceGeometry({width,height,text:{x:40,y:80,width:260,height:300},photo:{x:20,y:0,width:300,height:450},hasPortrait:true,time:750});assert.ok(g.envelope.y-g.envelope.height*.64>=11.99);}});
+class Field extends EventTarget{value='';checked=false;textContent='';}
+test('shared RSVP radio binding preserves state and detaches on disposal',()=>{const form=new Field(),input=new Field(),status=new Field(),choices=['yes','no'].map(value=>Object.assign(new Field(),{value})),state={name:'Ada',attending:'no',submitted:false};let submitted;const dispose=connectSimulatedRsvp({form,input,status,choices,state,onSubmit:value=>submitted=value});assert.equal(choices[1].checked,true);input.value='Luz';choices[0].checked=true;choices[1].checked=false;choices[0].dispatchEvent(new Event('change'));form.dispatchEvent(new Event('submit',{cancelable:true}));assert.equal(state.name,'Luz');assert.equal(submitted.attending,'yes');assert.equal(state.submitted,true);dispose();dispose();input.value='Other';input.dispatchEvent(new Event('input'));assert.equal(state.name,'Luz');});
+test('Portrait Reveal owns and cancels all WAAPI handles without RAF',async()=>{const metrics=createMetrics(),pending=[],elements=new Map();for(const selector of ['.back','.portrait-clip','.copy'])elements.set(selector,{animate(frames,options){let reject;const finished=new Promise((_,r)=>reject=r),animation={frames,options,finished,cancel(){reject(new Error('cancelled'));}};pending.push(animation);return animation;}});const hero={querySelector:selector=>elements.get(selector),closest:()=>null};const reveal=revealPortrait({hero,profile:'immersive',metrics});assert.equal(pending.length,3);assert.equal(pending[1].frames[0].clipPath,'inset(0 100% 0 0)');reveal.dispose();reveal.dispose();await Promise.resolve();assert.ok(Object.values(metrics.counters).every(n=>n===0));});

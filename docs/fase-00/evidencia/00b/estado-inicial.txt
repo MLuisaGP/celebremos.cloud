@@ -1,0 +1,9 @@
+﻿## yesi
+ M .gitignore
+ M package.json
+ M public/assets/logo.svg
+ M vite.config.js
+?? .htaccess
+?? README.md
+?? docs/
+?? scripts/

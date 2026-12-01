@@ -1,0 +1,7 @@
+﻿Verificacion documental de fase 00:
+- Dos ejemplos JSON parseados correctamente (sintaxis; no validacion semantica de un motor todavia inexistente).
+- 22 enlaces locales de Markdown comprobados; ninguno roto.
+- Diff de .gitignore, package.json y vite.config.js identico al baseline previo.
+- Cambio concurrente detectado en public/assets/logo.svg; preservado sin edicion por la auditoria.
+- Solo se crearon archivos de documentacion bajo docs/ en esta fase.
+- No hubo commit, push, despliegue, instalacion ni llamada a pagos/correos.

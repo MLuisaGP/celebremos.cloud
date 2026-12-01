@@ -1,0 +1,232 @@
+{
+  "registryId": "experience-core",
+  "version": "1.0.0-draft.2",
+  "status": "proposal",
+  "profiles": [
+    {
+      "id": "immersive",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "navigationModes": [
+        "scenes",
+        "document"
+      ],
+      "openingIds": [
+        "envelope-simple",
+        "none"
+      ],
+      "motionPresetIds": [
+        "cinematic-controlled",
+        "gentle",
+        "none"
+      ],
+      "defaultNavigationMode": "scenes"
+    },
+    {
+      "id": "subtle",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "navigationModes": [
+        "document"
+      ],
+      "openingIds": [
+        "none"
+      ],
+      "motionPresetIds": [
+        "gentle",
+        "none"
+      ],
+      "defaultNavigationMode": "document"
+    },
+    {
+      "id": "essential",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "navigationModes": [
+        "document"
+      ],
+      "openingIds": [
+        "none"
+      ],
+      "motionPresetIds": [
+        "none"
+      ],
+      "defaultNavigationMode": "document"
+    }
+  ],
+  "openings": [
+    {
+      "id": "none",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "variantIds": [
+        "none"
+      ],
+      "motionRequired": false,
+      "fallbackId": null
+    },
+    {
+      "id": "envelope-simple",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "variantIds": [
+        "paper"
+      ],
+      "motionRequired": true,
+      "fallbackId": "none",
+      "requiredCapabilities": [
+        "css-transforms"
+      ]
+    }
+  ],
+  "sceneTypes": [
+    {
+      "id": "section-scene",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "requiresModule": false,
+      "allowedAdvance": [
+        "timed",
+        "manual"
+      ]
+    },
+    {
+      "id": "module-scene",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "requiresModule": true,
+      "allowedAdvance": [
+        "manual"
+      ]
+    }
+  ],
+  "motionPresets": [
+    {
+      "id": "none",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "backend": "none",
+      "reducedFallbackId": null
+    },
+    {
+      "id": "gentle",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "backend": "native-candidate",
+      "reducedFallbackId": "none"
+    },
+    {
+      "id": "cinematic-controlled",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "backend": "evaluation-pending",
+      "reducedFallbackId": "none"
+    }
+  ],
+  "transitions": [
+    {
+      "id": "none",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "fallbackId": null
+    },
+    {
+      "id": "crossfade",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "fallbackId": "none"
+    },
+    {
+      "id": "page-fold",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "fallbackId": "crossfade",
+      "requiredCapabilities": [
+        "css-3d"
+      ]
+    }
+  ],
+  "dwellPresets": [
+    {
+      "id": "reading-standard",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "minMs": 8000,
+      "maxMs": 30000,
+      "policyId": "content-length-bounded"
+    }
+  ],
+  "sfxPresets": [
+    {
+      "id": "ui-soft",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "eventIds": [
+        "opening-complete",
+        "manual-navigation"
+      ],
+      "maxConcurrent": 1
+    }
+  ],
+  "controlsPresets": [
+    {
+      "id": "accessible-standard",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "directAccess": "always",
+      "keyboard": true,
+      "pause": true,
+      "mute": true
+    }
+  ],
+  "announcerPresets": [
+    {
+      "id": "polite-scene-changes",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "live": "polite",
+      "announceAutomaticChanges": false
+    }
+  ],
+  "compatibilityPolicies": [
+    {
+      "id": "progressive-safe",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "fallbackProfileId": "essential",
+      "fallbackNavigationMode": "document",
+      "reducedMotionCannotBeOverridden": true
+    }
+  ],
+  "assetCompatibilityRules": [
+    {
+      "id": "static-common",
+      "version": "0.1.0-proposal",
+      "status": "planned"
+    },
+    {
+      "id": "vp9-alpha-candidate",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "tested": false
+    },
+    {
+      "id": "hevc-alpha-candidate",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "tested": false
+    },
+    {
+      "id": "h264-opaque-candidate",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "tested": false
+    },
+    {
+      "id": "audio-mp3-candidate",
+      "version": "0.1.0-proposal",
+      "status": "planned",
+      "tested": false
+    }
+  ]
+}

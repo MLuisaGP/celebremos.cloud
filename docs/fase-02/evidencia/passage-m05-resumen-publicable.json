@@ -1,0 +1,232 @@
+{
+  "date": "2026-12-01",
+  "branch": "yesi",
+  "baseline": "69b1e9855f2fc628eb4f1a4aa0044adcb6706565",
+  "status": "local-art-review-pending",
+  "tests": 102,
+  "browserPassage": 142,
+  "browserOpening": 113,
+  "browserHandoffOwnership": 44,
+  "budgetBytes": 358400,
+  "performance": [
+    {
+      "width": 390,
+      "port": 5173,
+      "entry": "pieces",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 1110999,
+        "min": 1110999,
+        "max": 1110999
+      },
+      "completeMedian": 1575604,
+      "prepareMedianMs": 66
+    },
+    {
+      "width": 390,
+      "port": 5173,
+      "entry": "pieces",
+      "limited": true,
+      "samples": 3,
+      "initial": {
+        "median": 1074708,
+        "min": 1074708,
+        "max": 1074708
+      },
+      "completeMedian": 1541113,
+      "prepareMedianMs": 2581
+    },
+    {
+      "width": 390,
+      "port": 5173,
+      "entry": "direct",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 1166000,
+        "min": 1166000,
+        "max": 1166000
+      },
+      "completeMedian": 1166000,
+      "prepareMedianMs": 0
+    },
+    {
+      "width": 390,
+      "port": 5176,
+      "entry": "pieces",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 243221,
+        "min": 243221,
+        "max": 243221
+      },
+      "completeMedian": 707826,
+      "prepareMedianMs": 65
+    },
+    {
+      "width": 390,
+      "port": 5176,
+      "entry": "pieces",
+      "limited": true,
+      "samples": 3,
+      "initial": {
+        "median": 242621,
+        "min": 242621,
+        "max": 242621
+      },
+      "completeMedian": 707526,
+      "prepareMedianMs": 2604
+    },
+    {
+      "width": 390,
+      "port": 5176,
+      "entry": "direct",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 333913,
+        "min": 333913,
+        "max": 333913
+      },
+      "completeMedian": 333913,
+      "prepareMedianMs": 0
+    },
+    {
+      "width": 390,
+      "port": 5176,
+      "entry": "direct",
+      "limited": true,
+      "samples": 3,
+      "initial": {
+        "median": 333913,
+        "min": 333913,
+        "max": 333913
+      },
+      "completeMedian": 333913,
+      "prepareMedianMs": 0
+    },
+    {
+      "width": 1440,
+      "port": 5173,
+      "entry": "pieces",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 1172927,
+        "min": 1172927,
+        "max": 1172927
+      },
+      "completeMedian": 1712172,
+      "prepareMedianMs": 89
+    },
+    {
+      "width": 1440,
+      "port": 5173,
+      "entry": "pieces",
+      "limited": true,
+      "samples": 3,
+      "initial": {
+        "median": 1136636,
+        "min": 1136636,
+        "max": 1136636
+      },
+      "completeMedian": 1677681,
+      "prepareMedianMs": 2986
+    },
+    {
+      "width": 1440,
+      "port": 5173,
+      "entry": "direct",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 1302568,
+        "min": 1302568,
+        "max": 1302568
+      },
+      "completeMedian": 1302568,
+      "prepareMedianMs": 0
+    },
+    {
+      "width": 1440,
+      "port": 5176,
+      "entry": "pieces",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 305149,
+        "min": 305149,
+        "max": 305149
+      },
+      "completeMedian": 844394,
+      "prepareMedianMs": 73
+    },
+    {
+      "width": 1440,
+      "port": 5176,
+      "entry": "pieces",
+      "limited": true,
+      "samples": 3,
+      "initial": {
+        "median": 304549,
+        "min": 304549,
+        "max": 304549
+      },
+      "completeMedian": 844094,
+      "prepareMedianMs": 3002
+    },
+    {
+      "width": 1440,
+      "port": 5176,
+      "entry": "direct",
+      "limited": false,
+      "samples": 3,
+      "initial": {
+        "median": 470481,
+        "min": 470481,
+        "max": 470481
+      },
+      "completeMedian": 470481,
+      "prepareMedianMs": 0
+    },
+    {
+      "width": 1440,
+      "port": 5176,
+      "entry": "direct",
+      "limited": true,
+      "samples": 3,
+      "initial": {
+        "median": 470481,
+        "min": 470481,
+        "max": 470481
+      },
+      "completeMedian": 470481,
+      "prepareMedianMs": 0
+    }
+  ],
+  "layout": [
+    {
+      "port": 5178,
+      "samples": 3,
+      "frames": 90,
+      "layoutCountMedian": 83,
+      "layoutDurationMedianMs": 10.370000000000001,
+      "styleRecalcMedian": 179
+    },
+    {
+      "port": 5176,
+      "samples": 3,
+      "frames": 90,
+      "layoutCountMedian": 2,
+      "layoutDurationMedianMs": 0.1969999999999997,
+      "styleRecalcMedian": 89
+    }
+  ],
+  "limitations": [
+    "Local Edge 158; no physical mobile/GPU/FPS certification",
+    "Initial desktop direct entry exceeds 350 KiB",
+    "Artistic resources and visual evidence private, excluded from Git"
+  ]
+}

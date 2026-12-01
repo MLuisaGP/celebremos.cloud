@@ -1,0 +1,219 @@
+{
+  "schemaVersion": "1.0.0-draft.2",
+  "configId": "demo-essential-001",
+  "revision": 1,
+  "event": {
+    "typeId": "wedding",
+    "locale": "es-MX",
+    "timezone": "America/Mexico_City"
+  },
+  "template": {
+    "familyId": "creative-first",
+    "version": "0.1.0-proposal",
+    "registryVersion": "1.0.0-draft.2"
+  },
+  "tokens": {
+    "accent": "#704050",
+    "background": "#FFFAF7",
+    "text": "#382B35",
+    "fontPreset": "editorial-demo",
+    "spacingScale": "comfortable"
+  },
+  "sections": [
+    {
+      "id": "hero-main",
+      "type": "hero",
+      "variant": "centered",
+      "enabled": true,
+      "contentKey": "hero"
+    },
+    {
+      "id": "program-main",
+      "type": "program",
+      "variant": "timeline",
+      "enabled": true,
+      "contentKey": "program",
+      "moduleId": "event-program"
+    },
+    {
+      "id": "location-main",
+      "type": "location",
+      "variant": "address",
+      "enabled": false,
+      "contentKey": "location",
+      "moduleId": "event-location"
+    },
+    {
+      "id": "rsvp-main",
+      "type": "rsvp",
+      "variant": "inline-form",
+      "enabled": true,
+      "contentKey": "rsvp",
+      "moduleId": "rsvp"
+    }
+  ],
+  "modules": [
+    {
+      "id": "invitation",
+      "version": "0.1.0-proposal",
+      "enabled": true,
+      "options": {}
+    },
+    {
+      "id": "event-program",
+      "version": "0.1.0-proposal",
+      "enabled": true,
+      "options": {}
+    },
+    {
+      "id": "event-location",
+      "version": "0.1.0-proposal",
+      "enabled": false,
+      "options": {}
+    },
+    {
+      "id": "rsvp",
+      "version": "0.1.0-proposal",
+      "enabled": true,
+      "options": {
+        "mode": "open"
+      }
+    }
+  ],
+  "content": {
+    "hero": {
+      "title": "Celebración ficticia de Sol y Río",
+      "hosts": [
+        "Sol Demo",
+        "Río Demo"
+      ],
+      "startsAt": "2027-06-12T17:00:00-06:00",
+      "description": "Ejemplo de diseño con personajes y lugar inventados.",
+      "cover": {
+        "assetId": "demo-illustration-cover",
+        "alt": "Ilustración ficticia de una celebración"
+      }
+    },
+    "program": {
+      "items": [
+        {
+          "id": "welcome",
+          "startsAt": "2027-06-12T17:00:00-06:00",
+          "title": "Bienvenida de demostración"
+        },
+        {
+          "id": "celebration",
+          "startsAt": "2027-06-12T18:00:00-06:00",
+          "title": "Celebración de demostración"
+        }
+      ]
+    },
+    "location": {
+      "name": "Jardín Imaginario",
+      "address": "Dirección ficticia, sin ubicación real"
+    },
+    "rsvp": {
+      "title": "Prueba una confirmación simulada",
+      "description": "Esta demo no envía ni guarda respuestas reales."
+    }
+  },
+  "commercialSelection": {
+    "packageId": "pkg_esencial",
+    "addonIds": [],
+    "paymentMode": "deposit"
+  },
+  "assets": {
+    "manifestId": "demo-av",
+    "version": "0.1.0-proposal"
+  },
+  "experience": {
+    "registry": {
+      "id": "experience-core",
+      "version": "1.0.0-draft.2"
+    },
+    "profile": {
+      "id": "essential",
+      "version": "0.1.0-proposal"
+    },
+    "opening": {
+      "id": "none",
+      "version": "0.1.0-proposal",
+      "variantId": "none",
+      "assetIds": []
+    },
+    "motionPreset": {
+      "id": "none",
+      "version": "0.1.0-proposal"
+    },
+    "defaultTransition": {
+      "id": "none",
+      "version": "0.1.0-proposal"
+    },
+    "navigation": {
+      "mode": "document",
+      "directAccess": "always",
+      "autoAdvance": {
+        "enabled": false,
+        "start": "explicit",
+        "dwellPreset": {
+          "id": "reading-standard",
+          "version": "0.1.0-proposal"
+        },
+        "resumeAfterInteraction": "explicit"
+      }
+    },
+    "scenes": [],
+    "audio": {
+      "enabled": false,
+      "musicAssetId": "demo-music",
+      "initialVolume": 0.25,
+      "initialMuted": true,
+      "sfx": {
+        "enabled": false,
+        "eventPreset": {
+          "id": "ui-soft",
+          "version": "0.1.0-proposal"
+        },
+        "assetId": "demo-soft-effect"
+      }
+    },
+    "accessibility": {
+      "respectReducedMotion": true,
+      "controlsPreset": {
+        "id": "accessible-standard",
+        "version": "0.1.0-proposal"
+      },
+      "announcerPreset": {
+        "id": "polite-scene-changes",
+        "version": "0.1.0-proposal"
+      },
+      "reducedMotion": {
+        "profile": {
+          "id": "essential",
+          "version": "0.1.0-proposal"
+        },
+        "navigationMode": "document",
+        "opening": {
+          "id": "none",
+          "version": "0.1.0-proposal"
+        },
+        "motionPreset": {
+          "id": "none",
+          "version": "0.1.0-proposal"
+        },
+        "transition": {
+          "id": "none",
+          "version": "0.1.0-proposal"
+        },
+        "autoAdvance": false,
+        "audio": false
+      }
+    },
+    "compatibility": {
+      "policy": {
+        "id": "progressive-safe",
+        "version": "0.1.0-proposal"
+      }
+    }
+  }
+}

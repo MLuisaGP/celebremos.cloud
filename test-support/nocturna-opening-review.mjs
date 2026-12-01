@@ -1,5 +1,5 @@
 import fs from 'node:fs';import assert from 'node:assert/strict';import {browserPage} from './cdp-client.mjs';
-const directory='docs/fase-02/evidencia/apertura-m05-local';fs.mkdirSync(directory,{recursive:true});
+const directory=process.env.M05_REVIEW_DIRECTORY||'docs/fase-02/evidencia/apertura-m05-local';fs.mkdirSync(directory,{recursive:true});
 const {page,browser,targetId,version}=await browserPage();const checks=[],variants=[],timing=[];
 const check=(name,value)=>{checks.push({name,passed:!!value});assert.ok(value,name);};
 async function waitFor(expression){for(let i=0;i<100;i++){try{if(await page.evaluate(expression))return;}catch{}await new Promise(r=>setTimeout(r,60));}throw new Error('Timed out: '+expression);}

@@ -1,0 +1,181 @@
+{
+  "manifestId": "demo-av",
+  "version": "0.1.0-proposal",
+  "status": "proposal",
+  "metadataStatus": "planned",
+  "urlPolicy": "reserved-fixture-paths-not-present",
+  "assets": [
+    {
+      "id": "demo-illustration-cover",
+      "version": "0.1.0-proposal",
+      "kind": "image",
+      "role": "informative",
+      "decorative": false,
+      "alt": "Ilustraci?n ficticia de una celebraci?n",
+      "metadataStatus": "planned",
+      "preload": "critical",
+      "rights": {
+        "status": "pending",
+        "ownerRef": "demo-team",
+        "licenseRef": "synthetic-assets-to-be-created",
+        "allowedUses": [
+          "technical-demo"
+        ],
+        "expiresAt": null
+      },
+      "fallbackAssetId": null,
+      "variants": [
+        {
+          "id": "cover-webp",
+          "url": "/demo-assets/v1/cover.webp",
+          "mime": "image/webp",
+          "width": 960,
+          "height": 640,
+          "byteSize": 120000,
+          "durationMs": null,
+          "alpha": false,
+          "compatibilityRuleId": "static-common",
+          "integrity": null
+        },
+        {
+          "id": "cover-svg",
+          "url": "/demo-assets/v1/cover.svg",
+          "mime": "image/svg+xml",
+          "width": 960,
+          "height": 640,
+          "byteSize": 20000,
+          "durationMs": null,
+          "alpha": false,
+          "compatibilityRuleId": "static-common",
+          "integrity": null
+        }
+      ]
+    },
+    {
+      "id": "demo-opening-decoration",
+      "version": "0.1.0-proposal",
+      "kind": "video",
+      "role": "decorative",
+      "decorative": true,
+      "alt": "",
+      "metadataStatus": "planned",
+      "preload": "on-demand",
+      "rights": {
+        "status": "pending",
+        "ownerRef": "demo-team",
+        "licenseRef": "synthetic-assets-to-be-created",
+        "allowedUses": [
+          "technical-demo"
+        ],
+        "expiresAt": null
+      },
+      "fallbackAssetId": "demo-illustration-cover",
+      "variants": [
+        {
+          "id": "opening-vp9-alpha",
+          "url": "/demo-assets/v1/opening-alpha.webm",
+          "mime": "video/webm; codecs=\"vp9\"",
+          "width": 960,
+          "height": 640,
+          "byteSize": 700000,
+          "durationMs": 2500,
+          "alpha": true,
+          "compatibilityRuleId": "vp9-alpha-candidate",
+          "integrity": null
+        },
+        {
+          "id": "opening-hevc-alpha",
+          "url": "/demo-assets/v1/opening-alpha.mov",
+          "mime": "video/quicktime; codecs=\"hvc1\"",
+          "width": 960,
+          "height": 640,
+          "byteSize": 650000,
+          "durationMs": 2500,
+          "alpha": true,
+          "compatibilityRuleId": "hevc-alpha-candidate",
+          "integrity": null
+        },
+        {
+          "id": "opening-h264-opaque",
+          "url": "/demo-assets/v1/opening-opaque.mp4",
+          "mime": "video/mp4; codecs=\"avc1.42E01E\"",
+          "width": 960,
+          "height": 640,
+          "byteSize": 500000,
+          "durationMs": 2500,
+          "alpha": false,
+          "compatibilityRuleId": "h264-opaque-candidate",
+          "integrity": null
+        }
+      ]
+    },
+    {
+      "id": "demo-music",
+      "version": "0.1.0-proposal",
+      "kind": "audio",
+      "role": "decorative",
+      "decorative": true,
+      "alt": "",
+      "metadataStatus": "planned",
+      "preload": "after-audio-consent",
+      "rights": {
+        "status": "pending",
+        "ownerRef": "demo-team",
+        "licenseRef": "synthetic-assets-to-be-created",
+        "allowedUses": [
+          "technical-demo"
+        ],
+        "expiresAt": null
+      },
+      "fallbackAssetId": null,
+      "variants": [
+        {
+          "id": "music-mp3",
+          "url": "/demo-assets/v1/music.mp3",
+          "mime": "audio/mpeg",
+          "width": null,
+          "height": null,
+          "byteSize": 900000,
+          "durationMs": 60000,
+          "alpha": false,
+          "compatibilityRuleId": "audio-mp3-candidate",
+          "integrity": null
+        }
+      ]
+    },
+    {
+      "id": "demo-soft-effect",
+      "version": "0.1.0-proposal",
+      "kind": "audio",
+      "role": "decorative",
+      "decorative": true,
+      "alt": "",
+      "metadataStatus": "planned",
+      "preload": "after-audio-consent",
+      "rights": {
+        "status": "pending",
+        "ownerRef": "demo-team",
+        "licenseRef": "synthetic-assets-to-be-created",
+        "allowedUses": [
+          "technical-demo"
+        ],
+        "expiresAt": null
+      },
+      "fallbackAssetId": null,
+      "variants": [
+        {
+          "id": "effect-mp3",
+          "url": "/demo-assets/v1/soft-effect.mp3",
+          "mime": "audio/mpeg",
+          "width": null,
+          "height": null,
+          "byteSize": 12000,
+          "durationMs": 300,
+          "alpha": false,
+          "compatibilityRuleId": "audio-mp3-candidate",
+          "integrity": null
+        }
+      ]
+    }
+  ]
+}
