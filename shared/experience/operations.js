@@ -1,4 +1,4 @@
-﻿import { inspectJson } from './schema-validator.js';
+import { inspectJson } from './schema-validator.js';
 import { validateConfig, createRegistry } from './validation.js';
 export function normalizeConfig(config) {
   const unsafe=inspectJson(config);if(unsafe.length)throw new TypeError(unsafe[0].message);
@@ -16,7 +16,7 @@ export async function configDigest(config) {
 }
 export function setModuleEnabled(config,id,enabled,options={}) {
   const before=validateConfig(config,options);if(!before.ok)return {ok:false,diagnostics:before.diagnostics,config};
-  const registry=options.registry||createRegistry();
+  const registry=options.registry||createRegistry(config.schemaVersion);
   const module=config.modules.find(m=>m.id===id);
   const fail=(code,message)=>({ok:false,config,diagnostics:[{code,path:'/modules',message,severity:'error'}]});
   if(!module||typeof enabled!=='boolean')return fail('INVALID_MODULE_OPERATION','Módulo o estado no válido.');

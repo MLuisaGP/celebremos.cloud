@@ -11,7 +11,7 @@ export function createRenderer(root,options={}) {
   const body=node('div');body.className='exp-sections';
   const notice=node('p','Material técnico ficticio. Los perfiles narrativos se validan, pero 01A solo muestra información directa.');notice.className='exp-notice';
   function mountRecord(section,plan) {
-    const view=mountSectionView(section,plan.presentationId,{node,states,onSubmit:options.onSimulatedSubmit});
+    const view=mountSectionView(section,plan.presentationId,{node,states,onSubmit:options.onSimulatedSubmit,presentations:options.presentations});
     const scope=createMountScope(),originalChildren=new Set(view.element.children);
     let disposed=false;
     try { scope.own(options.mountDecoration?.({section,element:view.element,roles:{...view.roles},scope})); }
@@ -32,7 +32,7 @@ export function createRenderer(root,options={}) {
   function update(config) {
     if(destroyed)return {ok:false,diagnostics:[{code:'RENDERER_DESTROYED',path:'',message:'Crea una instancia nueva.',severity:'error'}]};
     const plan=createRenderPlan(config,options);if(!plan.ok)return plan;
-    if(plan.sections.some(s=>!resolvePresentation(plan.presentationId,s.type,s.variant)))return {ok:false,diagnostics:[{code:'UNREGISTERED_VIEW',path:'/template',message:'Representaci?n no registrada en el build.',severity:'error'}]};
+    if(plan.sections.some(s=>!resolvePresentation(plan.presentationId,s.type,s.variant,options.presentations)))return {ok:false,diagnostics:[{code:'UNREGISTERED_VIEW',path:'/template',message:'Representaci?n no registrada en el build.',severity:'error'}]};
     const active=doc.activeElement,activeSection=active?.closest?.('[data-section-id]')?.dataset.sectionId;
     const activeName=active?.name,activeHref=active?.tagName==='A'?active.getAttribute('href'):null;
     for(const [id,record]of records)if(!plan.sections.some(s=>s.id===id)){record.dispose();records.delete(id);}
@@ -42,6 +42,7 @@ export function createRenderer(root,options={}) {
     for(const [key,variable]of Object.entries(colors))root.style.setProperty(variable,plan.tokens[key]);
     root.dataset.spacing=plan.tokens.spacingScale;
     root.classList.add('exp-root');
+    if(plan.appearance?.typographyPreset)root.style.setProperty('--exp-font',plan.appearance.typographyPreset.fontStack);
     if(!current)root.replaceChildren(notice,nav,body);
     current=structuredClone(config);
     if(activeSection&&!root.contains(active)){
@@ -55,5 +56,5 @@ export function createRenderer(root,options={}) {
     }
     return plan;
   }
-  return {mount:update,update,destroy(){if(destroyed)return;for(const record of records.values())record.dispose();records.clear();states.clear();root.replaceChildren();root.classList.remove('exp-root');for(const p of ['--exp-accent','--exp-background','--exp-text'])root.style.removeProperty(p);delete root.dataset.spacing;current=null;destroyed=true;},getSectionRoot:sectionId=>records.get(sectionId)?.element||null,getSectionRoles:sectionId=>{const roles=records.get(sectionId)?.roles;return roles?{...roles}:null;},getSnapshot:()=>current?structuredClone(current):null};
+  return {mount:update,update,destroy(){if(destroyed)return;for(const record of records.values())record.dispose();records.clear();states.clear();root.replaceChildren();root.classList.remove('exp-root');for(const p of ['--exp-accent','--exp-background','--exp-text','--exp-font'])root.style.removeProperty(p);delete root.dataset.spacing;current=null;destroyed=true;},getSectionRoot:sectionId=>records.get(sectionId)?.element||null,getSectionRoles:sectionId=>{const roles=records.get(sectionId)?.roles;return roles?{...roles}:null;},getSnapshot:()=>current?structuredClone(current):null};
 }

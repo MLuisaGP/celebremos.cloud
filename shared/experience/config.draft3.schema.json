@@ -1,0 +1,710 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://celebremos.cloud/contracts/experience/1.0.0-draft.3",
+  "title": "ExperienceConfig 1.0.0-draft.3 - experimental core",
+  "type": "object",
+  "properties": {
+    "schemaVersion": {
+      "const": "1.0.0-draft.3"
+    },
+    "configId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 80
+    },
+    "revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "typeId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        },
+        "locale": {
+          "enum": [
+            "es-MX"
+          ]
+        },
+        "timezone": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "typeLabel": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "startsAt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 40
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "typeId",
+        "locale",
+        "timezone",
+        "startsAt"
+      ],
+      "additionalProperties": false
+    },
+    "template": {
+      "type": "object",
+      "properties": {
+        "familyId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "registryVersion": {
+          "const": "1.0.0-draft.3"
+        },
+        "direction": {
+          "$ref": "#/$defs/ref"
+        },
+        "palettePreset": {
+          "$ref": "#/$defs/ref"
+        },
+        "typographyPreset": {
+          "$ref": "#/$defs/ref"
+        }
+      },
+      "required": [
+        "familyId",
+        "version",
+        "registryVersion",
+        "direction",
+        "palettePreset",
+        "typographyPreset"
+      ],
+      "additionalProperties": false
+    },
+    "tokens": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 80
+      },
+      "maxProperties": 20
+    },
+    "sections": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "variant": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "contentKey": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "moduleId": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "variant",
+          "enabled",
+          "contentKey"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 30
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,63}$"
+          },
+          "version": {
+            "type": "string",
+            "maxLength": 60
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "options": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "version",
+          "enabled",
+          "options"
+        ],
+        "additionalProperties": false
+      },
+      "maxItems": 30
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/heroContent"
+          },
+          {
+            "$ref": "#/$defs/programContent"
+          },
+          {
+            "$ref": "#/$defs/locationContent"
+          },
+          {
+            "$ref": "#/$defs/rsvpContent"
+          },
+          {
+            "$ref": "#/$defs/dateContent"
+          }
+        ]
+      },
+      "maxProperties": 30
+    },
+    "commercialSelection": {
+      "type": "object",
+      "properties": {
+        "packageId": {
+          "enum": [
+            "pkg_esencial",
+            "pkg_qr",
+            "custom_project"
+          ]
+        },
+        "addonIds": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "addon_fotos_video"
+            ]
+          },
+          "maxItems": 30,
+          "uniqueItems": true
+        },
+        "paymentMode": {
+          "enum": [
+            "deposit",
+            "full"
+          ]
+        }
+      },
+      "required": [
+        "packageId",
+        "addonIds",
+        "paymentMode"
+      ],
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "properties": {
+        "manifestId": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 60
+        }
+      },
+      "required": [
+        "manifestId",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "experience": {
+      "type": "object",
+      "properties": {
+        "registry": {
+          "$ref": "#/$defs/ref"
+        },
+        "profile": {
+          "$ref": "#/$defs/ref"
+        },
+        "opening": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            },
+            "version": {
+              "type": "string",
+              "maxLength": 60
+            },
+            "variantId": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,63}$"
+            },
+            "assetIds": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "maxItems": 100
+            }
+          },
+          "required": [
+            "id",
+            "version",
+            "variantId",
+            "assetIds"
+          ],
+          "additionalProperties": false
+        },
+        "motionPreset": {
+          "$ref": "#/$defs/ref"
+        },
+        "defaultTransition": {
+          "$ref": "#/$defs/ref"
+        },
+        "navigation": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "scenes",
+                "document"
+              ]
+            },
+            "directAccess": {
+              "const": "always"
+            },
+            "autoAdvance": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "start": {
+                  "const": "explicit"
+                },
+                "dwellPreset": {
+                  "$ref": "#/$defs/ref"
+                },
+                "resumeAfterInteraction": {
+                  "const": "explicit"
+                }
+              },
+              "required": [
+                "enabled",
+                "start",
+                "dwellPreset",
+                "resumeAfterInteraction"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "mode",
+            "directAccess",
+            "autoAdvance"
+          ],
+          "additionalProperties": false
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "typeId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "version": {
+                "type": "string",
+                "maxLength": 60
+              },
+              "sectionId": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,63}$"
+              },
+              "advance": {
+                "enum": [
+                  "timed",
+                  "manual"
+                ]
+              },
+              "transition": {
+                "$ref": "#/$defs/ref"
+              },
+              "assetIds": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                "maxItems": 100
+              }
+            },
+            "required": [
+              "id",
+              "typeId",
+              "version",
+              "sectionId",
+              "advance",
+              "transition",
+              "assetIds"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 30
+        },
+        "audio": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            },
+            "musicAssetId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "initialVolume": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "initialMuted": {
+              "const": true
+            },
+            "sfx": {
+              "type": "object",
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "eventPreset": {
+                  "$ref": "#/$defs/ref"
+                },
+                "assetId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,63}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "enabled",
+                "eventPreset",
+                "assetId"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "enabled",
+            "musicAssetId",
+            "initialVolume",
+            "initialMuted",
+            "sfx"
+          ],
+          "additionalProperties": false
+        },
+        "accessibility": {
+          "type": "object",
+          "properties": {
+            "respectReducedMotion": {
+              "const": true
+            },
+            "controlsPreset": {
+              "$ref": "#/$defs/ref"
+            },
+            "announcerPreset": {
+              "$ref": "#/$defs/ref"
+            },
+            "reducedMotion": {
+              "type": "object",
+              "properties": {
+                "profile": {
+                  "$ref": "#/$defs/ref"
+                },
+                "navigationMode": {
+                  "const": "document"
+                },
+                "opening": {
+                  "$ref": "#/$defs/ref"
+                },
+                "motionPreset": {
+                  "$ref": "#/$defs/ref"
+                },
+                "transition": {
+                  "$ref": "#/$defs/ref"
+                },
+                "autoAdvance": {
+                  "const": false
+                },
+                "audio": {
+                  "const": false
+                }
+              },
+              "required": [
+                "profile",
+                "navigationMode",
+                "opening",
+                "motionPreset",
+                "transition",
+                "autoAdvance",
+                "audio"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "respectReducedMotion",
+            "controlsPreset",
+            "announcerPreset",
+            "reducedMotion"
+          ],
+          "additionalProperties": false
+        },
+        "compatibility": {
+          "type": "object",
+          "properties": {
+            "policy": {
+              "$ref": "#/$defs/ref"
+            }
+          },
+          "required": [
+            "policy"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "registry",
+        "profile",
+        "opening",
+        "motionPreset",
+        "defaultTransition",
+        "navigation",
+        "scenes",
+        "audio",
+        "accessibility",
+        "compatibility"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "configId",
+    "revision",
+    "event",
+    "template",
+    "tokens",
+    "sections",
+    "modules",
+    "content",
+    "commercialSelection",
+    "assets",
+    "experience"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "ref": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{0,63}$"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        }
+      },
+      "required": [
+        "id",
+        "version"
+      ],
+      "additionalProperties": false
+    },
+    "heroContent": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 199
+        },
+        "hosts": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "maxLength": 80
+          },
+          "maxItems": 20
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "cover": {
+          "type": "object",
+          "properties": {
+            "assetId": {
+              "type": "string",
+              "maxLength": 64
+            },
+            "alt": {
+              "type": "string",
+              "maxLength": 300
+            }
+          },
+          "required": [
+            "assetId",
+            "alt"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "title",
+        "hosts",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "programContent": {
+      "type": "object",
+      "properties": {
+        "items": {
+          "type": "array",
+          "maxItems": 30,
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 64
+              },
+              "startsAt": {
+                "type": "string",
+                "maxLength": 40
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 199
+              }
+            },
+            "required": [
+              "id",
+              "startsAt",
+              "title"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "locationContent": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "maxLength": 199
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 500
+        }
+      },
+      "required": [
+        "name",
+        "address"
+      ],
+      "additionalProperties": false
+    },
+    "rsvpContent": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 199
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 2000
+        }
+      },
+      "required": [
+        "title",
+        "description"
+      ],
+      "additionalProperties": false
+    },
+    "dateContent": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 199
+        },
+        "source": {
+          "const": "event-start"
+        }
+      },
+      "required": [
+        "title",
+        "source"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

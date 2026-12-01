@@ -1,37 +1,38 @@
-﻿import schema from './config.schema.json' with { type: 'json' };
+import schema from './config.schema.json' with { type: 'json' };
 import catalog from './registries.json' with { type: 'json' };
+import schema3 from './config.draft3.schema.json' with { type: 'json' };
+import catalog3 from './registries.draft3.json' with { type: 'json' };
+import {inspectEventDate} from './event-date.js';
+import {resolveAppearance} from './appearance.js';
 import { checkSchema, inspectJson } from './schema-validator.js';
 export { schema };
-export const createRegistry = () => structuredClone(catalog);
-const contentSchemas = Object.fromEntries(['hero','program','location','rsvp'].map(id=>[id,schema.$defs[id+'Content']]));
-// Drafts still require the safe identity/control scaffold; only event content may be incomplete.
-const relaxContent=(value)=>{
-  if(Array.isArray(value))return value.map(relaxContent);
-  if(value&&typeof value==='object')return Object.fromEntries(Object.entries(value).filter(([key])=>key!=='required'&&key!=='minLength').map(([key,item])=>[key,relaxContent(item)]));
-  return value;
-};
-const draftSchema=structuredClone(schema);
-for(const type of ['hero','program','location','rsvp'])draftSchema.$defs[type+'Content']=relaxContent(schema.$defs[type+'Content']);
-const draftContentSchemas=Object.fromEntries(['hero','program','location','rsvp'].map(id=>[id,draftSchema.$defs[id+'Content']]));
-function validDate(value, timezone) {
-  if (typeof value !== 'string') return false;
-  if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})$/.test(value)) return false;
-  const date = new Date(value); if (!Number.isFinite(date.getTime())) return false;
-  const parts=Object.fromEntries(new Intl.DateTimeFormat('en-CA',{timeZone:timezone,year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(x=>[x.type,x.value]));
-  return `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}:${parts.second}`===value.slice(0,19);
-}
-export function validateConfig(config, {registry=catalog, context='lab', purpose='preview'}={}) {
+export const schemaVersions=Object.freeze({'1.0.0-draft.2':schema,'1.0.0-draft.3':schema3});
+export const createRegistry = (version='1.0.0-draft.2') => {if(!Object.hasOwn(schemaVersions,version))throw new Error('Unknown registry version');return structuredClone(version==='1.0.0-draft.3'?catalog3:catalog);};
+// Both contracts feed the same semantic validator and render plan.
+const relaxContent=value=>Array.isArray(value)?value.map(relaxContent):value&&typeof value==='object'?Object.fromEntries(Object.entries(value).filter(([key])=>key!=='required'&&key!=='minLength').map(([key,item])=>[key,relaxContent(item)])):value;
+const models=Object.fromEntries(Object.entries(schemaVersions).map(([version,shape])=>{
+ const types=['hero','program','location','rsvp',...(version.endsWith('.3')?['date']:[])];
+ const relaxed=structuredClone(shape);for(const type of types)relaxed.$defs[type+'Content']=relaxContent(shape.$defs[type+'Content']);
+ return [version,{shape,relaxed,content:Object.fromEntries(types.map(type=>[type,shape.$defs[type+'Content']])),draftContent:Object.fromEntries(types.map(type=>[type,relaxed.$defs[type+'Content']]))}];
+}));
+const validDate=(value,timezone)=>inspectEventDate(value,timezone).valid;
+export function validateConfig(config, options={}) {
   const diagnostics=inspectJson(config);
   if(diagnostics.length) return {ok:false,diagnostics};
-  const draft=purpose==='draft';
-  const activeSchema=draft?draftSchema:schema;
+  const model=Object.hasOwn(models,config?.schemaVersion)?models[config.schemaVersion]:null;
+  if(!model)return {ok:false,diagnostics:[{code:'INVALID_SHAPE',path:'/schemaVersion',message:'Unsupported configuration version.',severity:'error'}]};
+  const {registry=createRegistry(config.schemaVersion),context='lab',purpose='preview'}=options;
+  const v3=config.schemaVersion==='1.0.0-draft.3',draft=purpose==='draft';
+  const activeSchema=draft?model.relaxed:model.shape;
   diagnostics.push(...checkSchema(config,activeSchema));
   if(diagnostics.length) return {ok:false,diagnostics};
   const error=(code,path,message)=>diagnostics.push({code,path,message,severity:'error'});
   if(context!=='lab') error('PRODUCTION_UNAVAILABLE','', '01A solo admite el laboratorio local; no hay adaptadores productivos.');
+  const warn=(code,path,message)=>diagnostics.push({code,path,message,severity:'warning'});
   const template=registry.templates.find(t=>t.familyId===config.template.familyId&&t.version===config.template.version);
   if(!template) error('UNKNOWN_TEMPLATE_VERSION','/template','Familia o versión desconocida.');
   else if(!template.implementationId||!template.supportedConfigVersions?.includes(config.schemaVersion)) error('TEMPLATE_NOT_IMPLEMENTED','/template','Familia declarativa sin renderer técnico compatible.');
+  const appearance=v3?resolveAppearance(config,registry,template,error):null;
   const sectionMap=new Map(), moduleMap=new Map();
   config.sections.forEach((s,i)=>{if(sectionMap.has(s.id))error('DUPLICATE_SECTION',`/sections/${i}/id`,'ID repetido.');sectionMap.set(s.id,s);});
   config.modules.forEach((m,i)=>{if(moduleMap.has(m.id))error('DUPLICATE_MODULE',`/modules/${i}/id`,'ID repetido.');moduleMap.set(m.id,m);});
@@ -39,6 +40,12 @@ export function validateConfig(config, {registry=catalog, context='lab', purpose
   if(config.experience.registry.id!==registry.narrative.registryId||config.experience.registry.version!==registry.narrative.version||config.template.registryVersion!==registry.version)error('UNKNOWN_REGISTRY','/experience/registry','Versión de registro no compatible.');
   let timezoneValid=true;
   try{new Intl.DateTimeFormat('es-MX',{timeZone:config.event.timezone}).format();}catch{timezoneValid=false;error('INVALID_TIMEZONE','/event/timezone','Zona IANA inválida.');}
+  let eventDate=null;
+  if(v3&&timezoneValid){
+    eventDate=inspectEventDate(config.event.startsAt,config.event.timezone);
+    if(!eventDate.valid)(purpose==='publish'?error:warn)('INVALID_EVENT_DATE','/event/startsAt','Fecha por definir: '+eventDate.reason);
+    else if(eventDate.ambiguous)warn('AMBIGUOUS_EVENT_TIME','/event/startsAt','Hora local repetida; el offset explicito identifica el instante.');
+  }
   if(!['wedding','quinceanera','birthday-family','shower','corporate','other'].includes(config.event.typeId))error('UNKNOWN_EVENT_TYPE','/event/typeId','Tipo no registrado.');
   if(config.event.typeId==='other'&&!config.event.typeLabel)error('MISSING_TYPE_LABEL','/event/typeLabel','Otro requiere etiqueta.');
   if(template?.supportedEventTypeIds&&!template.supportedEventTypeIds.includes(config.event.typeId))error('INCOMPATIBLE_EVENT','/event/typeId','Plantilla incompatible con este evento.');
@@ -65,7 +72,7 @@ export function validateConfig(config, {registry=catalog, context='lab', purpose
   config.sections.forEach((s,i)=>{
     usedContent.add(s.contentKey);
     if(!Object.hasOwn(config.content,s.contentKey)){if(!draft)error('MISSING_CONTENT',`/sections/${i}/contentKey`,'Contenido ausente.');return;}
-    const shapes=draft?draftContentSchemas:contentSchemas;
+    const shapes=draft?model.draftContent:model.content;
     const cs=Object.hasOwn(shapes,s.type)?shapes[s.type]:undefined;if(!cs)error('UNKNOWN_SECTION_TYPE',`/sections/${i}/type`,'Tipo no registrado.');else diagnostics.push(...checkSchema(config.content[s.contentKey],cs,`/content/${s.contentKey}`));
     const manifest=template?.sections?.find(x=>x.type===s.type);
     if(!manifest?.variantIds.includes(s.variant))error('INCOMPATIBLE_VARIANT',`/sections/${i}/variant`,'Variante no admitida.');
@@ -88,6 +95,15 @@ export function validateConfig(config, {registry=catalog, context='lab', purpose
   narrativeRef('motionPresets',e.motionPreset,'/experience/motionPreset');narrativeRef('transitions',e.defaultTransition,'/experience/defaultTransition');narrativeRef('dwellPresets',e.navigation.autoAdvance.dwellPreset,'/experience/navigation/autoAdvance/dwellPreset');narrativeRef('controlsPresets',e.accessibility.controlsPreset,'/experience/accessibility/controlsPreset');narrativeRef('announcerPresets',e.accessibility.announcerPreset,'/experience/accessibility/announcerPreset');narrativeRef('compatibilityPolicies',e.compatibility.policy,'/experience/compatibility/policy');narrativeRef('sfxPresets',e.audio.sfx.eventPreset,'/experience/audio/sfx/eventPreset');
   if(profile&&(!profile.navigationModes.includes(e.navigation.mode)||!profile.openingIds.includes(e.opening.id)||!profile.motionPresetIds.includes(e.motionPreset.id)))error('INCOMPATIBLE_PROFILE','/experience','Combinación no admitida por el perfil.');
   if(opening&&!opening.variantIds.includes(e.opening.variantId))error('INCOMPATIBLE_OPENING','/experience/opening','Variante de apertura no admitida.');
+  if(v3){
+    for(const entry of [opening,registry.narrative.motionPresets.find(x=>x.id===e.motionPreset.id&&x.version===e.motionPreset.version)]){
+      if(entry?.familyIds&&!entry.familyIds.includes(config.template.familyId)||entry?.directionIds&&!entry.directionIds.includes(config.template.direction.id))error('INCOMPATIBLE_ART_TECHNIQUE','/experience','Tecnica incompatible con familia/direccion.');
+    }
+    if(e.opening.id==='editorial-two-piece'){
+      const hero=config.sections.find(s=>s.type==='hero'&&s.enabled);
+      if(hero&&e.opening.variantId!==hero.variant)error('OPENING_COMPOSITION_MISMATCH','/experience/opening/variantId','Apertura y portada requieren la misma composicion.');
+    }
+  }
   if(e.opening.id==='none'&&e.opening.assetIds.length)error('INVALID_NONE_OPENING','/experience/opening','none no admite recursos.');
   const tp=template?.profiles?.find(p=>p.id===e.profile.id&&p.version===e.profile.version);
   if(!tp?.navigationModes.includes(e.navigation.mode)||!tp?.openingIds.includes(e.opening.id)||!template?.motionPresetIds?.includes(e.motionPreset.id)||!template?.transitionIds?.includes(e.defaultTransition.id))error('TEMPLATE_EXPERIENCE_UNSUPPORTED','/experience','La plantilla no admite esta experiencia.');
@@ -109,22 +125,32 @@ export function validateConfig(config, {registry=catalog, context='lab', purpose
   collect(config.content,'/content');collect(e.opening,'/experience/opening');e.scenes.forEach((s,i)=>collect(s,`/experience/scenes/${i}`));collect(e.audio.sfx,'/experience/audio/sfx');if(e.audio.musicAssetId)references.push({id:e.audio.musicAssetId,path:'/experience/audio/musicAssetId'});
   if(references.length>100)error('ASSET_REFERENCE_LIMIT','/assets','Máximo 100 referencias.');
   for(const ref of references)if(!assets?.assets.some(a=>a.id===ref.id))error('UNKNOWN_ASSET',ref.path,'Recurso no registrado; no se inventan derechos.');
+  const fallbacks={};
+  if(v3){
+    if(assets?.familyIds&&!assets.familyIds.includes(config.template.familyId)||assets?.directionIds&&!assets.directionIds.includes(config.template.direction.id))error('INCOMPATIBLE_ART_ASSETS','/assets','Manifest incompatible con familia/direccion.');
+    for(const ref of references){const asset=assets?.assets.find(a=>a.id===ref.id);if(asset&&(asset.rights?.status!=='cleared'||!asset.rights.allowedUses?.includes('technical-lab')||asset.metadataStatus!=='measured'||!asset.variants?.length||asset.variants.some(v=>!v.integrity)))error('ASSET_NOT_AUTHORIZED',ref.path,'Recurso sin autorizacion/integridad para este ensayo.');}
+    for(const section of config.sections.filter(s=>s.type==='hero')){const cover=config.content[section.contentKey]?.cover;if(cover){const asset=assets?.assets.find(a=>a.id===cover.assetId);if(asset&&(asset.kind!=='image'||!asset.variants?.some(v=>v.mime?.startsWith('image/')&&v.width>0&&v.height>0)))error('INVALID_PORTRAIT_RESOURCE','/content/'+section.contentKey+'/cover','Retrato requiere imagen con dimensiones medidas.');}}
+    for(const section of config.sections.filter(s=>s.enabled&&s.type==='hero'&&s.variant.startsWith('portrait-'))){
+      if(!config.content[section.contentKey]?.cover){const fallback=template?.sections?.find(s=>s.type==='hero')?.fallbackVariantId;if(fallback){fallbacks[section.id]=fallback;warn('PORTRAIT_FALLBACK','/sections/'+section.id,'Sin retrato: composicion tipografica explicita.');}else error('PORTRAIT_REQUIRED','/sections/'+section.id,'Sin recurso de retrato valido.');}
+    }
+  }
   if(e.audio.enabled&&!e.audio.musicAssetId)error('MISSING_AUDIO','/experience/audio','Audio habilitado sin recurso.');
   if(e.audio.sfx.enabled&&!e.audio.sfx.assetId)error('MISSING_SFX','/experience/audio/sfx','Efecto sin recurso.');
-  return {ok:diagnostics.length===0,diagnostics,template};
+  return {ok:!diagnostics.some(d=>d.severity==='error'),diagnostics,template,appearance,eventDate,fallbacks};
 }
 export function assessReadiness(config,options={}) {
   const draft=validateConfig(config,{...options,purpose:'draft'});
   const preview=validateConfig(config,{...options,purpose:'preview'});
-  const registry=options.registry||catalog;
+  const registry=options.registry||createRegistry(config.schemaVersion);
   const diagnostics=[...preview.diagnostics];
   if(preview.ok){
     const template=preview.template;
     if(template.status!=='verified')diagnostics.push({code:'PUBLICATION_TEMPLATE_UNVERIFIED',path:'/template',message:'La familia aún no está verificada para publicación.',severity:'error'});
-    for(const section of config.sections.filter(s=>s.enabled))if(section.type==='hero'&&!config.content[section.contentKey]?.startsAt)diagnostics.push({code:'PUBLICATION_DATE_REQUIRED',path:'/content/'+section.contentKey+'/startsAt',message:'Se requiere fecha para publicación.',severity:'error'});
+    if(config.schemaVersion==='1.0.0-draft.3'){if(!inspectEventDate(config.event.startsAt,config.event.timezone).valid)diagnostics.push({code:'PUBLICATION_DATE_REQUIRED',path:'/event/startsAt',message:'Valid date required.',severity:'error'});}
+    else for(const section of config.sections.filter(s=>s.enabled))if(section.type==='hero'&&!config.content[section.contentKey]?.startsAt)diagnostics.push({code:'PUBLICATION_DATE_REQUIRED',path:'/content/'+section.contentKey+'/startsAt',message:'Se requiere fecha para publicación.',severity:'error'});
     for(const module of config.modules.filter(m=>m.enabled)){const entry=registry.modules.find(m=>m.id===module.id&&m.version===module.version);if(entry.status!=='verified'||!entry.implementations.productionAdapterId)diagnostics.push({code:'PUBLICATION_MODULE_UNVERIFIED',path:'/modules',message:`${module.id} no es productivo.`,severity:'error'});}
     const assets=registry.assetManifests.find(m=>m.manifestId===config.assets.manifestId&&m.version===config.assets.version);
     for(const asset of assets.assets)if(asset.rights?.status!=='cleared'||asset.metadataStatus!=='measured'||!asset.variants?.length||asset.variants.some(v=>!v.integrity))diagnostics.push({code:'PUBLICATION_ASSET_UNVERIFIED',path:'/assets',message:'Recursos sin derechos/integridad medidos.',severity:'error'});
   }
-  return {draft:{accepted:draft.ok,complete:preview.ok,diagnostics:draft.diagnostics},preview:{ok:preview.ok,diagnostics:preview.diagnostics},publication:{requirementsMet:diagnostics.length===0,enabled:false,diagnostics},productionEnabled:false};
+  return {draft:{accepted:draft.ok,complete:preview.ok,diagnostics:draft.diagnostics},preview:{ok:preview.ok,diagnostics:preview.diagnostics},publication:{requirementsMet:!diagnostics.some(d=>d.severity==='error'),enabled:false,diagnostics},productionEnabled:false};
 }
