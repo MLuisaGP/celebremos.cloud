@@ -1,0 +1,586 @@
+﻿[
+    {
+        "bytes":  1722,
+        "path":  "Nocturna_entrega_v24/recursos/README.md"
+    },
+    {
+        "bytes":  4848,
+        "path":  "Nocturna_entrega_v24/recursos/inventario.csv"
+    },
+    {
+        "bytes":  8492,
+        "path":  "Nocturna_entrega_v24/recursos/inventario.json"
+    },
+    {
+        "bytes":  56024,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/08-familia-abuelos.webp"
+    },
+    {
+        "bytes":  49616,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/14-vestido-olivo.webp"
+    },
+    {
+        "bytes":  42546,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/18-traje-olivo.webp"
+    },
+    {
+        "bytes":  43538,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/19-traje-borgona.webp"
+    },
+    {
+        "bytes":  261682,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/02-retrato-valentina.webp"
+    },
+    {
+        "bytes":  35492,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/06-familia-padres.webp"
+    },
+    {
+        "bytes":  42738,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/07-familia-padrinos.webp"
+    },
+    {
+        "bytes":  34756,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/11-galeria-vestido.webp"
+    },
+    {
+        "bytes":  49374,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/16-vestido-azul.webp"
+    },
+    {
+        "bytes":  38982,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/22-galeria-alternativa-textura.webp"
+    },
+    {
+        "bytes":  37678,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/17-traje-grafito.webp"
+    },
+    {
+        "bytes":  146998,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/01-escenario-arquitectonico.webp"
+    },
+    {
+        "bytes":  41800,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/20-traje-azul.webp"
+    },
+    {
+        "bytes":  52310,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/10-galeria-arquitectura.webp"
+    },
+    {
+        "bytes":  14878,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/03-primer-plano-superior.webp"
+    },
+    {
+        "bytes":  50538,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/15-vestido-borgona.webp"
+    },
+    {
+        "bytes":  50600,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/12-galeria-luz.webp"
+    },
+    {
+        "bytes":  26609,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/05-grano-papel.jpeg"
+    },
+    {
+        "bytes":  20882,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/04-primer-plano-inferior.webp"
+    },
+    {
+        "bytes":  43788,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/13-vestido-grafito.webp"
+    },
+    {
+        "bytes":  118354,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/09-galeria-retrato.webp"
+    },
+    {
+        "bytes":  110400,
+        "path":  "Nocturna_entrega_v24/recursos/incrustados/21-galeria-alternativa-arcos.webp"
+    },
+    {
+        "bytes":  2848,
+        "path":  "Nocturna_entrega_v24/README.md"
+    },
+    {
+        "bytes":  96478,
+        "path":  "Nocturna_entrega_v24/capturas/768_gallery_final.jpg"
+    },
+    {
+        "bytes":  72680,
+        "path":  "Nocturna_entrega_v24/capturas/1440_date_inicial.jpg"
+    },
+    {
+        "bytes":  156167,
+        "path":  "Nocturna_entrega_v24/capturas/1440_gallery_final.jpg"
+    },
+    {
+        "bytes":  53576,
+        "path":  "Nocturna_entrega_v24/capturas/447_dress_completo.jpg"
+    },
+    {
+        "bytes":  74742,
+        "path":  "Nocturna_entrega_v24/capturas/1440_pieces_inicial.jpg"
+    },
+    {
+        "bytes":  41482,
+        "path":  "Nocturna_entrega_v24/capturas/447_dress_final.jpg"
+    },
+    {
+        "bytes":  105768,
+        "path":  "Nocturna_entrega_v24/capturas/1440_pieces_final.jpg"
+    },
+    {
+        "bytes":  66225,
+        "path":  "Nocturna_entrega_v24/capturas/768_venue_final.jpg"
+    },
+    {
+        "bytes":  64715,
+        "path":  "Nocturna_entrega_v24/capturas/768_gifts_final.jpg"
+    },
+    {
+        "bytes":  16984,
+        "path":  "Nocturna_entrega_v24/capturas/768_itinerary_inicial.jpg"
+    },
+    {
+        "bytes":  131754,
+        "path":  "Nocturna_entrega_v24/capturas/1440_family_completo.jpg"
+    },
+    {
+        "bytes":  47894,
+        "path":  "Nocturna_entrega_v24/capturas/447_venue_inicial.jpg"
+    },
+    {
+        "bytes":  183242,
+        "path":  "Nocturna_entrega_v24/capturas/768_gallery_completo.jpg"
+    },
+    {
+        "bytes":  90780,
+        "path":  "Nocturna_entrega_v24/capturas/1440_venue_inicial.jpg"
+    },
+    {
+        "bytes":  105293,
+        "path":  "Nocturna_entrega_v24/capturas/1440_date_transicion_40.jpg"
+    },
+    {
+        "bytes":  69291,
+        "path":  "Nocturna_entrega_v24/capturas/768_hero_completo.jpg"
+    },
+    {
+        "bytes":  16019,
+        "path":  "Nocturna_entrega_v24/capturas/1440_family_inicial.jpg"
+    },
+    {
+        "bytes":  70924,
+        "path":  "Nocturna_entrega_v24/capturas/1440_hero_inicial.jpg"
+    },
+    {
+        "bytes":  120912,
+        "path":  "Nocturna_entrega_v24/capturas/1440_hero_completo.jpg"
+    },
+    {
+        "bytes":  40584,
+        "path":  "Nocturna_entrega_v24/capturas/447_gifts_final.jpg"
+    },
+    {
+        "bytes":  16825,
+        "path":  "Nocturna_entrega_v24/capturas/447_rsvp_inicial.jpg"
+    },
+    {
+        "bytes":  41875,
+        "path":  "Nocturna_entrega_v24/capturas/447_date_final.jpg"
+    },
+    {
+        "bytes":  90780,
+        "path":  "Nocturna_entrega_v24/capturas/1440_venue_final.jpg"
+    },
+    {
+        "bytes":  38751,
+        "path":  "Nocturna_entrega_v24/capturas/447_rsvp_final.jpg"
+    },
+    {
+        "bytes":  64735,
+        "path":  "Nocturna_entrega_v24/capturas/1440_mailing_intermedio.jpg"
+    },
+    {
+        "bytes":  28890,
+        "path":  "Nocturna_entrega_v24/capturas/447_pieces_intermedio.jpg"
+    },
+    {
+        "bytes":  9179,
+        "path":  "Nocturna_entrega_v24/capturas/768_story_inicial.jpg"
+    },
+    {
+        "bytes":  53140,
+        "path":  "Nocturna_entrega_v24/capturas/447_mailing_final.jpg"
+    },
+    {
+        "bytes":  76722,
+        "path":  "Nocturna_entrega_v24/capturas/1440_rsvp_final.jpg"
+    },
+    {
+        "bytes":  50295,
+        "path":  "Nocturna_entrega_v24/capturas/768_pieces_inicial.jpg"
+    },
+    {
+        "bytes":  32049,
+        "path":  "Nocturna_entrega_v24/capturas/447_pieces_inicial.jpg"
+    },
+    {
+        "bytes":  104518,
+        "path":  "Nocturna_entrega_v24/capturas/1440_venue_completo.jpg"
+    },
+    {
+        "bytes":  105042,
+        "path":  "Nocturna_entrega_v24/capturas/1440_itinerary_final.jpg"
+    },
+    {
+        "bytes":  52859,
+        "path":  "Nocturna_entrega_v24/capturas/447_date_transicion_40.jpg"
+    },
+    {
+        "bytes":  41719,
+        "path":  "Nocturna_entrega_v24/capturas/447_family_sin_fotos.jpg"
+    },
+    {
+        "bytes":  73637,
+        "path":  "Nocturna_entrega_v24/capturas/447_family_completo.jpg"
+    },
+    {
+        "bytes":  205757,
+        "path":  "Nocturna_entrega_v24/capturas/1440_gallery_completo.jpg"
+    },
+    {
+        "bytes":  91156,
+        "path":  "Nocturna_entrega_v24/capturas/1440_date_final.jpg"
+    },
+    {
+        "bytes":  56534,
+        "path":  "Nocturna_entrega_v24/capturas/447_venue_completo.jpg"
+    },
+    {
+        "bytes":  64189,
+        "path":  "Nocturna_entrega_v24/capturas/768_family_sin_fotos.jpg"
+    },
+    {
+        "bytes":  40569,
+        "path":  "Nocturna_entrega_v24/capturas/447_gifts_inicial.jpg"
+    },
+    {
+        "bytes":  49581,
+        "path":  "Nocturna_entrega_v24/capturas/768_rsvp_final.jpg"
+    },
+    {
+        "bytes":  89280,
+        "path":  "Nocturna_entrega_v24/capturas/768_itinerary_completo.jpg"
+    },
+    {
+        "bytes":  45715,
+        "path":  "Nocturna_entrega_v24/capturas/447_itinerary_inicial.jpg"
+    },
+    {
+        "bytes":  10774,
+        "path":  "Nocturna_entrega_v24/capturas/768_venue_inicial.jpg"
+    },
+    {
+        "bytes":  62066,
+        "path":  "Nocturna_entrega_v24/capturas/768_dress_inicial.jpg"
+    },
+    {
+        "bytes":  43067,
+        "path":  "Nocturna_entrega_v24/capturas/768_mailing_intermedio.jpg"
+    },
+    {
+        "bytes":  115345,
+        "path":  "Nocturna_entrega_v24/capturas/1440_family_final.jpg"
+    },
+    {
+        "bytes":  23979,
+        "path":  "Nocturna_entrega_v24/capturas/447_mailing_inicial.jpg"
+    },
+    {
+        "bytes":  78422,
+        "path":  "Nocturna_entrega_v24/capturas/768_esencial_hero.jpg"
+    },
+    {
+        "bytes":  81571,
+        "path":  "Nocturna_entrega_v24/capturas/1440_family_sin_fotos.jpg"
+    },
+    {
+        "bytes":  60595,
+        "path":  "Nocturna_entrega_v24/capturas/1440_mailing_inicial.jpg"
+    },
+    {
+        "bytes":  66542,
+        "path":  "Nocturna_entrega_v24/capturas/768_date_transicion_40.jpg"
+    },
+    {
+        "bytes":  20862,
+        "path":  "Nocturna_entrega_v24/capturas/768_family_inicial.jpg"
+    },
+    {
+        "bytes":  45330,
+        "path":  "Nocturna_entrega_v24/capturas/1440_rsvp_inicial.jpg"
+    },
+    {
+        "bytes":  13593,
+        "path":  "Nocturna_entrega_v24/capturas/1440_story_inicial.jpg"
+    },
+    {
+        "bytes":  53140,
+        "path":  "Nocturna_entrega_v24/capturas/447_pieces_final.jpg"
+    },
+    {
+        "bytes":  53140,
+        "path":  "Nocturna_entrega_v24/capturas/447_hero_final.jpg"
+    },
+    {
+        "bytes":  78985,
+        "path":  "Nocturna_entrega_v24/capturas/1440_rsvp_confirmado.jpg"
+    },
+    {
+        "bytes":  49581,
+        "path":  "Nocturna_entrega_v24/capturas/768_rsvp_inicial.jpg"
+    },
+    {
+        "bytes":  53791,
+        "path":  "Nocturna_entrega_v24/capturas/447_story_final.jpg"
+    },
+    {
+        "bytes":  138165,
+        "path":  "Nocturna_entrega_v24/capturas/1440_itinerary_completo.jpg"
+    },
+    {
+        "bytes":  49038,
+        "path":  "Nocturna_entrega_v24/capturas/768_pieces_intermedio.jpg"
+    },
+    {
+        "bytes":  74536,
+        "path":  "Nocturna_entrega_v24/capturas/1440_pieces_intermedio.jpg"
+    },
+    {
+        "bytes":  71913,
+        "path":  "Nocturna_entrega_v24/capturas/447_itinerary_completo.jpg"
+    },
+    {
+        "bytes":  24417,
+        "path":  "Nocturna_entrega_v24/capturas/447_family_inicial.jpg"
+    },
+    {
+        "bytes":  44698,
+        "path":  "Nocturna_entrega_v24/capturas/447_hero_completo.jpg"
+    },
+    {
+        "bytes":  50048,
+        "path":  "Nocturna_entrega_v24/capturas/447_hero_sin_foto.jpg"
+    },
+    {
+        "bytes":  60214,
+        "path":  "Nocturna_entrega_v24/capturas/768_story_final.jpg"
+    },
+    {
+        "bytes":  43400,
+        "path":  "Nocturna_entrega_v24/capturas/768_hero_inicial.jpg"
+    },
+    {
+        "bytes":  68232,
+        "path":  "Nocturna_entrega_v24/capturas/768_hero_sin_foto.jpg"
+    },
+    {
+        "bytes":  64224,
+        "path":  "Nocturna_entrega_v24/capturas/447_gallery_inicial.jpg"
+    },
+    {
+        "bytes":  30995,
+        "path":  "Nocturna_entrega_v24/capturas/447_date_inicial.jpg"
+    },
+    {
+        "bytes":  113459,
+        "path":  "Nocturna_entrega_v24/capturas/1440_hero_sin_foto.jpg"
+    },
+    {
+        "bytes":  79057,
+        "path":  "Nocturna_entrega_v24/capturas/768_dress_final.jpg"
+    },
+    {
+        "bytes":  115948,
+        "path":  "Nocturna_entrega_v24/capturas/1440_story_final.jpg"
+    },
+    {
+        "bytes":  76095,
+        "path":  "Nocturna_entrega_v24/capturas/1440_esencial_fecha.jpg"
+    },
+    {
+        "bytes":  52737,
+        "path":  "Nocturna_entrega_v24/capturas/768_date_final.jpg"
+    },
+    {
+        "bytes":  29891,
+        "path":  "Nocturna_entrega_v24/capturas/447_esencial_fecha.jpg"
+    },
+    {
+        "bytes":  72150,
+        "path":  "Nocturna_entrega_v24/capturas/768_hero_final.jpg"
+    },
+    {
+        "bytes":  58216,
+        "path":  "Nocturna_entrega_v24/capturas/447_esencial_hero.jpg"
+    },
+    {
+        "bytes":  45715,
+        "path":  "Nocturna_entrega_v24/capturas/447_itinerary_final.jpg"
+    },
+    {
+        "bytes":  53044,
+        "path":  "Nocturna_entrega_v24/capturas/768_gifts_inicial.jpg"
+    },
+    {
+        "bytes":  30796,
+        "path":  "Nocturna_entrega_v24/capturas/447_hero_inicial.jpg"
+    },
+    {
+        "bytes":  87851,
+        "path":  "Nocturna_entrega_v24/capturas/1440_dress_inicial.jpg"
+    },
+    {
+        "bytes":  70280,
+        "path":  "Nocturna_entrega_v24/capturas/1440_gifts_final.jpg"
+    },
+    {
+        "bytes":  81230,
+        "path":  "Nocturna_entrega_v24/capturas/768_family_final.jpg"
+    },
+    {
+        "bytes":  6450,
+        "path":  "Nocturna_entrega_v24/capturas/447_story_inicial.jpg"
+    },
+    {
+        "bytes":  123299,
+        "path":  "Nocturna_entrega_v24/capturas/1440_esencial_hero.jpg"
+    },
+    {
+        "bytes":  105042,
+        "path":  "Nocturna_entrega_v24/capturas/1440_itinerary_inicial.jpg"
+    },
+    {
+        "bytes":  79835,
+        "path":  "Nocturna_entrega_v24/capturas/768_itinerary_final.jpg"
+    },
+    {
+        "bytes":  87851,
+        "path":  "Nocturna_entrega_v24/capturas/1440_dress_final.jpg"
+    },
+    {
+        "bytes":  72150,
+        "path":  "Nocturna_entrega_v24/capturas/768_mailing_final.jpg"
+    },
+    {
+        "bytes":  77931,
+        "path":  "Nocturna_entrega_v24/capturas/1440_gallery_inicial.jpg"
+    },
+    {
+        "bytes":  40070,
+        "path":  "Nocturna_entrega_v24/capturas/768_date_inicial.jpg"
+    },
+    {
+        "bytes":  28697,
+        "path":  "Nocturna_entrega_v24/capturas/447_mailing_intermedio.jpg"
+    },
+    {
+        "bytes":  24903,
+        "path":  "Nocturna_entrega_v24/capturas/768_gallery_inicial.jpg"
+    },
+    {
+        "bytes":  47732,
+        "path":  "Nocturna_entrega_v24/capturas/447_family_final.jpg"
+    },
+    {
+        "bytes":  60170,
+        "path":  "Nocturna_entrega_v24/capturas/447_story_completo.jpg"
+    },
+    {
+        "bytes":  105768,
+        "path":  "Nocturna_entrega_v24/capturas/1440_hero_final.jpg"
+    },
+    {
+        "bytes":  51725,
+        "path":  "Nocturna_entrega_v24/capturas/768_rsvp_confirmado.jpg"
+    },
+    {
+        "bytes":  47894,
+        "path":  "Nocturna_entrega_v24/capturas/447_venue_final.jpg"
+    },
+    {
+        "bytes":  72150,
+        "path":  "Nocturna_entrega_v24/capturas/768_pieces_final.jpg"
+    },
+    {
+        "bytes":  105437,
+        "path":  "Nocturna_entrega_v24/capturas/447_gallery_completo.jpg"
+    },
+    {
+        "bytes":  20121,
+        "path":  "Nocturna_entrega_v24/capturas/1440_gifts_inicial.jpg"
+    },
+    {
+        "bytes":  64224,
+        "path":  "Nocturna_entrega_v24/capturas/447_gallery_final.jpg"
+    },
+    {
+        "bytes":  43726,
+        "path":  "Nocturna_entrega_v24/capturas/768_esencial_fecha.jpg"
+    },
+    {
+        "bytes":  41482,
+        "path":  "Nocturna_entrega_v24/capturas/447_dress_inicial.jpg"
+    },
+    {
+        "bytes":  105768,
+        "path":  "Nocturna_entrega_v24/capturas/1440_mailing_final.jpg"
+    },
+    {
+        "bytes":  40418,
+        "path":  "Nocturna_entrega_v24/capturas/447_rsvp_confirmado.jpg"
+    },
+    {
+        "bytes":  40529,
+        "path":  "Nocturna_entrega_v24/capturas/768_mailing_inicial.jpg"
+    },
+    {
+        "bytes":  8991,
+        "path":  "Nocturna_entrega_v24/documentacion/02-sistemas-visuales-propuestas.md"
+    },
+    {
+        "bytes":  73518,
+        "path":  "Nocturna_entrega_v24/documentacion/contacto-escritorio.jpg"
+    },
+    {
+        "bytes":  6475,
+        "path":  "Nocturna_entrega_v24/documentacion/03-indice-capturas.md"
+    },
+    {
+        "bytes":  4079,
+        "path":  "Nocturna_entrega_v24/documentacion/captura_metodo.py"
+    },
+    {
+        "bytes":  4966,
+        "path":  "Nocturna_entrega_v24/documentacion/paletas-propuestas.json"
+    },
+    {
+        "bytes":  17863,
+        "path":  "Nocturna_entrega_v24/documentacion/01-especificacion-artistica.md"
+    },
+    {
+        "bytes":  161,
+        "path":  "Nocturna_entrega_v24/documentacion/integridad.txt"
+    },
+    {
+        "bytes":  266,
+        "path":  "Nocturna_entrega_v24/documentacion/capturas_resultados.json"
+    },
+    {
+        "bytes":  1953192,
+        "path":  "Nocturna_entrega_v24/referencia/Editorial_Nocturna_Entradas_v24.html"
+    }
+]

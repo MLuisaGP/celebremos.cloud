@@ -23,17 +23,17 @@ export class ExperienceController {
  enterScene(){
   if(this.isDocument())return;const scene=this.plan.scenes[this.index()];if(!scene){this.showInfo();return;}
   this.remaining=this.dwellMs;this.state.progress=0;this.state.resumePhase='touring';this.state.phase=this.state.pauseReasons.size?'paused':'touring';
-  this.run('scene','scene',scene.sectionId,()=>this.armHold());this.emit();
+  if(this.revealed.has(scene.sectionId))this.armHold();else{this.revealed.add(scene.sectionId);this.run('scene','scene',scene.sectionId,()=>this.armHold());}this.emit();
  }
  armHold(){
-  if(this.timer!==null||!this.state.autoRequested||this.state.phase!=='touring'||this.state.pauseReasons.size||this.interactions.size||this.handles.has('scene'))return;
+  if(!this.config.experience.navigation.autoAdvance.enabled||this.timer!==null||!this.state.autoRequested||this.state.phase!=='touring'||this.state.pauseReasons.size||this.interactions.size||this.handles.has('scene'))return;
   const scene=this.plan.scenes[this.index()];if(!scene||scene.typeId==='module-scene'||scene.advance==='manual')return;
   const token=this.state.runGeneration,id=scene.id;this.deadline=this.clock.now()+this.remaining;this.metrics.add('timers');
   this.timer=this.clock.set(()=>{this.timer=null;this.metrics.add('timers',-1);if(token===this.state.runGeneration&&id===this.state.activeSceneId&&!this.state.pauseReasons.size)this.next(true);},this.remaining);
  }
  open(){if(this.state.phase!=='closed')return;this.state.resumePhase='opening';this.state.phase=this.state.pauseReasons.size?'paused':'opening';this.run('opening','opening',null,()=>{if(this.state.phase==='opening')this.enterScene();});this.emit();}
- skipOpening(){if(this.state.phase==='destroyed')return;this.state.runGeneration++;this.stop('opening');this.stopHold(false);this.state.autoRequested=false;this.enterScene();}
- play(){if(this.isDocument()||this.state.phase==='destroyed'||this.state.phase==='completed')return;this.state.autoRequested=true;this.resume();if(this.state.phase==='closed')this.open();else if(this.state.phase==='touring')this.armHold();this.emit();}
+ skipOpening(){if(this.state.phase==='destroyed')return;this.state.runGeneration++;this.audio?.cancel();this.stop('opening');this.stopHold(false);this.state.autoRequested=false;this.enterScene();}
+ play(){if(this.isDocument()||this.state.phase==='destroyed'||this.state.phase==='completed')return;if(!this.config.experience.navigation.autoAdvance.enabled)return;this.state.autoRequested=true;this.resume();if(this.state.phase==='closed')this.open();else if(this.state.phase==='touring')this.armHold();this.emit();}
  pause(reason='user'){
   if(this.state.phase==='destroyed')return;const s=this.state;if(s.pauseReasons.has(reason))return;
   if(!['paused','interacting'].includes(s.phase))s.resumePhase=s.phase;
@@ -56,7 +56,7 @@ export class ExperienceController {
  navigate(index,{automatic=false}={}){
   if(this.state.phase==='destroyed'||this.isDocument()||this.interactions.size)return false;
   if(index<0)return false;if(index>=this.plan.scenes.length){this.complete();return true;}
-  this.state.runGeneration++;this.stopAll();if(!automatic)this.state.autoRequested=false;
+  this.state.runGeneration++;this.stopAll();this.audio?.cancel();if(!automatic)this.state.autoRequested=false;
   this.state.activeSceneId=this.plan.scenes[index].id;this.enterScene();return true;
  }
  next(automatic=false){return this.navigate(this.index()+1,{automatic});}
@@ -65,19 +65,19 @@ export class ExperienceController {
  showInfo(){if(this.state.phase==='destroyed')return;this.state.preferences.direct=true;this.state.runGeneration++;this.stopAll();this.state.autoRequested=false;this.state.phase='direct';this.audio?.cancel();this.emit();}
  manualScroll(){if(this.state.autoRequested){this.state.autoRequested=false;this.pause('manual-scroll');}}
  setReduced(value){this.state.preferences.reduced=!!value;if(value)this.showInfo();else this.emit();}
- reveal(sectionId){if(this.config.experience.profile.id!=='subtle'||this.state.preferences.direct||this.state.preferences.reduced||this.state.pauseReasons.size||this.handles.has('effect:'+sectionId)||this.revealed.has(sectionId))return;this.revealed.add(sectionId);this.run('effect:'+sectionId,'subtle',sectionId);}
+ reveal(sectionId){if(!this.plan.sections.some(s=>s.id===sectionId))return;if(this.config.experience.profile.id!=='subtle'||this.state.preferences.direct||this.state.preferences.reduced||this.state.pauseReasons.size||this.handles.has('effect:'+sectionId)||this.revealed.has(sectionId))return;this.revealed.add(sectionId);this.run('effect:'+sectionId,'subtle',sectionId);}
  refresh(){for(const handle of this.handles.values())handle.refresh?.();}
  cancelChannel(channel){
   if(channel==='audio'){this.audio?.cancel();this.emit();return;}
   if(channel==='effects'){for(const key of [...this.handles.keys()])if(key.startsWith('effect:'))this.stop(key);return;}
   this.stop(channel);if(channel==='opening')this.skipOpening();else if(channel==='scene'){this.stopHold();this.state.autoRequested=false;this.state.progress=1;this.emit();}
  }
- repeat(){if(this.state.phase==='destroyed')return;this.state.preferences.direct=false;this.state.runGeneration++;this.stopAll();this.state.autoRequested=false;this.audio?.cancel();this.interactions.clear();for(const reason of ['user','manual-scroll','interaction']){this.state.pauseReasons.delete(reason);this.audio?.resume(reason);}this.state.activeSceneId=this.plan.scenes[0]?.id||null;this.state.progress=0;
+ repeat(){if(this.state.phase==='destroyed')return;this.revealed.clear();this.state.preferences.direct=false;this.state.runGeneration++;this.stopAll();this.state.autoRequested=false;this.audio?.cancel();this.interactions.clear();for(const reason of ['user','manual-scroll','interaction']){this.state.pauseReasons.delete(reason);this.audio?.resume(reason);}this.state.activeSceneId=this.plan.scenes[0]?.id||null;this.state.progress=0;
   this.state.phase=this.isDocument()?'direct':this.config.experience.opening.id==='none'?'touring':'closed';this.state.resumePhase=this.state.phase;this.emit();if(this.state.phase==='touring')this.enterScene();}
  update(config){
   if(this.state.phase==='destroyed')return {ok:false,diagnostics:[{code:'DESTROYED'}]};const plan=createRenderPlan(config);if(!plan.ok)return plan;
   const oldIndex=Math.max(0,this.index()),oldPhase=this.state.phase,oldResume=this.state.resumePhase;this.state.runGeneration++;this.stopAll();
-  this.revealed.clear();this.config=structuredClone(config);this.plan=plan;this.render(config);if(!plan.scenes.some(s=>s.id===this.state.activeSceneId))this.state.activeSceneId=plan.scenes[Math.min(oldIndex,plan.scenes.length-1)]?.id||null;
+  this.audio?.cancel();const survivors=new Set(config.sections.map(s=>s.id));for(const id of this.revealed)if(!survivors.has(id))this.revealed.delete(id);this.config=structuredClone(config);this.plan=plan;this.render(config);if(!plan.scenes.some(s=>s.id===this.state.activeSceneId))this.state.activeSceneId=plan.scenes[Math.min(oldIndex,plan.scenes.length-1)]?.id||null;
   if(this.interactions.size){this.state.pauseReasons.add('user');this.audio?.suspend('user');this.interactions.clear();this.state.pauseReasons.delete('interaction');this.audio?.resume('interaction');}
   if(!config.experience.audio.enabled)this.audio?.cancel();
   this.state.progress=0;this.state.autoRequested=false;

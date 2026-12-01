@@ -1,0 +1,262 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "costs": [
+    {
+      "port": 5173,
+      "ready": true,
+      "rows": [
+        {
+          "url": "/lab/experience/",
+          "transfer": 2697,
+          "encoded": 2397,
+          "decoded": 2397,
+          "type": "navigation"
+        },
+        {
+          "url": "/@vite/client",
+          "transfer": 182835,
+          "encoded": 182535,
+          "decoded": 182535,
+          "type": "script"
+        },
+        {
+          "url": "/lab/experience/main.js",
+          "transfer": 52576,
+          "encoded": 52276,
+          "decoded": 52276,
+          "type": "script"
+        },
+        {
+          "url": "/node_modules/vite/dist/client/env.mjs",
+          "transfer": 4161,
+          "encoded": 3861,
+          "decoded": 3861,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/immersive/observation-set.js",
+          "transfer": 3087,
+          "encoded": 2787,
+          "decoded": 2787,
+          "type": "script"
+        },
+        {
+          "url": "/lab/immersive.css",
+          "transfer": 3260,
+          "encoded": 2960,
+          "decoded": 2960,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/runtime.css",
+          "transfer": 1942,
+          "encoded": 1642,
+          "decoded": 1642,
+          "type": "script"
+        },
+        {
+          "url": "/fixtures/experience/immersive-motion.json",
+          "transfer": 4537,
+          "encoded": 4237,
+          "decoded": 4237,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/renderer.js",
+          "transfer": 19061,
+          "encoded": 18761,
+          "decoded": 18761,
+          "type": "script"
+        },
+        {
+          "url": "/shared/experience/operations.js",
+          "transfer": 19944,
+          "encoded": 19644,
+          "decoded": 19644,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/immersive/controller.js",
+          "transfer": 51378,
+          "encoded": 51078,
+          "decoded": 51078,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/immersive/native-motion.js",
+          "transfer": 21059,
+          "encoded": 20759,
+          "decoded": 20759,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/immersive/audio.js",
+          "transfer": 10680,
+          "encoded": 10380,
+          "decoded": 10380,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/immersive/metrics.js",
+          "transfer": 4198,
+          "encoded": 3898,
+          "decoded": 3898,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/immersive/compositions.js",
+          "transfer": 4504,
+          "encoded": 4204,
+          "decoded": 4204,
+          "type": "script"
+        },
+        {
+          "url": "/shared/experience/plan.js",
+          "transfer": 9406,
+          "encoded": 9106,
+          "decoded": 9106,
+          "type": "script"
+        },
+        {
+          "url": "/src/experience/section-views.js",
+          "transfer": 18637,
+          "encoded": 18337,
+          "decoded": 18337,
+          "type": "script"
+        },
+        {
+          "url": "/shared/experience/schema-validator.js",
+          "transfer": 32277,
+          "encoded": 31977,
+          "decoded": 31977,
+          "type": "script"
+        },
+        {
+          "url": "/shared/experience/validation.js",
+          "transfer": 83137,
+          "encoded": 82837,
+          "decoded": 82837,
+          "type": "script"
+        },
+        {
+          "url": "/shared/experience/scene-coverage.js",
+          "transfer": 5813,
+          "encoded": 5513,
+          "decoded": 5513,
+          "type": "script"
+        },
+        {
+          "url": "/shared/experience/config.schema.json",
+          "transfer": 8196,
+          "encoded": 7896,
+          "decoded": 7896,
+          "type": "script"
+        },
+        {
+          "url": "/shared/experience/registries.json",
+          "transfer": 21491,
+          "encoded": 21191,
+          "decoded": 21191,
+          "type": "script"
+        }
+      ],
+      "state": {
+        "phase": "closed",
+        "resumePhase": "closed",
+        "pauseReasons": [
+          "offscreen"
+        ],
+        "runGeneration": 1,
+        "activeSceneId": "scene-welcome",
+        "progress": 0,
+        "autoRequested": false,
+        "preferences": {
+          "direct": false,
+          "reduced": false
+        },
+        "errors": [],
+        "profile": "immersive",
+        "sceneIndex": 0,
+        "sceneCount": 3,
+        "audio": {
+          "status": "locked",
+          "muted": true,
+          "consent": false,
+          "volume": 0.25,
+          "suspended": [
+            "offscreen"
+          ]
+        }
+      }
+    },
+    {
+      "port": 5175,
+      "ready": true,
+      "rows": [
+        {
+          "url": "/lab/experience/",
+          "transfer": 1400,
+          "encoded": 1100,
+          "decoded": 2582,
+          "type": "navigation"
+        },
+        {
+          "url": "/assets/experience-zeOoWGAF.js",
+          "transfer": 19535,
+          "encoded": 19235,
+          "decoded": 72391,
+          "type": "script"
+        },
+        {
+          "url": "/assets/compositions-DW3e5209.js",
+          "transfer": 2367,
+          "encoded": 2067,
+          "decoded": 4723,
+          "type": "other"
+        },
+        {
+          "url": "/assets/compositions-D0p5mDWJ.css",
+          "transfer": 1342,
+          "encoded": 1042,
+          "decoded": 2447,
+          "type": "link"
+        },
+        {
+          "url": "/assets/experience-CMvvQyuA.css",
+          "transfer": 1305,
+          "encoded": 1005,
+          "decoded": 1005,
+          "type": "link"
+        }
+      ],
+      "state": {
+        "phase": "closed",
+        "resumePhase": "closed",
+        "pauseReasons": [
+          "offscreen"
+        ],
+        "runGeneration": 1,
+        "activeSceneId": "scene-welcome",
+        "progress": 0,
+        "autoRequested": false,
+        "preferences": {
+          "direct": false,
+          "reduced": false
+        },
+        "errors": [],
+        "profile": "immersive",
+        "sceneIndex": 0,
+        "sceneCount": 3,
+        "audio": {
+          "status": "locked",
+          "muted": true,
+          "consent": false,
+          "volume": 0.25,
+          "suspended": [
+            "offscreen"
+          ]
+        }
+      }
+    }
+  ]
+}

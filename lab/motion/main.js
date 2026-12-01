@@ -2,7 +2,7 @@
 import {createNativeMotion} from '../../src/experience/immersive/native-motion.js';
 import {createMetrics,listen} from '../../src/experience/immersive/metrics.js';
 import {createComposition} from '../../src/experience/immersive/compositions.js';
-if(!import.meta.env.DEV)throw new Error('Local labs only');
+if(!import.meta.env.DEV&&import.meta.env.MODE!=='technical-lab-local')throw new Error('Local labs only');
 const get=id=>document.getElementById(id),query=matchMedia('(prefers-reduced-motion: reduce)');
 let metrics,handle,scrollHandle,cleanups=[],disposed=true,wanted=false,offscreen=false;
 function bind(target,type,fn,options){cleanups.push(listen(target,type,fn,metrics,options));}

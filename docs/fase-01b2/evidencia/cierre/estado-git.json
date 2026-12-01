@@ -1,0 +1,29 @@
+{
+  "branch": "yesi",
+  "head": "43131cb7be800b221b22b20c581b6d3b9c6a1a16",
+  "remoteYesi": "43131cb7be800b221b22b20c581b6d3b9c6a1a16\trefs/heads/yesi",
+  "staged": [],
+  "status": [
+    " M .gitignore",
+    " M docs/fase-01b2/README.md",
+    " M lab/experience/main.js",
+    " M lab/motion/main.js",
+    " M public/assets/logo.svg",
+    " M src/experience/immersive/controller.js",
+    " M tests/experience-immersive.test.js",
+    " M vite.config.js",
+    "?? .htaccess",
+    "?? README.md",
+    "?? docs/fase-00/",
+    "?? docs/fase-01b2/01-cierre-tecnico.md",
+    "?? docs/fase-01b2/evidencia/cierre/",
+    "?? docs/fase-02/",
+    "?? scripts/",
+    "?? src/experience/immersive/observation-set.js",
+    "?? test-support/artistic-audit.mjs",
+    "?? test-support/closure-02-review.mjs",
+    "?? test-support/vite-lab.config.js"
+  ],
+  "logoSHA256": "6a1b17b94ed979226125276d0a5ce8f4047018186f4febe69103d0275d9cfca5",
+  "contractsDiff": []
+}

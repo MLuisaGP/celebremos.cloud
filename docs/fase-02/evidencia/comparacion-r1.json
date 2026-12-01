@@ -1,0 +1,788 @@
+{
+  "date": "2026-12-01",
+  "originalZip": {
+    "filename": "Nocturna_v24_Entrega_Artistica_Codex.zip",
+    "sha256": "24d842910afe8cc85c18e6ac7b6c230afe2f0860cf673da24b026ded38a42a8e",
+    "fileCount": 146
+  },
+  "revisionZip": {
+    "filename": "Nocturna_v24_Entrega_Artistica_Codex_r1.zip",
+    "sha256": "ff92022554beaa382c6a661416c98b9edfb64799746d123de43aa5952997d2e7",
+    "bytes": 9712777,
+    "fileCount": 147,
+    "crcValid": true
+  },
+  "added": [
+    "documentacion/04-revision-entrega-r1.md"
+  ],
+  "removed": [],
+  "changed": [
+    {
+      "path": "README.md",
+      "old": {
+        "sha256": "15a8a91e6af82b32b1dbaae65abf1ea4b0dcecbccbc498932a195434c8d491f4",
+        "bytes": 2848
+      },
+      "r1": {
+        "sha256": "34ea8b2a9e264e134431b8e1a40c7332a5e12ae7135a30f7682543c9b3b026c3",
+        "bytes": 2872
+      }
+    },
+    {
+      "path": "documentacion/01-especificacion-artistica.md",
+      "old": {
+        "sha256": "8d14783fb80d4581a1bbba5dcc8caf50975c7fb8723d8a0c86ab29249dd8458e",
+        "bytes": 17863
+      },
+      "r1": {
+        "sha256": "71594d452d714b4e673ee10e9094429e31c1e357a24a25029b2a6d478bddeea6",
+        "bytes": 17887
+      }
+    },
+    {
+      "path": "recursos/README.md",
+      "old": {
+        "sha256": "76f600fd7a877b966591ad1326a66caa102a2e3eb8d7c295585d2188d1060df7",
+        "bytes": 1722
+      },
+      "r1": {
+        "sha256": "65f37ef40d5b1583c2c3b91a676adf141efd726565b366c98d73158bbc88323e",
+        "bytes": 1736
+      }
+    }
+  ],
+  "unchangedCount": 143,
+  "html": {
+    "binaryIdentical": true,
+    "sha256": "43938d1a4606586d529e2cc10aad81177d17b2d9688470565f4e2d3134024e53",
+    "bytes": 1953192,
+    "localReferenceIdentical": true
+  },
+  "captureFiles": [
+    "capturas/768_gallery_final.jpg",
+    "capturas/1440_date_inicial.jpg",
+    "capturas/1440_gallery_final.jpg",
+    "capturas/447_dress_completo.jpg",
+    "capturas/1440_pieces_inicial.jpg",
+    "capturas/447_dress_final.jpg",
+    "capturas/1440_pieces_final.jpg",
+    "capturas/768_venue_final.jpg",
+    "capturas/768_gifts_final.jpg",
+    "capturas/768_itinerary_inicial.jpg",
+    "capturas/1440_family_completo.jpg",
+    "capturas/447_venue_inicial.jpg",
+    "capturas/768_gallery_completo.jpg",
+    "capturas/1440_venue_inicial.jpg",
+    "capturas/1440_date_transicion_40.jpg",
+    "capturas/768_hero_completo.jpg",
+    "capturas/1440_family_inicial.jpg",
+    "capturas/1440_hero_inicial.jpg",
+    "capturas/1440_hero_completo.jpg",
+    "capturas/447_gifts_final.jpg",
+    "capturas/447_rsvp_inicial.jpg",
+    "capturas/447_date_final.jpg",
+    "capturas/1440_venue_final.jpg",
+    "capturas/447_rsvp_final.jpg",
+    "capturas/1440_mailing_intermedio.jpg",
+    "capturas/447_pieces_intermedio.jpg",
+    "capturas/768_story_inicial.jpg",
+    "capturas/447_mailing_final.jpg",
+    "capturas/1440_rsvp_final.jpg",
+    "capturas/768_pieces_inicial.jpg",
+    "capturas/447_pieces_inicial.jpg",
+    "capturas/1440_venue_completo.jpg",
+    "capturas/1440_itinerary_final.jpg",
+    "capturas/447_date_transicion_40.jpg",
+    "capturas/447_family_sin_fotos.jpg",
+    "capturas/447_family_completo.jpg",
+    "capturas/1440_gallery_completo.jpg",
+    "capturas/1440_date_final.jpg",
+    "capturas/447_venue_completo.jpg",
+    "capturas/768_family_sin_fotos.jpg",
+    "capturas/447_gifts_inicial.jpg",
+    "capturas/768_rsvp_final.jpg",
+    "capturas/768_itinerary_completo.jpg",
+    "capturas/447_itinerary_inicial.jpg",
+    "capturas/768_venue_inicial.jpg",
+    "capturas/768_dress_inicial.jpg",
+    "capturas/768_mailing_intermedio.jpg",
+    "capturas/1440_family_final.jpg",
+    "capturas/447_mailing_inicial.jpg",
+    "capturas/768_esencial_hero.jpg",
+    "capturas/1440_family_sin_fotos.jpg",
+    "capturas/1440_mailing_inicial.jpg",
+    "capturas/768_date_transicion_40.jpg",
+    "capturas/768_family_inicial.jpg",
+    "capturas/1440_rsvp_inicial.jpg",
+    "capturas/1440_story_inicial.jpg",
+    "capturas/447_pieces_final.jpg",
+    "capturas/447_hero_final.jpg",
+    "capturas/1440_rsvp_confirmado.jpg",
+    "capturas/768_rsvp_inicial.jpg",
+    "capturas/447_story_final.jpg",
+    "capturas/1440_itinerary_completo.jpg",
+    "capturas/768_pieces_intermedio.jpg",
+    "capturas/1440_pieces_intermedio.jpg",
+    "capturas/447_itinerary_completo.jpg",
+    "capturas/447_family_inicial.jpg",
+    "capturas/447_hero_completo.jpg",
+    "capturas/447_hero_sin_foto.jpg",
+    "capturas/768_story_final.jpg",
+    "capturas/768_hero_inicial.jpg",
+    "capturas/768_hero_sin_foto.jpg",
+    "capturas/447_gallery_inicial.jpg",
+    "capturas/447_date_inicial.jpg",
+    "capturas/1440_hero_sin_foto.jpg",
+    "capturas/768_dress_final.jpg",
+    "capturas/1440_story_final.jpg",
+    "capturas/1440_esencial_fecha.jpg",
+    "capturas/768_date_final.jpg",
+    "capturas/447_esencial_fecha.jpg",
+    "capturas/768_hero_final.jpg",
+    "capturas/447_esencial_hero.jpg",
+    "capturas/447_itinerary_final.jpg",
+    "capturas/768_gifts_inicial.jpg",
+    "capturas/447_hero_inicial.jpg",
+    "capturas/1440_dress_inicial.jpg",
+    "capturas/1440_gifts_final.jpg",
+    "capturas/768_family_final.jpg",
+    "capturas/447_story_inicial.jpg",
+    "capturas/1440_esencial_hero.jpg",
+    "capturas/1440_itinerary_inicial.jpg",
+    "capturas/768_itinerary_final.jpg",
+    "capturas/1440_dress_final.jpg",
+    "capturas/768_mailing_final.jpg",
+    "capturas/1440_gallery_inicial.jpg",
+    "capturas/768_date_inicial.jpg",
+    "capturas/447_mailing_intermedio.jpg",
+    "capturas/768_gallery_inicial.jpg",
+    "capturas/447_family_final.jpg",
+    "capturas/447_story_completo.jpg",
+    "capturas/1440_hero_final.jpg",
+    "capturas/768_rsvp_confirmado.jpg",
+    "capturas/447_venue_final.jpg",
+    "capturas/768_pieces_final.jpg",
+    "capturas/447_gallery_completo.jpg",
+    "capturas/1440_gifts_inicial.jpg",
+    "capturas/447_gallery_final.jpg",
+    "capturas/768_esencial_fecha.jpg",
+    "capturas/447_dress_inicial.jpg",
+    "capturas/1440_mailing_final.jpg",
+    "capturas/447_rsvp_confirmado.jpg",
+    "capturas/768_mailing_inicial.jpg"
+  ],
+  "resourceFiles": [
+    "recursos/incrustados/08-familia-abuelos.webp",
+    "recursos/incrustados/14-vestido-olivo.webp",
+    "recursos/incrustados/18-traje-olivo.webp",
+    "recursos/incrustados/19-traje-borgona.webp",
+    "recursos/incrustados/02-retrato-valentina.webp",
+    "recursos/incrustados/06-familia-padres.webp",
+    "recursos/incrustados/07-familia-padrinos.webp",
+    "recursos/incrustados/11-galeria-vestido.webp",
+    "recursos/incrustados/16-vestido-azul.webp",
+    "recursos/incrustados/22-galeria-alternativa-textura.webp",
+    "recursos/incrustados/17-traje-grafito.webp",
+    "recursos/incrustados/01-escenario-arquitectonico.webp",
+    "recursos/incrustados/20-traje-azul.webp",
+    "recursos/incrustados/10-galeria-arquitectura.webp",
+    "recursos/incrustados/03-primer-plano-superior.webp",
+    "recursos/incrustados/15-vestido-borgona.webp",
+    "recursos/incrustados/12-galeria-luz.webp",
+    "recursos/incrustados/05-grano-papel.jpeg",
+    "recursos/incrustados/04-primer-plano-inferior.webp",
+    "recursos/incrustados/13-vestido-grafito.webp",
+    "recursos/incrustados/09-galeria-retrato.webp",
+    "recursos/incrustados/21-galeria-alternativa-arcos.webp"
+  ],
+  "files": {
+    "recursos/README.md": {
+      "sha256": "65f37ef40d5b1583c2c3b91a676adf141efd726565b366c98d73158bbc88323e",
+      "bytes": 1736
+    },
+    "recursos/inventario.csv": {
+      "sha256": "8951d92117aed66ce3fa795a184418b395576fbda90dce88e77de1476e12f8bc",
+      "bytes": 4848
+    },
+    "recursos/inventario.json": {
+      "sha256": "403ccfb633dcf43ebca3458c3a5127959e36b3989f5d86de0936e2284705bd98",
+      "bytes": 8492
+    },
+    "recursos/incrustados/08-familia-abuelos.webp": {
+      "sha256": "f7043d61d0143506aa88e13e49a47efb0a90e9e399e6d5e1fb404671563e8c36",
+      "bytes": 56024
+    },
+    "recursos/incrustados/14-vestido-olivo.webp": {
+      "sha256": "24ed47598c4f5f41446bafba70345aeaaf49a90c307f5ed02f87f29e460fbad4",
+      "bytes": 49616
+    },
+    "recursos/incrustados/18-traje-olivo.webp": {
+      "sha256": "d76a2d4453ac08c1cd34f3a3faaeae327bba754384c83fcf1e2ba1adbae59055",
+      "bytes": 42546
+    },
+    "recursos/incrustados/19-traje-borgona.webp": {
+      "sha256": "be00eb4ed4c84b28423bb4ba6a540dcc45652cacf02f6e3a89b59a63bd9f07f4",
+      "bytes": 43538
+    },
+    "recursos/incrustados/02-retrato-valentina.webp": {
+      "sha256": "32c6e73c8a251d75a60ce48a7c5fd771b73b29dcef2d10f11bcfedabec5059a9",
+      "bytes": 261682
+    },
+    "recursos/incrustados/06-familia-padres.webp": {
+      "sha256": "dc39fab1e8f952a5d72e0ef733eb7cc269eb11f5835f7d60f966acf91674e0c6",
+      "bytes": 35492
+    },
+    "recursos/incrustados/07-familia-padrinos.webp": {
+      "sha256": "596f75b3b90aad73d03f0b26eeefd7692cd64c1556295c08a6bfdd0b82cea168",
+      "bytes": 42738
+    },
+    "recursos/incrustados/11-galeria-vestido.webp": {
+      "sha256": "f88a74ff1742a5a655e3869f0bab10779dcf3caf7920d7a9cd0acc9e9ff580f6",
+      "bytes": 34756
+    },
+    "recursos/incrustados/16-vestido-azul.webp": {
+      "sha256": "acd6cd721e9681ad7393c7bd2d194cec3b72e4fa93fdb2fe5a2d2ab8a3f0ca1c",
+      "bytes": 49374
+    },
+    "recursos/incrustados/22-galeria-alternativa-textura.webp": {
+      "sha256": "ab1df0681f93f950945600d4a2a9268f59d576fba1ae5e8cdcde97884eab7bb9",
+      "bytes": 38982
+    },
+    "recursos/incrustados/17-traje-grafito.webp": {
+      "sha256": "1653ddfabf8473d6c4f1032d32cdc0df4100a537ff23d18567507a5365906ecf",
+      "bytes": 37678
+    },
+    "recursos/incrustados/01-escenario-arquitectonico.webp": {
+      "sha256": "0defbb0b2824e0ce86f253f1ac9c5f5da9ec1d309fac320fab68f7e74b36430f",
+      "bytes": 146998
+    },
+    "recursos/incrustados/20-traje-azul.webp": {
+      "sha256": "cf8067825da5f604f1cc84ca72d310b3a0643c8c905095f9e4148e8f02349705",
+      "bytes": 41800
+    },
+    "recursos/incrustados/10-galeria-arquitectura.webp": {
+      "sha256": "f6b679fb9f42a3b20fce30349cc9d6054ca28698c802525f51516f6b01d6de65",
+      "bytes": 52310
+    },
+    "recursos/incrustados/03-primer-plano-superior.webp": {
+      "sha256": "06e50d2b91c38bd916a0fc8945ddbed2b7bbcc7044bf26197f6a362edbb68f79",
+      "bytes": 14878
+    },
+    "recursos/incrustados/15-vestido-borgona.webp": {
+      "sha256": "0b5943b3773878932753eb3f51af7ce4929a5b06f1b97fae61a29615c25291f5",
+      "bytes": 50538
+    },
+    "recursos/incrustados/12-galeria-luz.webp": {
+      "sha256": "575f15dd50ccc9ba644daa48a146a8a6394dab87cc2212cee015e962fd0838ef",
+      "bytes": 50600
+    },
+    "recursos/incrustados/05-grano-papel.jpeg": {
+      "sha256": "7327ed89389b9f0952c76fe08720d74d77dd6f53e62ecc1ee06482d333ae525b",
+      "bytes": 26609
+    },
+    "recursos/incrustados/04-primer-plano-inferior.webp": {
+      "sha256": "e9172471e4ea4a79f63ea27ac9041670154636a4105044008481d318bdc202d7",
+      "bytes": 20882
+    },
+    "recursos/incrustados/13-vestido-grafito.webp": {
+      "sha256": "d020620d55e7de95adf1f3def83a3aef0f437e77cc6660b22af14f4954614dd2",
+      "bytes": 43788
+    },
+    "recursos/incrustados/09-galeria-retrato.webp": {
+      "sha256": "542caae51b62d72934b2f255a57eb658932a1388abcb3a6b968a0aa74fdec764",
+      "bytes": 118354
+    },
+    "recursos/incrustados/21-galeria-alternativa-arcos.webp": {
+      "sha256": "162377b036dce4f6057ec9e3ddfe38856c1815ce8e28c4d8953ca030da0c4102",
+      "bytes": 110400
+    },
+    "README.md": {
+      "sha256": "34ea8b2a9e264e134431b8e1a40c7332a5e12ae7135a30f7682543c9b3b026c3",
+      "bytes": 2872
+    },
+    "capturas/768_gallery_final.jpg": {
+      "sha256": "c4d24c2365660e44f34a8eb32a7b0d8a880e4c1ac10cfd70c39b318193617d7e",
+      "bytes": 96478
+    },
+    "capturas/1440_date_inicial.jpg": {
+      "sha256": "11e98cfaeecec4eb64c7d027c6acaa51acd3de115567f0af7f292fc7857ad509",
+      "bytes": 72680
+    },
+    "capturas/1440_gallery_final.jpg": {
+      "sha256": "55bc4409742d4edabefe97bf0d8303285698d1ea7521cc75f19faddebe6c11b1",
+      "bytes": 156167
+    },
+    "capturas/447_dress_completo.jpg": {
+      "sha256": "79a51afbc2f290d3372377b31d08055394870c47417dc59ff835152810f6fbc7",
+      "bytes": 53576
+    },
+    "capturas/1440_pieces_inicial.jpg": {
+      "sha256": "b1ee7e2d429a15c07b756f9a491e90ea61f45c501cb0307e7fcbb2bcdbf16f45",
+      "bytes": 74742
+    },
+    "capturas/447_dress_final.jpg": {
+      "sha256": "c565ff0f50d540815a3e504ca63413e5e07202a982a8dccce23e29dc09a06335",
+      "bytes": 41482
+    },
+    "capturas/1440_pieces_final.jpg": {
+      "sha256": "38332d779b9848b193c1dfa2a639b049e19c2ae99b581d485d1dc04e27c56df0",
+      "bytes": 105768
+    },
+    "capturas/768_venue_final.jpg": {
+      "sha256": "3d731689d0f9cd0275d1b16e9215640822c1017b0e05a74eb14f80d31f1c2270",
+      "bytes": 66225
+    },
+    "capturas/768_gifts_final.jpg": {
+      "sha256": "93b3aa2489559aa65ee061c260c88296917e6fdc194ee0cd6d1061758e19423e",
+      "bytes": 64715
+    },
+    "capturas/768_itinerary_inicial.jpg": {
+      "sha256": "f01b0b593f86683153df1ada8fea48c399bed6c9abfdb861c4ee934151e643cc",
+      "bytes": 16984
+    },
+    "capturas/1440_family_completo.jpg": {
+      "sha256": "e660513fba47b895ed9250c6748bc653f0586efabfd5f4d967e2d0284b0bfa90",
+      "bytes": 131754
+    },
+    "capturas/447_venue_inicial.jpg": {
+      "sha256": "e5eac4bbfdcfc95153ac2d2bf8e9fcf6d68b8df6018c2a3b262b4b6d4e7d075b",
+      "bytes": 47894
+    },
+    "capturas/768_gallery_completo.jpg": {
+      "sha256": "300e7cd8bf4a3d10d699dab5a6facc73d74ac2b93072824aa80391548049ebde",
+      "bytes": 183242
+    },
+    "capturas/1440_venue_inicial.jpg": {
+      "sha256": "423649bd95c561b7622d5a91c40f65966af8649851c145d724550be8463f0986",
+      "bytes": 90780
+    },
+    "capturas/1440_date_transicion_40.jpg": {
+      "sha256": "7c4c14c60e37e381b525249222ba225e1114f333506850507545cc9f94f06ec5",
+      "bytes": 105293
+    },
+    "capturas/768_hero_completo.jpg": {
+      "sha256": "79c30d43808531fd3ac2ac7eae4ecddc6c1abfbd2aff4d305b12407283b022da",
+      "bytes": 69291
+    },
+    "capturas/1440_family_inicial.jpg": {
+      "sha256": "be0723a91e0c9207c444278e835aca38dc522ee59530262aebdec68b53208bd0",
+      "bytes": 16019
+    },
+    "capturas/1440_hero_inicial.jpg": {
+      "sha256": "cc5227d9a86994022ccc13019be76cd1732e43f098da38dc08f8a09c7e256e82",
+      "bytes": 70924
+    },
+    "capturas/1440_hero_completo.jpg": {
+      "sha256": "5e9124f82f672fa1aa379e169f5d6ece6726bd5884f7c8020321d347e289a17d",
+      "bytes": 120912
+    },
+    "capturas/447_gifts_final.jpg": {
+      "sha256": "9bb642cab582bcefae6dac2c2c06c4ce4c803eb6c685e673cd8ee54aa0340e18",
+      "bytes": 40584
+    },
+    "capturas/447_rsvp_inicial.jpg": {
+      "sha256": "dc3708ab59cb9bc9ba9add1551d4435fecefdeef54f8443960e58eca9cd7d7cc",
+      "bytes": 16825
+    },
+    "capturas/447_date_final.jpg": {
+      "sha256": "157b71844d815347b2bf531dcb7ec413c394f0e43b42d8ef16a9b55c8284cab4",
+      "bytes": 41875
+    },
+    "capturas/1440_venue_final.jpg": {
+      "sha256": "423649bd95c561b7622d5a91c40f65966af8649851c145d724550be8463f0986",
+      "bytes": 90780
+    },
+    "capturas/447_rsvp_final.jpg": {
+      "sha256": "db7d17fe139944f71adf89b2178af56ea915111fed989495381838b1a53c3a1e",
+      "bytes": 38751
+    },
+    "capturas/1440_mailing_intermedio.jpg": {
+      "sha256": "36e810d871ff9ecbca61a968ed3272a9e82d72fbf56cd25cb56d23534b17c018",
+      "bytes": 64735
+    },
+    "capturas/447_pieces_intermedio.jpg": {
+      "sha256": "eb0eb325156941caf7201093755e3b9573c3c4181200901eb64ebef41aaa0a54",
+      "bytes": 28890
+    },
+    "capturas/768_story_inicial.jpg": {
+      "sha256": "d662ecec562f937ecb8e45107dfd1e0346c43dedd9974097c5fbf32e9b261617",
+      "bytes": 9179
+    },
+    "capturas/447_mailing_final.jpg": {
+      "sha256": "28420510de98f4c64dad6c5c2477a7424c1e0e424b8b8538b7af011617067c9e",
+      "bytes": 53140
+    },
+    "capturas/1440_rsvp_final.jpg": {
+      "sha256": "41dbb8f73b5e143e904d3bda39c7f714dc9b301453b95602347f8521542c5cbb",
+      "bytes": 76722
+    },
+    "capturas/768_pieces_inicial.jpg": {
+      "sha256": "d1e3e748a420e31eef89c91ac014c59de016d534faa9478a90edf81331b39daf",
+      "bytes": 50295
+    },
+    "capturas/447_pieces_inicial.jpg": {
+      "sha256": "9497d0dea645da8f772c122f84270762947c2dee3ba9da087b6a46a5a6641f29",
+      "bytes": 32049
+    },
+    "capturas/1440_venue_completo.jpg": {
+      "sha256": "feb9d5c25f4d84eb87a8f9bcbfe7d7e2cc9a50fbe6fb0d2372c6d4ce51b16b97",
+      "bytes": 104518
+    },
+    "capturas/1440_itinerary_final.jpg": {
+      "sha256": "8a9244f8be18913c8408bc178417d1318b724319d7c951e011c6c6f5f8a5b16c",
+      "bytes": 105042
+    },
+    "capturas/447_date_transicion_40.jpg": {
+      "sha256": "225cd221c86b4e5bb482d9decd2144a1380c71d01fe6fa0be666b43e8b195240",
+      "bytes": 52859
+    },
+    "capturas/447_family_sin_fotos.jpg": {
+      "sha256": "45a81ee3ec837c3c83d36579c4a0c173d4ac620ea72184062cec00ffcceea92c",
+      "bytes": 41719
+    },
+    "capturas/447_family_completo.jpg": {
+      "sha256": "49fc3ec92372dc23c5206111b38931d42f1153ee2d1de414cbf0a899fe9a27b1",
+      "bytes": 73637
+    },
+    "capturas/1440_gallery_completo.jpg": {
+      "sha256": "2e295ba1f44627bae5a5d4c944049e86b05244e8c7fde0bd1731174b15c34e64",
+      "bytes": 205757
+    },
+    "capturas/1440_date_final.jpg": {
+      "sha256": "58a3eb3b1fd61c2a102492b491ff223b654fa327c33e4c4fcab21d8fd4a2b215",
+      "bytes": 91156
+    },
+    "capturas/447_venue_completo.jpg": {
+      "sha256": "06071150b6991caaf7f91cc62ead0fc96a6082a7816190715878ccd8f4d4c3c8",
+      "bytes": 56534
+    },
+    "capturas/768_family_sin_fotos.jpg": {
+      "sha256": "b53b3d08b6d5afa74af5be8d411838e73927a6c9df67d65470d20a38dd97a558",
+      "bytes": 64189
+    },
+    "capturas/447_gifts_inicial.jpg": {
+      "sha256": "2bbba26d290cbb810c6e8a189bfaf9ced86a84872b86a30cf01075947e27c4df",
+      "bytes": 40569
+    },
+    "capturas/768_rsvp_final.jpg": {
+      "sha256": "592d56e24fe5f20b543f2eb311cbe7de8299602a33acde39f39e068fedc13fa7",
+      "bytes": 49581
+    },
+    "capturas/768_itinerary_completo.jpg": {
+      "sha256": "1f66bb3e116b2fe5deafa27c8d957599ec6cd49a6dead848e13e989aff82480d",
+      "bytes": 89280
+    },
+    "capturas/447_itinerary_inicial.jpg": {
+      "sha256": "5022e1e0cad061c2eb873c4f5e5d0188271c6623c47523fdef338cc34076f197",
+      "bytes": 45715
+    },
+    "capturas/768_venue_inicial.jpg": {
+      "sha256": "32024f03f1b408e7ddc8120da705ee34a7c08da6af626336e7e5f39d42b295e8",
+      "bytes": 10774
+    },
+    "capturas/768_dress_inicial.jpg": {
+      "sha256": "9225d2511a5e7c2f5b3b6e5eebfd84590fcdc2d5d613498e2890e7f44dc47865",
+      "bytes": 62066
+    },
+    "capturas/768_mailing_intermedio.jpg": {
+      "sha256": "13b43174b736d995f28790e72be18cc1350cf0ac82cd5ef9355f2df508668aeb",
+      "bytes": 43067
+    },
+    "capturas/1440_family_final.jpg": {
+      "sha256": "f138ebdc139473b7d99ec7b6719b47238d949e82b869c271127c415270472d8a",
+      "bytes": 115345
+    },
+    "capturas/447_mailing_inicial.jpg": {
+      "sha256": "ff814a5bdd0bb5ef32e8499ac301f7296b8cfb44fc14eec7cce2bb2a1d44f0fd",
+      "bytes": 23979
+    },
+    "capturas/768_esencial_hero.jpg": {
+      "sha256": "9723879c910cf8e28947ff8a300c5f9a69e37cfafe4d3fe6945338e7bba62b62",
+      "bytes": 78422
+    },
+    "capturas/1440_family_sin_fotos.jpg": {
+      "sha256": "62e68287685898e8b2ede4a2bbc4baf0d5f07d248b5ff9d8267cb93286996a9b",
+      "bytes": 81571
+    },
+    "capturas/1440_mailing_inicial.jpg": {
+      "sha256": "927debf49b9f0baeb5175efdd2623e2bed131370de993a33317af69c7858b572",
+      "bytes": 60595
+    },
+    "capturas/768_date_transicion_40.jpg": {
+      "sha256": "6ad41d0f69dff5c725e364000fd81af00151ca9993fe21b6a39a7bca8831d707",
+      "bytes": 66542
+    },
+    "capturas/768_family_inicial.jpg": {
+      "sha256": "c05ff91042ccd52604fdb09a184b98e950463128556130b42a85daf64097f5cc",
+      "bytes": 20862
+    },
+    "capturas/1440_rsvp_inicial.jpg": {
+      "sha256": "7fba3e4a3bf9db35ace63a2bfd1e39ac52888b104d8780556eaa854602582079",
+      "bytes": 45330
+    },
+    "capturas/1440_story_inicial.jpg": {
+      "sha256": "7bc0edc16542bd580278f2fbc2d14064dd8c4cd89c3da2e56a7612143a98fa8a",
+      "bytes": 13593
+    },
+    "capturas/447_pieces_final.jpg": {
+      "sha256": "28420510de98f4c64dad6c5c2477a7424c1e0e424b8b8538b7af011617067c9e",
+      "bytes": 53140
+    },
+    "capturas/447_hero_final.jpg": {
+      "sha256": "28420510de98f4c64dad6c5c2477a7424c1e0e424b8b8538b7af011617067c9e",
+      "bytes": 53140
+    },
+    "capturas/1440_rsvp_confirmado.jpg": {
+      "sha256": "3707482fcd80c75bd8eb227b4d621bc4bdeab56613bb647aef1e69b13127fcf4",
+      "bytes": 78985
+    },
+    "capturas/768_rsvp_inicial.jpg": {
+      "sha256": "592d56e24fe5f20b543f2eb311cbe7de8299602a33acde39f39e068fedc13fa7",
+      "bytes": 49581
+    },
+    "capturas/447_story_final.jpg": {
+      "sha256": "d006e02d722fad1176d8cb11fc7214615c215022c75026aebbe539464a67c6c0",
+      "bytes": 53791
+    },
+    "capturas/1440_itinerary_completo.jpg": {
+      "sha256": "4de0ca53a20fc71090452a93f33953626cd71d3c57e51d74baddea2bbbab83a2",
+      "bytes": 138165
+    },
+    "capturas/768_pieces_intermedio.jpg": {
+      "sha256": "46d9b8737687bc9c9f6d1afc104281fd0662d0374b70f22566f7a7d7a6bab618",
+      "bytes": 49038
+    },
+    "capturas/1440_pieces_intermedio.jpg": {
+      "sha256": "60d1308f2e92c0e9bc902a691186ac1f416c77419bbbd7d1783b973305ca9359",
+      "bytes": 74536
+    },
+    "capturas/447_itinerary_completo.jpg": {
+      "sha256": "1e48755d70c9ae920490f7fb2358ea63b580c1843bdf73a0815d70c2ad78052f",
+      "bytes": 71913
+    },
+    "capturas/447_family_inicial.jpg": {
+      "sha256": "0aeb16a5ec78071e424262a0da1b372e54df10da16ff92758d65a7b432a81d00",
+      "bytes": 24417
+    },
+    "capturas/447_hero_completo.jpg": {
+      "sha256": "9e36db302b18e0e35b807879a325e0c12f7c9ab6109606025f75aaaf72ef1cb4",
+      "bytes": 44698
+    },
+    "capturas/447_hero_sin_foto.jpg": {
+      "sha256": "d43870f1eddce559356539c9db4adf3be9dec2c947ed5c7ac9e2584c5a467983",
+      "bytes": 50048
+    },
+    "capturas/768_story_final.jpg": {
+      "sha256": "cd3237ec9187e74e441e5af3da13bc37291bf9ce939fee00988d949f84465000",
+      "bytes": 60214
+    },
+    "capturas/768_hero_inicial.jpg": {
+      "sha256": "267b99b270fda64efe71f50ccab9200556fa96a6ca114614254c530b87795ef4",
+      "bytes": 43400
+    },
+    "capturas/768_hero_sin_foto.jpg": {
+      "sha256": "3564c089cd081ed0cd6241129c4094e2767eaadf7ecacd2b9ef81606cda4091e",
+      "bytes": 68232
+    },
+    "capturas/447_gallery_inicial.jpg": {
+      "sha256": "2e25419bf2a9049b71d1fea3ff27eda0478b870b15cc6fd1f82c3bf6b3499a6c",
+      "bytes": 64224
+    },
+    "capturas/447_date_inicial.jpg": {
+      "sha256": "38f530f8c5f5cbbf66c35eed41606b98a07b67ecd6dec12e009504977aededee",
+      "bytes": 30995
+    },
+    "capturas/1440_hero_sin_foto.jpg": {
+      "sha256": "79e3236b1aa23a5ae47bc39f34d73ce5a2d9b9be49bec77d8b9ebe4cf3e251d1",
+      "bytes": 113459
+    },
+    "capturas/768_dress_final.jpg": {
+      "sha256": "47e3b8ff80ac61de8302bd5aa5463947a7a9c64b1b093a5d45b29e3a76adb4ff",
+      "bytes": 79057
+    },
+    "capturas/1440_story_final.jpg": {
+      "sha256": "97e9f0a24e66d1bfceac616b6774db6fe5adc9ec74611d49b01eb5917fcbade5",
+      "bytes": 115948
+    },
+    "capturas/1440_esencial_fecha.jpg": {
+      "sha256": "1038392318bf8359b8cbae3662bb4eb5249e584d908af688b01f1ffac4fe6275",
+      "bytes": 76095
+    },
+    "capturas/768_date_final.jpg": {
+      "sha256": "3636a20cf4d82db73452b17bf9cf2a72cca4df8241037149932774f5b8275a4e",
+      "bytes": 52737
+    },
+    "capturas/447_esencial_fecha.jpg": {
+      "sha256": "75b1ba5df063cf786a5c429caecc85d66839eb6cb3a34f1f31b07730293fd5ed",
+      "bytes": 29891
+    },
+    "capturas/768_hero_final.jpg": {
+      "sha256": "57837cb04db706b4bc1358b509c36d0fe89266a91c9befb4593bed18c26d6c67",
+      "bytes": 72150
+    },
+    "capturas/447_esencial_hero.jpg": {
+      "sha256": "67c7fc7e4b0fd4d7773856bf0b48a65af2177fa532d60271dcdcfa8b3469f2e4",
+      "bytes": 58216
+    },
+    "capturas/447_itinerary_final.jpg": {
+      "sha256": "5022e1e0cad061c2eb873c4f5e5d0188271c6623c47523fdef338cc34076f197",
+      "bytes": 45715
+    },
+    "capturas/768_gifts_inicial.jpg": {
+      "sha256": "6befff0435e2a77609d3bb0c562c973a2fed94ace584545603bd7778da4fcf91",
+      "bytes": 53044
+    },
+    "capturas/447_hero_inicial.jpg": {
+      "sha256": "9ad53e7c16d54e28ccaf7233c1f3920f36e8b99313fbe49cb44b66d36ae9e5f7",
+      "bytes": 30796
+    },
+    "capturas/1440_dress_inicial.jpg": {
+      "sha256": "97a6231bd7babae5916302b5bb415b95838a73c55ddee07c0adad7b080e232d4",
+      "bytes": 87851
+    },
+    "capturas/1440_gifts_final.jpg": {
+      "sha256": "afd03631cc1c979fb858bf6f5cebfd75742653455a3939245268c3f391bf04c1",
+      "bytes": 70280
+    },
+    "capturas/768_family_final.jpg": {
+      "sha256": "2b66874a9a2ac2832c8d73e91200af2fc6f2ee725c2a5f5d5949b2ea0407465a",
+      "bytes": 81230
+    },
+    "capturas/447_story_inicial.jpg": {
+      "sha256": "00c5c427f380f0c39c0ece2938c5fbf2822dcd3d7cd21f02d65bed0ac75276ca",
+      "bytes": 6450
+    },
+    "capturas/1440_esencial_hero.jpg": {
+      "sha256": "772489cdbb3ae885125bc326ee38b6368dd827419e84f65c7ca831c42c9027a6",
+      "bytes": 123299
+    },
+    "capturas/1440_itinerary_inicial.jpg": {
+      "sha256": "8a9244f8be18913c8408bc178417d1318b724319d7c951e011c6c6f5f8a5b16c",
+      "bytes": 105042
+    },
+    "capturas/768_itinerary_final.jpg": {
+      "sha256": "c80d6f163f27f946f03b9620b718fa82ec65bcd7a42cd037bc3fd4b1126e93ff",
+      "bytes": 79835
+    },
+    "capturas/1440_dress_final.jpg": {
+      "sha256": "97a6231bd7babae5916302b5bb415b95838a73c55ddee07c0adad7b080e232d4",
+      "bytes": 87851
+    },
+    "capturas/768_mailing_final.jpg": {
+      "sha256": "57837cb04db706b4bc1358b509c36d0fe89266a91c9befb4593bed18c26d6c67",
+      "bytes": 72150
+    },
+    "capturas/1440_gallery_inicial.jpg": {
+      "sha256": "127cd66e13f23e3cf2ddcb0bb65350deaed0cd6fb4fc3b0524f287551ddf6695",
+      "bytes": 77931
+    },
+    "capturas/768_date_inicial.jpg": {
+      "sha256": "e7f90e567f3b5fa3d165795972d808f6e38fcd3d43198d192b07b16efa765ec9",
+      "bytes": 40070
+    },
+    "capturas/447_mailing_intermedio.jpg": {
+      "sha256": "da22187781a566f236e6f93e1ab17ff42f0d5d77301182196120a583afc8d346",
+      "bytes": 28697
+    },
+    "capturas/768_gallery_inicial.jpg": {
+      "sha256": "6c36577d9fdf69cccf9037b5b4099c4e5c2a359ab2b09d2cf8de5c13cc3552cc",
+      "bytes": 24903
+    },
+    "capturas/447_family_final.jpg": {
+      "sha256": "451affdd27fb04a41bf08da63196e76c6539efffb8c943efa035fd460acf1f8d",
+      "bytes": 47732
+    },
+    "capturas/447_story_completo.jpg": {
+      "sha256": "ccabd1e6f7695ff17dacd1c6f1687569659081a63d3ec9ba89f8e8cd86c91a63",
+      "bytes": 60170
+    },
+    "capturas/1440_hero_final.jpg": {
+      "sha256": "38332d779b9848b193c1dfa2a639b049e19c2ae99b581d485d1dc04e27c56df0",
+      "bytes": 105768
+    },
+    "capturas/768_rsvp_confirmado.jpg": {
+      "sha256": "51bc603d24006a9d753f06e0582f45194dbb4bd5d6ded28299405d4ced7a4891",
+      "bytes": 51725
+    },
+    "capturas/447_venue_final.jpg": {
+      "sha256": "e5eac4bbfdcfc95153ac2d2bf8e9fcf6d68b8df6018c2a3b262b4b6d4e7d075b",
+      "bytes": 47894
+    },
+    "capturas/768_pieces_final.jpg": {
+      "sha256": "57837cb04db706b4bc1358b509c36d0fe89266a91c9befb4593bed18c26d6c67",
+      "bytes": 72150
+    },
+    "capturas/447_gallery_completo.jpg": {
+      "sha256": "88324e424d6414a6ebc37466a2d1ddd26f7f9e87633e9b63459f04bdf6560b7d",
+      "bytes": 105437
+    },
+    "capturas/1440_gifts_inicial.jpg": {
+      "sha256": "b0fb015d397ff6f5013b9516349bee43bd28412cfb61abc32ee651d556b7747c",
+      "bytes": 20121
+    },
+    "capturas/447_gallery_final.jpg": {
+      "sha256": "2e25419bf2a9049b71d1fea3ff27eda0478b870b15cc6fd1f82c3bf6b3499a6c",
+      "bytes": 64224
+    },
+    "capturas/768_esencial_fecha.jpg": {
+      "sha256": "7c359a2a94214950c25b6ac9bb7125c677d56ac64a60ffa315da82145f3f1b5c",
+      "bytes": 43726
+    },
+    "capturas/447_dress_inicial.jpg": {
+      "sha256": "c565ff0f50d540815a3e504ca63413e5e07202a982a8dccce23e29dc09a06335",
+      "bytes": 41482
+    },
+    "capturas/1440_mailing_final.jpg": {
+      "sha256": "38332d779b9848b193c1dfa2a639b049e19c2ae99b581d485d1dc04e27c56df0",
+      "bytes": 105768
+    },
+    "capturas/447_rsvp_confirmado.jpg": {
+      "sha256": "14efb0b0668331883a87bf95e1abe0d7d3c859aa99ccf9f17647b2c0d0a8c796",
+      "bytes": 40418
+    },
+    "capturas/768_mailing_inicial.jpg": {
+      "sha256": "b6f5e2b2825cac83add5213988c77e7d95f8548859b135df1284fc042115fe3a",
+      "bytes": 40529
+    },
+    "documentacion/02-sistemas-visuales-propuestas.md": {
+      "sha256": "36f0721795cc77c4b470e5c53b52a91d52a3cde64c793046148a3682c6e19f18",
+      "bytes": 8991
+    },
+    "documentacion/contacto-escritorio.jpg": {
+      "sha256": "e514897ae05c5c83d5449c1b32f941c69c5e31e11061811cc9a8aa4464dfc51c",
+      "bytes": 73518
+    },
+    "documentacion/03-indice-capturas.md": {
+      "sha256": "1aaafe3e094a3a1d4b216f78676e3d9db67c25d2704fc4068661babd79629649",
+      "bytes": 6475
+    },
+    "documentacion/captura_metodo.py": {
+      "sha256": "d1537a139825f1b1d46826e736e0da5934dc59e60bff0485a567d9c665f384fc",
+      "bytes": 4079
+    },
+    "documentacion/paletas-propuestas.json": {
+      "sha256": "e5b6ee8fd20a6beb4c9ad6051205077867d561779867c19b486d19bc1d78c368",
+      "bytes": 4966
+    },
+    "documentacion/01-especificacion-artistica.md": {
+      "sha256": "71594d452d714b4e673ee10e9094429e31c1e357a24a25029b2a6d478bddeea6",
+      "bytes": 17887
+    },
+    "documentacion/integridad.txt": {
+      "sha256": "cc79a2bc821b7499522257d9bfdfeb80658bf60a65b7e1a703629608a78b6a0f",
+      "bytes": 161
+    },
+    "documentacion/capturas_resultados.json": {
+      "sha256": "f55f63163a98e116a8625edf567e97db191ec0681908e3e37cdbd8cc5d6ab798",
+      "bytes": 266
+    },
+    "referencia/Editorial_Nocturna_Entradas_v24.html": {
+      "sha256": "43938d1a4606586d529e2cc10aad81177d17b2d9688470565f4e2d3134024e53",
+      "bytes": 1953192
+    },
+    "documentacion/04-revision-entrega-r1.md": {
+      "sha256": "735d9c135652af7c11ea0368e2adc6fbc487a99613b328d67dc0639962d6b376",
+      "bytes": 1016
+    }
+  }
+}

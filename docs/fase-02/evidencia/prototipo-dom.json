@@ -1,0 +1,136 @@
+{
+  "browser": "Edg/158.0.4370.45",
+  "title": "Nocturna — Umbral / Entradas 2.4",
+  "sections": [
+    {
+      "id": "hero",
+      "classes": "chapter hero",
+      "role": null
+    },
+    {
+      "id": "date",
+      "classes": "chapter date",
+      "role": null
+    },
+    {
+      "id": "",
+      "classes": "chapter hero",
+      "role": null
+    },
+    {
+      "id": "story",
+      "classes": "story",
+      "role": null
+    },
+    {
+      "id": "family",
+      "classes": "family",
+      "role": null
+    },
+    {
+      "id": "venue",
+      "classes": "venue",
+      "role": null
+    },
+    {
+      "id": "itinerary",
+      "classes": "itinerary",
+      "role": null
+    },
+    {
+      "id": "gallery",
+      "classes": "gallery",
+      "role": null
+    },
+    {
+      "id": "dress",
+      "classes": "dress",
+      "role": null
+    },
+    {
+      "id": "gifts",
+      "classes": "gifts",
+      "role": null
+    },
+    {
+      "id": "rsvp",
+      "classes": "rsvp",
+      "role": null
+    }
+  ],
+  "controls": [
+    {
+      "id": "profile",
+      "values": [
+        "immersive",
+        "subtle",
+        "essential"
+      ]
+    },
+    {
+      "id": "entry",
+      "values": [
+        "direct",
+        "pieces",
+        "mailing"
+      ]
+    },
+    {
+      "id": "variant",
+      "values": [
+        "portrait",
+        "type"
+      ]
+    },
+    {
+      "id": "portraitStyle",
+      "values": [
+        "close",
+        "full"
+      ]
+    },
+    {
+      "id": "detailModules",
+      "values": [
+        "both",
+        "dress",
+        "gifts",
+        "none"
+      ]
+    },
+    {
+      "id": "familyMode",
+      "values": [
+        "auto",
+        "names",
+        "none"
+      ]
+    }
+  ],
+  "scripts": [
+    {
+      "external": false,
+      "chars": 239537
+    },
+    {
+      "external": false,
+      "chars": 1078
+    }
+  ],
+  "images": 23,
+  "embeddedImages": 22,
+  "externalRequests": [],
+  "media": {
+    "audio": 0,
+    "video": 0,
+    "canvas": 0
+  },
+  "dialogs": [
+    "galleryDialog",
+    "venueDialog"
+  ],
+  "form": 2,
+  "buttons": 49,
+  "overflow": false,
+  "errors": []
+}

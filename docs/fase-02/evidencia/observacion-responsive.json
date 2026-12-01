@@ -1,0 +1,39 @@
+[
+  {
+    "width": 447,
+    "scrollWidth": 447,
+    "profile": "essential",
+    "entry": "direct",
+    "heroRect": {
+      "width": 447,
+      "height": 490
+    },
+    "focusables": 59
+  },
+  {
+    "width": 768,
+    "scrollWidth": 768,
+    "profile": "essential",
+    "entry": "direct",
+    "heroRect": {
+      "width": 768,
+      "height": 605
+    },
+    "focusables": 59
+  },
+  {
+    "width": 1440,
+    "scrollWidth": 1440,
+    "profile": "essential",
+    "entry": "direct",
+    "heroRect": {
+      "width": 1440,
+      "height": 697
+    },
+    "focusables": 59
+  },
+  {
+    "errors": [],
+    "formsSubmitted": false
+  }
+]

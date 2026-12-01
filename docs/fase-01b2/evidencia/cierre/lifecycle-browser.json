@@ -1,0 +1,15 @@
+{
+  "before": 5,
+  "on": 6,
+  "off": 5,
+  "after": 5,
+  "gen": 4,
+  "zero": {
+    "listeners": 0,
+    "observers": 0,
+    "timers": 0,
+    "raf": 0,
+    "animations": 0,
+    "audio": 0
+  }
+}

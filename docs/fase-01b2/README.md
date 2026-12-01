@@ -1,6 +1,8 @@
 ﻿# 01B.2 — Laboratorios cinematográficos experimentales
 
-Estado: implementación local para revisión; **sin commit ni push de 01B.2**. No es Editorial, ni producto terminado. No se instalaron dependencias ni se ejecutó despliegue. ExperienceConfig sigue en `1.0.0-draft.2` y el schema no se modificó.
+Estado actualizado 2026-12-01: **01B.2 ya fue publicado con autorización posterior** en `43131cb7be800b221b22b20c581b6d3b9c6a1a16`, verificado contra `origin/yesi`. Las nuevas correcciones de cierre siguen locales y sin commit/push. Ver [cierre técnico](01-cierre-tecnico.md) y [preparación artística 02.0](../fase-02/README.md).
+
+El reporte siguiente conserva las mediciones de la entrega original. No es Editorial ni producto terminado. No se instalaron dependencias ni se ejecutó despliegue. ExperienceConfig sigue en `1.0.0-draft.2` y el schema no se modificó.
 
 ## Rutas locales
 
@@ -26,7 +28,7 @@ Los tres commits selectivos están en `origin/yesi`, verificados con ls-remote:
 
 El residual original de 55 píxeles se localizó en seis regiones de glifos; sus métricas eran iguales. Se generaron recortes x6 de baseline/resultado/diferencia. La repetición controlada de 1440 coincidió; se documentó variación no funcional de rasterización, conservando el fallo de una captura global fluctuante. No se cambió el sitio para satisfacer pixel-perfect. Ver [cierre actualizado](../fase-01a/04-cierre-revision.md).
 
-La autorización de push termina en cbb48a9. Los cambios posteriores descritos aquí permanecen fuera del índice para su revisión.
+Estado histórico al redactar la entrega original: autorización hasta cbb48a9. Posteriormente se autorizó y publicó 01B.2 en 43131cb. Las nuevas correcciones del cierre enlazado arriba siguen fuera del índice.
 
 ## Arquitectura efectiva
 
@@ -121,4 +123,4 @@ Modificado únicamente para 01B.2 entre los archivos existentes: shared/experien
 
 Los ajustes locales previos (.gitignore, logo, vite.config.js, .htaccess, README raíz, scripts y docs/fase-00) siguen preservados. SHA-256 del logo: `6A1B17B94ED979226125276D0A5CE8F4047018186F4FEBE69103D0275D9CFCA5`.
 
-HEAD/remoto quedan en cbb48a9. **No hay staging, commit ni push de 01B.2**. No se desplegó. Se detiene la implementación aquí para revisión, con transferencia de Experience Lab y validación de dispositivos físicos pendientes; no se inicia Editorial definitiva ni otra fase.
+Estado histórico de la entrega original: HEAD/remoto cbb48a9, sin staging/commit/push de 01B.2 en ese momento. Estado remoto verificado actual: 43131cb; el cierre nuevo no se ha publicado. No se desplegó. Se detiene la implementación aquí para revisión, con transferencia dev de Experience Lab y validación de dispositivos físicos pendientes; no se inicia Editorial definitiva ni otra fase.
