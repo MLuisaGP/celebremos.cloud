@@ -4,18 +4,59 @@ import { checkRateLimit, getClientIp } from './_lib/rateLimit.js';
 import { escapeHtml, validateQuotePayload } from './_lib/validation.js';
 
 function buildEmailHtml(data, quote) {
-  const itemsHtml = quote.isCustom
-    ? '<li>Proyecto 100% a medida (a cotizar en llamada/WhatsApp)</li>'
-    : quote.lineItems
-        .map((item) => `<li>${escapeHtml(item.title)} — <strong>${escapeHtml(formatMxn(item.priceMxn))}</strong></li>`)
-        .join('');
+  const itemsHtml = quote.lineItems
+    .map((item) => {
+      const oldPrice =
+        item.savingsMxn > 0
+          ? ` <del style="color:#8b5f78">${escapeHtml(formatMxn(item.regularPriceMxn))}</del>`
+          : '';
+      return `<li>${escapeHtml(item.title)} —${oldPrice} <strong>${escapeHtml(formatMxn(item.priceMxn))}</strong></li>`;
+    })
+    .join('');
+
+  const promoHtml = quote.promoApplied
+    ? `<p style="color:#b83800"><strong>${escapeHtml(quote.promoLabel || 'Promoción por fin de año')}:</strong> Ahorras ${escapeHtml(formatMxn(quote.savingsMxn))} MXN (Precio regular: <del>${escapeHtml(formatMxn(quote.regularTotalMxn))} MXN</del>)</p>`
+    : '';
 
   const totalsHtml = quote.isCustom
-    ? '<p><strong>Modalidad:</strong> Cotización personalizada</p>'
+    ? `
+      ${promoHtml}
+      <p><strong>Modalidad:</strong> Proyecto 100% a medida</p>
+      <p><strong>Apartado para iniciar:</strong> ${escapeHtml(formatMxn(quote.amountDueNowMxn))} MXN</p>
+    `
     : `
+      ${promoHtml}
       <p><strong>Total (IVA incluido):</strong> ${escapeHtml(formatMxn(quote.totalMxn))} MXN</p>
       <p><strong>Subtotal sin IVA:</strong> $${quote.subtotalMxn.toFixed(2)} MXN · <strong>IVA (16%):</strong> $${quote.ivaMxn.toFixed(2)} MXN</p>
       <p><strong>Pago elegido:</strong> ${quote.paymentMode === 'deposit' ? 'Anticipo 50%' : 'Pago completo 100%'} (${escapeHtml(formatMxn(quote.amountDueNowMxn))} MXN)</p>
+    `;
+
+  const modulesHtml =
+    quote.modulesPricing && quote.modulesPricing.items.length > 0
+      ? `
+      <h3 style="margin-bottom:8px">Secciones de la invitación (${quote.modulesPricing.selectedCount})</h3>
+      <ul>
+        ${quote.modulesPricing.items
+          .map((mod) => {
+            const tag = mod.isFree
+              ? '<strong style="color:#136f45">Gratis (incluida)</strong>'
+              : `<strong>+${escapeHtml(formatMxn(mod.chargedPriceMxn))} MXN</strong>`;
+            return `<li>${escapeHtml(mod.name)} — ${tag}</li>`;
+          })
+          .join('')}
+      </ul>`
+      : '';
+
+  const styleHtml = quote.isCustom
+    ? `
+      <h3 style="margin-bottom:8px">Idea del proyecto a medida</h3>
+      ${data.designVision ? `<p>${escapeHtml(data.designVision)}</p>` : '<p>Sin descripción adicional.</p>'}
+    `
+    : `
+      <h3 style="margin-bottom:8px">Dirección visual</h3>
+      <p><strong>Paleta de colores:</strong> ${escapeHtml(data.colorPaletteLabel || 'Por definir')}</p>
+      <p><strong>Tipografía:</strong> ${escapeHtml(data.typographyLabel || 'Por definir')}</p>
+      ${data.designVision ? `<p><strong>Cómo imagina su invitación:</strong><br>${escapeHtml(data.designVision)}</p>` : ''}
     `;
 
   return `
@@ -27,10 +68,13 @@ function buildEmailHtml(data, quote) {
       <p><strong>Evento:</strong> ${escapeHtml(data.eventName)} (${escapeHtml(data.eventTypeLabel || data.eventType)})</p>
       <p><strong>Fecha estimada:</strong> ${escapeHtml(data.eventDate || 'Por definir')}</p>
       <hr style="border:none;border-top:1px solid #e7d6de;margin:16px 0">
-      <h3 style="margin-bottom:8px">Selección</h3>
+      ${styleHtml}
+      ${modulesHtml}
+      <hr style="border:none;border-top:1px solid #e7d6de;margin:16px 0">
+      <h3 style="margin-bottom:8px">Resumen económico</h3>
       <ul>${itemsHtml}</ul>
       ${totalsHtml}
-      ${data.notes ? `<p><strong>Notas / idea adicional:</strong><br>${escapeHtml(data.notes)}</p>` : ''}
+      ${data.notes ? `<p><strong>Comentarios adicionales:</strong><br>${escapeHtml(data.notes)}</p>` : ''}
     </div>
   `;
 }
@@ -59,6 +103,7 @@ export default async function handler(req, res) {
   const { data } = validation;
   const quote = calculateQuote({
     packageId: data.packageId,
+    moduleIds: data.moduleIds,
     addonIds: data.addonIds,
     paymentMode: data.paymentMode,
   });

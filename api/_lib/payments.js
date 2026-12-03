@@ -4,8 +4,9 @@ import crypto from 'node:crypto';
  * Crea sesión de Stripe Checkout en MXN con monto calculado en servidor.
  */
 export async function createStripeCheckoutSession({ quote, customer, siteUrl, secretKey }) {
-  const label =
-    quote.paymentMode === 'deposit'
+  const label = quote.isCustom
+    ? `Apartado proyecto a medida · ${quote.packageName}`
+    : quote.paymentMode === 'deposit'
       ? `Anticipo 50% · ${quote.packageName}`
       : `Pago completo · ${quote.packageName}`;
 
@@ -25,8 +26,11 @@ export async function createStripeCheckoutSession({ quote, customer, siteUrl, se
   params.set('line_items[0][price_data][product_data][name]', label);
   params.set('line_items[0][price_data][product_data][description]', description.slice(0, 480));
   params.set('metadata[package_id]', quote.packageId);
+  params.set('metadata[module_ids]', (quote.moduleIds || []).join(','));
   params.set('metadata[addon_ids]', quote.addonIds.join(','));
   params.set('metadata[payment_mode]', quote.paymentMode);
+  params.set('metadata[color_palette]', customer.colorPaletteLabel || '');
+  params.set('metadata[typography]', customer.typographyLabel || '');
   params.set('metadata[event_name]', customer.eventName);
   params.set('metadata[client_name]', customer.clientName);
 
@@ -51,8 +55,9 @@ export async function createStripeCheckoutSession({ quote, customer, siteUrl, se
  * Crea preferencia de Mercado Pago Checkout Pro en MXN con monto calculado en servidor.
  */
 export async function createMercadoPagoPreference({ quote, customer, siteUrl, accessToken }) {
-  const title =
-    quote.paymentMode === 'deposit'
+  const title = quote.isCustom
+    ? `Apartado proyecto a medida · ${quote.packageName} — Celebremos.cloud`
+    : quote.paymentMode === 'deposit'
       ? `Anticipo 50% · ${quote.packageName} — Celebremos.cloud`
       : `${quote.packageName} — Celebremos.cloud`;
 
@@ -79,8 +84,11 @@ export async function createMercadoPagoPreference({ quote, customer, siteUrl, ac
     auto_return: 'approved',
     metadata: {
       package_id: quote.packageId,
+      module_ids: (quote.moduleIds || []).join(','),
       addon_ids: quote.addonIds.join(','),
       payment_mode: quote.paymentMode,
+      color_palette: customer.colorPaletteLabel || '',
+      typography: customer.typographyLabel || '',
       event_name: customer.eventName,
     },
   };

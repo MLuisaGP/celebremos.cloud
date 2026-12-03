@@ -7,32 +7,69 @@ import { calculateQuote } from '../api/_lib/pricing.js';
 import { checkRateLimit } from '../api/_lib/rateLimit.js';
 import { escapeHtml, validateQuotePayload } from '../api/_lib/validation.js';
 
-test('calculateQuote calcula Paquete 1 ($1,200 MXN IVA inc.) con anticipo 50%', () => {
+test('calculateQuote calcula Paquete 1 ($1,000 MXN fin de año IVA inc.) con anticipo 50% y ahorro de promoción', () => {
   const q = calculateQuote({ packageId: 'pkg_esencial', addonIds: [], paymentMode: 'deposit' });
   assert.equal(q.currency, 'MXN');
-  assert.equal(q.totalMxn, 1200);
-  assert.equal(q.amountDueNowMxn, 600);
-  assert.equal(q.balanceRemainingMxn, 600);
-  assert.equal(Number((q.subtotalMxn + q.ivaMxn).toFixed(2)), 1200);
+  assert.equal(q.totalMxn, 1000);
+  assert.equal(q.regularTotalMxn, 1200);
+  assert.equal(q.savingsMxn, 200);
+  assert.equal(q.promoApplied, true);
+  assert.equal(q.promoLabel, 'Promoción por fin de año');
+  assert.equal(q.amountDueNowMxn, 500);
+  assert.equal(q.balanceRemainingMxn, 500);
+  assert.equal(Number((q.subtotalMxn + q.ivaMxn).toFixed(2)), 1000);
 });
 
-test('calculateQuote calcula Paquete 2 ($2,500) + App fotos/videos ($3,500) = $6,000 MXN', () => {
+test('calculateQuote calcula Paquete 2 ($2,000) + App fotos/videos ($3,000) = $5,000 MXN con ahorro de $1,000', () => {
   const q = calculateQuote({
     packageId: 'pkg_qr',
     addonIds: ['addon_fotos_video', 'addon_fotos_video'], // duplicado se deduplica
     paymentMode: 'full',
   });
-  assert.equal(q.totalMxn, 6000);
-  assert.equal(q.amountDueNowMxn, 6000);
+  assert.equal(q.totalMxn, 5000);
+  assert.equal(q.regularTotalMxn, 6000);
+  assert.equal(q.savingsMxn, 1000);
+  assert.equal(q.promoApplied, true);
+  assert.equal(q.amountDueNowMxn, 5000);
   assert.equal(q.balanceRemainingMxn, 0);
   assert.deepEqual(q.addonIds, ['addon_fotos_video']);
+  assert.equal(q.lineItems[0].savingsMxn, 500);
+  assert.equal(q.lineItems[1].savingsMxn, 500);
 });
 
-test('calculateQuote marca proyecto a medida como custom sin cobro online', () => {
+test('calculateQuote marca proyecto a medida como custom con apartado de $1,000 MXN', () => {
   const q = calculateQuote({ packageId: 'custom_project', addonIds: [], paymentMode: 'deposit' });
   assert.equal(q.isCustom, true);
-  assert.equal(q.totalMxn, 0);
-  assert.equal(q.amountDueNowMxn, 0);
+  assert.equal(q.promoApplied, false);
+  assert.equal(q.regularTotalMxn, 1000);
+  assert.equal(q.savingsMxn, 0);
+  assert.equal(q.totalMxn, 1000);
+  assert.equal(q.amountDueNowMxn, 1000);
+});
+
+test('calculateQuote incluye 3 secciones gratis en Paquete 1 y 6 secciones gratis en Paquete 2', () => {
+  const sevenSections = [
+    'mod_dress_code',
+    'mod_menu_selection',
+    'mod_hotel_sede',
+    'mod_music_player',
+    'mod_photo_gallery',
+    'mod_itinerary',
+    'mod_faq',
+  ];
+  const q1 = calculateQuote({ packageId: 'pkg_esencial', moduleIds: sevenSections, addonIds: [], paymentMode: 'full' });
+  assert.equal(q1.modulesPricing.freeLimit, 3);
+  assert.equal(q1.modulesPricing.freeCount, 3);
+  assert.equal(q1.modulesPricing.paidCount, 4);
+  assert.equal(q1.modulesPricing.extraTotalMxn, 300); // 4 × 75
+  assert.equal(q1.totalMxn, 1300);
+
+  const q2 = calculateQuote({ packageId: 'pkg_qr', moduleIds: sevenSections, addonIds: [], paymentMode: 'full' });
+  assert.equal(q2.modulesPricing.freeLimit, 6);
+  assert.equal(q2.modulesPricing.freeCount, 6);
+  assert.equal(q2.modulesPricing.paidCount, 1);
+  assert.equal(q2.modulesPricing.extraTotalMxn, 75); // solo mod_faq
+  assert.equal(q2.totalMxn, 2075);
 });
 
 test('calculateQuote rechaza paquetes o módulos manipulados', () => {

@@ -23,13 +23,14 @@ export default async function handler(req, res) {
   const { data } = validation;
   const quote = calculateQuote({
     packageId: data.packageId,
+    moduleIds: data.packageId === 'custom_project' ? [] : data.moduleIds,
     addonIds: data.addonIds,
     paymentMode: data.paymentMode,
   });
 
-  if (quote.isCustom || quote.amountDueNowMxn <= 0) {
+  if (quote.amountDueNowMxn <= 0) {
     return res.status(400).json({
-      error: 'Los proyectos 100% a medida se cotizan de forma personalizada antes de realizar un pago.',
+      error: 'El monto a pagar debe ser mayor a $0 MXN.',
     });
   }
 

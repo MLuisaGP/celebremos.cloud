@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@500;700&family=Dancing+Script:wght@600;700&family=Great+Vibes&family=Montserrat:wght@500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap"
       rel="stylesheet"
     />
   </head>
@@ -41,8 +41,9 @@
 
         <div id="links" class="links">
           <a href="#organiza">Experiencia</a>
-          <a href="#paquetes">Paquetes</a>
+          <a href="#proceso">Proceso</a>
           <a href="#portafolio">Portafolio</a>
+          <a href="#paquetes">Paquetes</a>
           <a href="#cotizar">Cotizar</a>
           <a class="cta mobile-cta" href="#cotizar">Cotizar mi evento <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
         </div>
@@ -60,9 +61,10 @@
       <a href="#organiza" title="Organiza" aria-label="Organiza">01</a>
       <a href="#celebra" title="Celebra" aria-label="Celebra">02</a>
       <a href="#recuerda" title="Recuerda" aria-label="Recuerda">03</a>
-      <a href="#paquetes" title="Paquetes" aria-label="Paquetes">04</a>
+      <a href="#proceso" title="Proceso" aria-label="Proceso">04</a>
       <a href="#portafolio" title="Portafolio" aria-label="Portafolio">05</a>
-      <a href="#cotizar" title="Cotizar" aria-label="Cotizar">06</a>
+      <a href="#paquetes" title="Paquetes" aria-label="Paquetes">06</a>
+      <a href="#cotizar" title="Cotizar" aria-label="Cotizar">07</a>
     </nav>
 
     <main>
@@ -313,34 +315,377 @@
         </div>
       </div>
 
+      <section class="section band band-blush process-cinematic" id="proceso" data-process-cinematic data-active-step="0">
+        <div class="process-track" data-process-track>
+          <div class="process-sticky">
+            <!-- Fondo atmosférico dinámico + cortina cinematográfica de barras verticales -->
+            <div class="process-atmosphere" aria-hidden="true">
+              <span class="process-orb process-orb--a"></span>
+              <span class="process-orb process-orb--b"></span>
+              <span class="process-orb process-orb--c"></span>
+              <svg class="process-ribbon" viewBox="0 0 1440 720" preserveAspectRatio="none">
+                <path d="M-80 540 C240 260 520 680 860 340 S1240 120 1520 360" />
+              </svg>
+            </div>
+            <canvas class="process-bars-canvas" data-process-bars aria-hidden="true"></canvas>
+
+            <div class="wrap process-sticky-inner">
+              <div class="process-head">
+                <div class="chapter-top">
+                  <span>04 / Cómo funciona</span>
+                  <span class="process-step-counter" data-process-counter>100% personalizado</span>
+                </div>
+                <div class="process-head-row">
+                  <h2 aria-hidden="true">Así creamos <span class="text-pink">tu invitación.</span></h2>
+                  <div class="process-scroll-hint" aria-hidden="true">
+                    <span>Desliza o explora cada momento</span>
+                    <i class="fa-solid fa-arrow-down"></i>
+                  </div>
+                </div>
+              </div>
+
+              <div class="process-stage-shell">
+                <ol class="process-stage" aria-label="Pasos del proceso de creación">
+                  <!-- Escena 00: Intro cinematográfica centrada en fondo rosa -->
+                  <li class="process-scene process-scene--intro is-active" data-process-step="0">
+                    <div class="process-intro-stage">
+                      <div class="kicker kicker-center process-intro-kicker">
+                        <span class="dot"></span> 100% PERSONALIZADO A TU ESTILO
+                      </div>
+                      <h2 class="process-intro-title">
+                        Así creamos <span>tu invitación.</span>
+                      </h2>
+                      <p class="process-intro-lead">
+                        Ninguna celebración es igual a otra. Diseñamos tu invitación completamente a tu gusto para que
+                        tu evento sea especial desde el primer momento.
+                      </p>
+                      <button type="button" class="process-intro-cue" data-process-goto="1">
+                        <span>Descubrir el proceso paso a paso</span>
+                        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+                      </button>
+                    </div>
+                  </li>
+
+                  <!-- Paso 01 -->
+                  <li class="process-scene is-next" data-process-step="1">
+                    <div class="process-layout">
+                      <div class="process-copy">
+                        <span class="process-giant-num" aria-hidden="true">01</span>
+                        <div class="kicker process-kicker"><span class="dot"></span> PASO 01 DE 04 · TU IDEA</div>
+                        <h3>Llena tu solicitud.</h3>
+                        <p>
+                          Elige tu paquete y compártenos a detalle cómo imaginas tu invitación: estilo, colores,
+                          programa y, si gustas, sube las fotos que quieras incluir.
+                        </p>
+                        <div class="process-chips" aria-label="Elementos que puedes personalizar">
+                          <span><i class="fa-solid fa-palette" aria-hidden="true"></i> Tu estilo y colores</span>
+                          <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> Programa</span>
+                          <span><i class="fa-solid fa-images" aria-hidden="true"></i> Tus fotos</span>
+                        </div>
+                      </div>
+
+                      <div class="process-visual" data-process-tilt>
+                        <div class="pvis pvis-brief" data-swatch-tone="pink">
+                          <span class="pvis-ring pvis-ring--lg"></span>
+                          <span class="pvis-ring pvis-ring--sm"></span>
+                          <div class="pvis-core">
+                            <i class="fa-solid fa-pen-to-square" aria-hidden="true"></i>
+                          </div>
+                          <div class="pvis-float pvis-float--top">
+                            <span class="pvis-pill-dot"></span>
+                            <strong>Tu estilo, 100% único</strong>
+                          </div>
+                          <div class="pvis-float pvis-float--bottom pvis-palette" role="group" aria-label="Prueba una paleta de color">
+                            <small>Elige un tono</small>
+                            <div class="pvis-swatches">
+                              <button type="button" class="pvis-swatch is-selected" data-swatch="pink" aria-label="Tono rosa editorial"></button>
+                              <button type="button" class="pvis-swatch" data-swatch="wine" aria-label="Tono vino elegante"></button>
+                              <button type="button" class="pvis-swatch" data-swatch="orange" aria-label="Tono naranja cálido"></button>
+                              <button type="button" class="pvis-swatch" data-swatch="gold" aria-label="Tono dorado fiesta"></button>
+                            </div>
+                          </div>
+                          <div class="pvis-float pvis-float--side">
+                            <i class="fa-solid fa-image" aria-hidden="true"></i>
+                            <span>+ Tus fotos</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Paso 02 -->
+                  <li class="process-scene is-next" data-process-step="2">
+                    <div class="process-layout">
+                      <div class="process-copy">
+                        <span class="process-giant-num" aria-hidden="true">02</span>
+                        <div class="kicker process-kicker"><span class="dot dot-orange"></span> PASO 02 DE 04 · RESERVA</div>
+                        <h3>Aparta con el 50%.</h3>
+                        <p>
+                          Realiza tu pago de anticipo del 50% para iniciar. De inmediato recibirás un correo de
+                          confirmación con el resumen de tu solicitud.
+                        </p>
+                        <div class="process-chips">
+                          <span><i class="fa-solid fa-lock" aria-hidden="true"></i> Pago seguro</span>
+                          <span><i class="fa-solid fa-envelope-circle-check" aria-hidden="true"></i> Confirmación inmediata</span>
+                        </div>
+                      </div>
+
+                      <div class="process-visual" data-process-tilt>
+                        <div class="pvis pvis-deposit">
+                          <svg class="pvis-progress-ring" viewBox="0 0 220 220" aria-hidden="true">
+                            <circle class="pvis-ring-bg" cx="110" cy="110" r="94" />
+                            <circle class="pvis-ring-arc" cx="110" cy="110" r="94" />
+                          </svg>
+                          <div class="pvis-core pvis-core--split">
+                            <strong>50%</strong>
+                            <span>Anticipo</span>
+                          </div>
+                          <div class="pvis-float pvis-float--top">
+                            <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+                            <span>Fecha apartada</span>
+                          </div>
+                          <div class="pvis-float pvis-float--bottom">
+                            <i class="fa-solid fa-envelope-open-text" aria-hidden="true"></i>
+                            <span>Resumen enviado a tu correo</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Paso 03 -->
+                  <li class="process-scene is-next" data-process-step="3">
+                    <div class="process-layout">
+                      <div class="process-copy">
+                        <span class="process-giant-num" aria-hidden="true">03</span>
+                        <div class="kicker process-kicker"><span class="dot"></span> PASO 03 DE 04 · DISEÑO A MEDIDA</div>
+                        <h3>Contacto inmediato.</h3>
+                        <p>
+                          En cuanto apartas tu proyecto, uno de nuestros desarrolladores se comunica contigo de
+                          inmediato para afinar cada detalle y ponernos en marcha con tu invitación.
+                        </p>
+                        <div class="process-chips">
+                          <span><i class="fa-solid fa-bolt" aria-hidden="true"></i> Respuesta inmediata</span>
+                          <span><i class="fa-solid fa-user-check" aria-hidden="true"></i> Trato directo</span>
+                        </div>
+                      </div>
+
+                      <div class="process-visual" data-process-tilt>
+                        <div class="pvis pvis-contact">
+                          <span class="pvis-pulse"></span>
+                          <span class="pvis-pulse pvis-pulse--delay"></span>
+                          <div class="pvis-core pvis-core--clock">
+                            <strong><i class="fa-solid fa-bolt" aria-hidden="true"></i></strong>
+                            <span>Inmediato</span>
+                          </div>
+                          <div class="pvis-bubble pvis-bubble--a">
+                            <i class="fa-solid fa-comments" aria-hidden="true"></i>
+                            <span>«¡Hola! Ya recibimos tu idea»</span>
+                          </div>
+                          <div class="pvis-bubble pvis-bubble--b">
+                            <span>«Afinemos cada detalle juntos»</span>
+                            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Paso 04 -->
+                  <li class="process-scene is-next" data-process-step="4">
+                    <div class="process-layout">
+                      <div class="process-copy">
+                        <span class="process-giant-num" aria-hidden="true">04</span>
+                        <div class="kicker process-kicker"><span class="dot dot-orange"></span> PASO 04 DE 04 · LISTO PARA CELEBRAR</div>
+                        <h3>Entrega y liquidación.</h3>
+                        <p>
+                          Construimos tu invitación totalmente personalizada y el 50% restante se paga al momento en que
+                          te la entregamos lista para compartir.
+                        </p>
+                        <div class="process-chips">
+                          <span><i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Lista para enviar</span>
+                          <span><i class="fa-solid fa-circle-check" aria-hidden="true"></i> 50% contra entrega</span>
+                        </div>
+                      </div>
+
+                      <div class="process-visual" data-process-tilt>
+                        <div class="pvis pvis-delivery">
+                          <span class="pvis-ring pvis-ring--lg"></span>
+                          <span class="pvis-spark pvis-spark--1"></span>
+                          <span class="pvis-spark pvis-spark--2"></span>
+                          <span class="pvis-spark pvis-spark--3"></span>
+                          <div class="pvis-core pvis-core--gold">
+                            <i class="fa-solid fa-champagne-glasses" aria-hidden="true"></i>
+                          </div>
+                          <div class="pvis-float pvis-float--top">
+                            <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                            <span>Invitación publicada</span>
+                          </div>
+                          <div class="pvis-float pvis-float--bottom">
+                            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                            <span>Lista para compartir con tus invitados</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </li>
+
+                  <!-- Cierre espectacular -->
+                  <li class="process-scene process-scene--finale is-next" data-process-step="5">
+                    <div class="process-finale-stage">
+                      <div class="process-finale-crest" data-process-tilt>
+                        <span class="pvis-pulse pvis-pulse--light"></span>
+                        <span class="pvis-pulse pvis-pulse--light pvis-pulse--delay"></span>
+                        <span class="process-finale-heart" aria-hidden="true">
+                          <i class="fa-solid fa-heart"></i>
+                        </span>
+                      </div>
+                      <div class="kicker kicker-center text-melon">
+                        <span class="dot dot-melon"></span> NUESTRO COMPROMISO CONTIGO
+                      </div>
+                      <h3>Queremos que tu evento sea especial para ti.</h3>
+                      <p>
+                        Sin plantillas genéricas: trabajamos directo contigo de principio a fin para que cada detalle
+                        refleje tu historia.
+                      </p>
+                      <div class="process-finale-actions">
+                        <a class="cta light" href="#cotizar">
+                          Llenar mi solicitud <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                        </a>
+                      </div>
+                    </div>
+                  </li>
+                </ol>
+              </div>
+
+              <div class="process-controls" aria-label="Navegación de pasos del proceso">
+                <button
+                  type="button"
+                  class="process-nav-btn"
+                  data-process-prev
+                  aria-label="Paso anterior"
+                  disabled
+                >
+                  <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                </button>
+
+                <div class="process-timeline">
+                  <div class="process-progress-bar" aria-hidden="true">
+                    <span class="process-progress-fill" data-process-fill></span>
+                  </div>
+                  <div class="process-dots" role="tablist" aria-label="Ir a un paso del proceso">
+                    <button type="button" class="process-dot process-dot--intro is-active" data-process-goto="0" aria-current="step">
+                      <span><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                      <em>Inicio</em>
+                    </button>
+                    <button type="button" class="process-dot" data-process-goto="1">
+                      <span>01</span>
+                      <em>Solicitud</em>
+                    </button>
+                    <button type="button" class="process-dot" data-process-goto="2">
+                      <span>02</span>
+                      <em>Anticipo 50%</em>
+                    </button>
+                    <button type="button" class="process-dot" data-process-goto="3">
+                      <span>03</span>
+                      <em>Contacto</em>
+                    </button>
+                    <button type="button" class="process-dot" data-process-goto="4">
+                      <span>04</span>
+                      <em>Entrega</em>
+                    </button>
+                    <button type="button" class="process-dot process-dot--finale" data-process-goto="5">
+                      <span><i class="fa-solid fa-heart" aria-hidden="true"></i></span>
+                      <em>Tu evento</em>
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="process-nav-btn"
+                  data-process-next
+                  aria-label="Siguiente paso"
+                >
+                  <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section band" id="portafolio">
+        <div class="wrap">
+          <div class="chapter-top">
+            <span>05 / Casos reales</span>
+            <span>Portafolio</span>
+          </div>
+          <div class="portfolio-head reveal">
+            <div class="portfolio-head-copy">
+              <h2>Proyectos creados <span class="text-pink">para celebrar.</span></h2>
+              <p class="band-lead">
+                Explora cómo adaptamos cada experiencia al estilo de cada celebración. Pasa el cursor sobre un proyecto
+                o amplíalo para descubrir sus módulos y cotizar una propuesta similar.
+              </p>
+            </div>
+            <a class="portfolio-head-link" href="#cotizar">
+              Cotizar a tu medida
+              <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+            </a>
+          </div>
+
+          <div
+            id="portfolio-grid"
+            class="portfolio-showcase reveal"
+            aria-label="Galería interactiva de proyectos reales"
+          ></div>
+        </div>
+      </section>
+
       <section class="section band" id="paquetes">
         <div class="wrap">
           <div class="chapter-top">
-            <span>04 / Paquetes y módulos</span>
-            <span>Precios en MXN · IVA incluido</span>
+            <span>06 / Paquetes y módulos</span>
+            <span>Promoción por fin de año · IVA incluido</span>
           </div>
           <div class="reveal">
             <h2>Elige tu paquete <span class="text-pink">o arma tu evento.</span></h2>
             <p class="band-lead">
-              Transparencia total desde el primer clic. Todos nuestros precios están en pesos mexicanos e incluyen IVA
-              (16%). Puedes apartar con el 50% o liquidar completo.
+              Todas nuestras invitaciones son 100% personalizadas a tu estilo. Precios en pesos mexicanos con IVA
+              incluido (16%): inicia con el 50% de anticipo y liquida el resto al momento de la entrega.
             </p>
+            <div class="promo-strip" role="note" aria-label="Promoción por fin de año">
+              <span class="promo-strip-badge">
+                <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                PROMOCIÓN POR FIN DE AÑO
+              </span>
+              <p class="promo-strip-text">
+                Celebramos el fin de año con precios especiales por tiempo limitado en paquetes y en la app de
+                fotos y videos.
+              </p>
+            </div>
           </div>
 
           <div id="packages-grid" class="packages-grid"></div>
 
           <div class="addon-banner reveal">
             <div>
-              <div class="kicker"><span class="dot dot-orange"></span> MÓDULO ADICIONAL</div>
+              <div class="kicker"><span class="dot dot-orange"></span> MÓDULO ADICIONAL · PROMOCIÓN POR FIN DE AÑO</div>
               <h3>App de fotos y videos para el día del evento</h3>
               <p>
                 Súmala al Paquete 1 o Paquete 2. Tus invitados suben fotos y videos desde su celular durante la fiesta
-                para reunir cada recuerdo espontáneo en una galería privada.
+                para reunir cada recuerdo espontáneo en una galería privada disponible durante 6 meses después de tu
+                evento.
               </p>
             </div>
             <div class="addon-price">
-              <strong>+$3,500 MXN</strong>
-              <span class="pkg-iva">IVA incluido</span>
+              <div class="addon-price-promo-row">
+                <del class="addon-price-old">+$3,500 MXN</del>
+                <span class="pkg-promo-tag">Ahorras $500</span>
+              </div>
+              <strong>+$3,000 MXN</strong>
+              <span class="pkg-iva">IVA incluido · Promoción por fin de año</span>
               <div>
                 <button class="cta outline" type="button" id="select-addon-cta">
                   Agregar al cotizador <i class="fa-solid fa-plus" aria-hidden="true"></i>
@@ -348,84 +693,102 @@
               </div>
             </div>
           </div>
+
+          <div class="packages-terms reveal" aria-label="Tiempos de respuesta y vigencia">
+            <div class="term-card">
+              <span class="term-icon" aria-hidden="true"><i class="fa-solid fa-bolt"></i></span>
+              <div>
+                <h4>Contacto inmediato</h4>
+                <p>
+                  Cada invitación es <strong>completamente personalizada</strong>. Tras tu anticipo del 50%, un
+                  desarrollador se pone en contacto contigo de inmediato para iniciar tu proyecto.
+                  <span>El 50% restante se liquida al momento de la entrega.</span>
+                </p>
+              </div>
+            </div>
+            <div class="term-card">
+              <span class="term-icon" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
+              <div>
+                <h4>Tu sitio activo por 3 meses</h4>
+                <p>
+                  La invitación y toda la información de tu evento permanecen en línea durante
+                  <strong>3 meses después del evento</strong>.
+                </p>
+              </div>
+            </div>
+            <div class="term-card">
+              <span class="term-icon" aria-hidden="true"><i class="fa-solid fa-photo-film"></i></span>
+              <div>
+                <h4>App de fotos activa por 6 meses</h4>
+                <p>
+                  Si agregas la app de fotos y videos, tus recuerdos permanecen en línea durante
+                  <strong>6 meses después del evento</strong>.
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section class="section band band-blush" id="portafolio">
+      <section class="section band band-blush" id="cotizar">
         <div class="wrap">
           <div class="chapter-top">
-            <span>05 / Casos reales</span>
-            <span>Portafolio</span>
-          </div>
-          <div class="reveal">
-            <h2>Proyectos creados <span class="text-pink">para celebrar.</span></h2>
-            <p class="band-lead">
-              Explora cómo adaptamos cada experiencia al estilo de cada celebración. Puedes elegir cualquiera como base
-              para precargar tu cotización.
-            </p>
-          </div>
-
-          <div id="portfolio-grid" class="portfolio-grid"></div>
-        </div>
-      </section>
-
-      <section class="section band" id="cotizar">
-        <div class="wrap">
-          <div class="chapter-top">
-            <span>06 / Cotizador interactivo</span>
-            <span>Empieza hoy</span>
+            <span>07 / Cotizador interactivo</span>
+            <span>Promoción por fin de año · Empieza hoy</span>
           </div>
           <div class="reveal">
             <h2>Cotiza tu evento <span class="text-pink">en minutos.</span></h2>
             <p class="band-lead">
               Descubre cuánto cuesta la experiencia ideal para tu celebración con nuestro simulador paso a paso en MXN
-              con IVA incluido.
+              con <strong>promoción por fin de año</strong> e IVA incluido.
             </p>
           </div>
 
-          <div class="quote-launcher reveal">
+          <div class="quote-launcher magic-card reveal" data-magic-card>
             <div class="quote-launcher-copy">
-              <div class="kicker"><span class="dot dot-orange"></span> SIMULADOR PASO A PASO</div>
-              <h3>Arma tu experiencia y conoce tu total al instante.</h3>
+              <div class="kicker"><span class="dot dot-orange"></span> SIMULADOR INTERACTIVO</div>
+              <h3>Diseña tu invitación, elige sus secciones y conoce tu total al instante.</h3>
               <p>
-                Te guiamos en 4 pasos breves para definir tu evento, paquete, módulos adicionales y modalidad de pago
-                sin compromiso.
+                Personaliza tu paquete, paleta de colores, tipografía,
+                <strong>3 secciones de invitación gratis incluidas</strong> y decide si deseas sumar nuestra app en vivo
+                de fotos y videos. El proceso se adapta automáticamente al paquete que elijas.
               </p>
 
-              <ol class="launcher-steps" aria-label="Pasos del simulador">
-                <li><span>01</span> Tu evento</li>
-                <li><span>02</span> Paquete</li>
-                <li><span>03</span> Módulos y pago</li>
-                <li><span>04</span> Total y cotización</li>
-              </ol>
-
               <div class="launcher-actions">
-                <button class="cta cta-simulator" type="button" id="btn-open-quote-modal">
+                <button class="cta cta-simulator magic-shimmer-btn" type="button" id="btn-open-quote-modal">
                   <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
                   <span>Simulemos tu cotización</span>
                   <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
                 </button>
                 <span class="launcher-note">
-                  <i class="fa-solid fa-shield-heart" aria-hidden="true"></i> Precios claros en MXN · IVA incluido
+                  <i class="fa-solid fa-bolt" aria-hidden="true"></i> 3 secciones gratis · Promoción por fin de año · IVA incluido
                 </span>
               </div>
             </div>
 
-            <div class="quote-launcher-preview" aria-label="Aparta tu evento desde $600 MXN">
+            <div
+              class="quote-launcher-preview magic-shine-card"
+              data-magic-card
+              aria-label="Aparta tu evento desde $500 MXN con promoción por fin de año"
+            >
+              <span class="magic-shine-border" aria-hidden="true"></span>
               <div class="preview-card-top">
-                <span class="kicker text-melon"><span class="dot dot-melon"></span> APARTA TU FECHA</span>
+                <span class="kicker text-melon"><span class="dot dot-melon"></span> PROMOCIÓN POR FIN DE AÑO</span>
                 <span class="preview-pill">50% de anticipo</span>
               </div>
               <div class="preview-card-offer">
                 <span class="preview-card-lead">Puedes apartar desde</span>
-                <div class="preview-card-amount">$600 MXN</div>
-                <p class="preview-card-meta">
-                  Reserva hoy con el 50% de anticipo y liquida el resto antes de tu evento. Precios con IVA incluido.
-                </p>
+                <div class="preview-card-promo-row">
+                  <del class="preview-card-old">$600 MXN</del>
+                  <span class="preview-promo-tag">Ahorra hasta $1,000 MXN</span>
+                </div>
+                <div class="preview-card-amount">$500 MXN</div>
+                <ul class="preview-card-perks" aria-label="Beneficios incluidos">
+                  <li><i class="fa-solid fa-palette" aria-hidden="true"></i> Paleta de colores y tipografía a tu gusto</li>
+                  <li><i class="fa-solid fa-layer-group" aria-hidden="true"></i> 3 secciones de invitación gratis (extras $75 MXN c/u)</li>
+                  <li><i class="fa-solid fa-bolt" aria-hidden="true"></i> Contacto inmediato con desarrollador</li>
+                </ul>
               </div>
-              <button class="cta light preview-edit-btn" type="button" id="btn-open-quote-preview">
-                Cotiza ya <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
-              </button>
             </div>
           </div>
         </div>
@@ -486,7 +849,7 @@
         <div class="quote-modal-head">
           <div class="quote-modal-head-row">
             <div>
-              <span class="wizard-step-badge" id="wizard-step-badge">Paso 1 de 4</span>
+              <span class="wizard-step-badge" id="wizard-step-badge">Paso 1 de 6</span>
               <h2 id="quote-modal-title">Simulemos tu cotización</h2>
             </div>
             <button
@@ -503,11 +866,13 @@
             <div class="wizard-progress-fill" id="wizard-progress-fill"></div>
           </div>
 
-          <ol class="wizard-stepper" id="wizard-stepper" aria-label="Progreso de cotización">
-            <li><button type="button" class="stepper-btn active" data-goto-step="1"><span>1</span> Tu evento</button></li>
+          <ol class="wizard-stepper wizard-stepper--6" id="wizard-stepper" aria-label="Progreso de cotización">
+            <li><button type="button" class="stepper-btn active" data-goto-step="1"><span>1</span> Evento</button></li>
             <li><button type="button" class="stepper-btn" data-goto-step="2"><span>2</span> Paquete</button></li>
-            <li><button type="button" class="stepper-btn" data-goto-step="3"><span>3</span> Extras y pago</button></li>
-            <li><button type="button" class="stepper-btn" data-goto-step="4"><span>4</span> Total</button></li>
+            <li><button type="button" class="stepper-btn" data-goto-step="3" id="stepper-btn-style"><span>3</span> Estilo</button></li>
+            <li id="stepper-li-sections"><button type="button" class="stepper-btn" data-goto-step="4"><span>4</span> Secciones</button></li>
+            <li><button type="button" class="stepper-btn" data-goto-step="5"><span>5</span> App fotos</button></li>
+            <li><button type="button" class="stepper-btn" data-goto-step="6"><span>6</span> Total y pago</button></li>
           </ol>
         </div>
 
@@ -523,7 +888,10 @@
             <section class="wizard-step active" data-step="1" aria-label="Paso 1: Tu evento">
               <div class="wizard-step-intro">
                 <h3>¿Qué vamos a celebrar?</h3>
-                <p>Elige el tipo de celebración y dale un nombre a tu evento para personalizar tu cotización.</p>
+                <p>
+                  Elige el tipo de celebración o evento corporativo para recomendarte los módulos ideales y dale un
+                  nombre a tu proyecto.
+                </p>
               </div>
 
               <div class="field">
@@ -543,7 +911,7 @@
                     minlength="4"
                     maxlength="200"
                     aria-describedby="err-eventName"
-                    placeholder="Ej. Boda Ana y Luis · Mis XV Sofía"
+                    placeholder="Ej. Boda Ana y Luis · Congreso Innovación 2026"
                   />
                   <p class="field-error" id="err-eventName" role="alert" hidden></p>
                 </div>
@@ -559,85 +927,269 @@
             <section class="wizard-step" data-step="2" aria-label="Paso 2: Elige tu paquete" hidden>
               <div class="wizard-step-intro">
                 <h3>Elige el paquete que mejor va contigo</h3>
-                <p>Todos los paquetes están en MXN e incluyen IVA (16%). Puedes cambiar de opción en cualquier momento.</p>
+                <p>
+                  Todos los paquetes están en MXN con <strong>promoción por fin de año</strong> e IVA (16%) incluido. Puedes
+                  cambiar de opción en cualquier momento.
+                </p>
               </div>
 
               <div id="package-options" class="wizard-package-grid" role="radiogroup" aria-label="Paquetes"></div>
             </section>
 
-            <!-- Paso 3: Complementos y forma de pago -->
-            <section class="wizard-step" data-step="3" aria-label="Paso 3: Complementos y forma de pago" hidden>
+            <!-- Paso 3: Estilo visual (o descripción de idea si es proyecto a medida) -->
+            <section class="wizard-step" data-step="3" aria-label="Paso 3: Estilo visual" hidden>
               <div class="wizard-step-intro">
-                <h3>Personaliza tu experiencia</h3>
-                <p>Suma la app colaborativa de recuerdos y elige si prefieres apartar con el 50% o liquidar completo.</p>
+                <h3 id="step3-heading">Define el estilo de tu invitación</h3>
+                <p id="step3-lead">
+                  Selecciona tu paleta de colores, la tipografía que mejor refleje tu evento y cuéntanos cómo imaginas
+                  tu invitación.
+                </p>
               </div>
 
-              <div class="field">
-                <label class="addon-toggle wizard-addon-card" for="addon-fotos">
-                  <input id="addon-fotos" type="checkbox" value="addon_fotos_video" />
-                  <span class="addon-toggle-icon" aria-hidden="true">
-                    <i class="fa-solid fa-camera-retro"></i>
-                  </span>
-                  <span class="addon-toggle-copy">
-                    <strong>App de fotos y videos del evento</strong>
-                    <span>Tus invitados suben fotos y videos desde su celular en tiempo real a una galería privada.</span>
-                  </span>
-                  <span class="addon-toggle-price">
-                    <b>+$3,500 MXN</b>
-                    <em id="addon-fotos-state">Agregar</em>
-                  </span>
-                </label>
-              </div>
+              <div class="design-studio-block">
+                <div id="style-standard-fields">
+                  <div class="field">
+                    <span class="field-label">1. Paleta de colores preferida</span>
+                    <div
+                      id="palette-options"
+                      class="palette-grid"
+                      role="radiogroup"
+                      aria-label="Paleta de colores"
+                    ></div>
+                    <div id="palette-custom-wrap" class="custom-inline-field" hidden>
+                      <label for="colorPaletteCustom">Describe tus colores o códigos hex (ej. verde esmeralda, dorado y blanco)</label>
+                      <input
+                        id="colorPaletteCustom"
+                        name="colorPaletteCustom"
+                        type="text"
+                        maxlength="120"
+                        aria-describedby="err-colorPaletteCustom"
+                        placeholder="Ej. Lila pastel, perla y detalles plateados (#C8A2C8)"
+                      />
+                      <p class="field-error" id="err-colorPaletteCustom" role="alert" hidden></p>
+                    </div>
+                  </div>
 
-              <div id="pay-mode-section" class="field mt-14">
-                <span class="field-label">¿Cómo te gustaría pagar?</span>
-                <div id="pay-mode-group" class="pay-mode" role="radiogroup" aria-label="Modalidad de pago">
-                  <label class="choice-card">
-                    <input type="radio" name="paymentMode" value="deposit" checked />
-                    <strong><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Apartar con 50%</strong>
-                    <span>Asegura tu fecha hoy y liquida el resto contra entrega.</span>
-                  </label>
-                  <label class="choice-card">
-                    <input type="radio" name="paymentMode" value="full" />
-                    <strong><i class="fa-solid fa-bolt" aria-hidden="true"></i> Pago completo (100%)</strong>
-                    <span>Liquida tu paquete en una sola exhibición en MXN.</span>
-                  </label>
+                  <div class="field">
+                    <span class="field-label">2. Estilo de tipografía (incluye cursivas editoriales)</span>
+                    <div
+                      id="typography-options"
+                      class="typography-grid typography-grid--3"
+                      role="radiogroup"
+                      aria-label="Estilo de tipografía"
+                    ></div>
+                    <div id="typography-custom-wrap" class="custom-inline-field" hidden>
+                      <label for="typographyCustom">Indica la tipografía o estilo que prefieres (opcional)</label>
+                      <input
+                        id="typographyCustom"
+                        name="typographyCustom"
+                        type="text"
+                        maxlength="100"
+                        placeholder="Ej. Tipografía de nuestra marca o letra manuscrita minimalista"
+                      />
+                    </div>
+                  </div>
                 </div>
-              </div>
 
-              <div id="custom-payment-note" class="wizard-info-box" hidden>
-                <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
-                <div>
-                  <strong>Proyecto 100% a medida</strong>
-                  <p>
-                    Al ser una experiencia personalizada, revisaremos los detalles contigo para enviarte una propuesta
-                    y calendario de pagos exacto.
-                  </p>
+                <div class="field">
+                  <label for="designVision" id="design-vision-label">3. Cuéntanos cómo te imaginas tu invitación</label>
+                  <div class="vision-chips" id="vision-chips" aria-label="Ideas rápidas de estilo">
+                    <button type="button" class="vision-chip" data-vision-append="Estilo editorial minimalista con fotos grandes">Editorial minimalista</button>
+                    <button type="button" class="vision-chip" data-vision-append="Romántica con flores suaves y animaciones sutiles">Romántica y floral</button>
+                    <button type="button" class="vision-chip" data-vision-append="Gala nocturna elegante con toques metálicos">Gala nocturna</button>
+                    <button type="button" class="vision-chip" data-vision-append="Limpia y corporativa con identidad de marca">Corporativa y sobria</button>
+                  </div>
+                  <textarea
+                    id="designVision"
+                    name="designVision"
+                    rows="4"
+                    maxlength="600"
+                    required
+                    aria-describedby="err-designVision"
+                    placeholder="Platícanos tu idea: ambiente del evento, portada que imaginas, referencias de estilo o cualquier detalle especial..."
+                  ></textarea>
+                  <p class="field-error" id="err-designVision" role="alert" hidden></p>
                 </div>
               </div>
             </section>
 
-            <!-- Paso 4: Total y realizar cotización -->
-            <section class="wizard-step" data-step="4" aria-label="Paso 4: Total y realizar cotización" hidden>
+            <!-- Paso 4: Secciones de la invitación (3 gratis + extras $75 MXN) -->
+            <section class="wizard-step" data-step="4" aria-label="Paso 4: Secciones de tu invitación" hidden>
+              <div class="wizard-step-intro">
+                <h3>Arma las secciones de tu invitación</h3>
+                <p>
+                  El calendario y el libro de firmas ya vienen incluidos por default. Además, elige
+                  <strong id="step4-free-limit-label">hasta 3 secciones de la invitación GRATIS</strong>; después de tus
+                  secciones gratis cada sección extra tiene un costo de $75 MXN.
+                </p>
+              </div>
+
+              <div class="modules-quota-bar" id="modules-quota-bar" aria-live="polite">
+                <div class="modules-quota-info">
+                  <span class="modules-quota-pill" id="modules-free-pill">
+                    <i class="fa-solid fa-gift" aria-hidden="true"></i>
+                    <strong id="modules-free-count">0 de 3</strong> secciones gratis elegidas
+                  </span>
+                  <span class="modules-quota-extra" id="modules-extra-summary">Secciones extra: $0 MXN</span>
+                </div>
+                <div class="modules-quota-meter" aria-hidden="true">
+                  <span class="modules-quota-meter-fill" id="modules-quota-meter-fill"></span>
+                </div>
+              </div>
+
+              <div class="modules-toolbar">
+                <div class="modules-filter-tabs" role="tablist" aria-label="Filtrar secciones por tipo de evento">
+                  <button
+                    type="button"
+                    class="modules-filter-btn active"
+                    id="btn-filter-recommended"
+                    data-module-filter="recommended"
+                    aria-selected="true"
+                  >
+                    <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                    Recomendadas para <span id="modules-event-label">tu evento</span>
+                  </button>
+                  <button
+                    type="button"
+                    class="modules-filter-btn"
+                    id="btn-filter-all"
+                    data-module-filter="all"
+                    aria-selected="false"
+                  >
+                    Ver todas (<span id="modules-total-count">16</span>)
+                  </button>
+                </div>
+              </div>
+
+              <p class="field-error" id="err-modulesSelection" role="alert" hidden></p>
+              <div id="modules-grid" class="modules-grid" role="group" aria-label="Secciones de la invitación disponibles"></div>
+            </section>
+
+            <!-- Paso 5: Exclusivo para la App de fotos y videos (Incluir / Omitir) -->
+            <section class="wizard-step" data-step="5" aria-label="Paso 5: App de fotos y videos" hidden>
+              <div class="wizard-step-intro">
+                <h3>¿Quieres incluir la App de fotos y videos en vivo?</h3>
+                <p>
+                  No te pierdas ningún momento espontáneo: tus invitados escanean un QR durante el evento y suben sus
+                  fotos y videos desde el celular a una galería privada.
+                </p>
+              </div>
+
+              <div class="field">
+                <div class="app-addon-showcase magic-shine-card" id="app-addon-showcase" data-magic-card>
+                  <span class="magic-shine-border" aria-hidden="true"></span>
+                  <input id="addon-fotos" class="app-addon-checkbox" type="checkbox" value="addon_fotos_video" />
+
+                  <div class="app-addon-commercial-top">
+                    <div class="app-addon-main">
+                      <div class="app-addon-badges">
+                        <span class="app-addon-kicker">
+                          <i class="fa-solid fa-camera-retro" aria-hidden="true"></i>
+                          EXPERIENCIA EN VIVO PARA TUS INVITADOS
+                        </span>
+                        <span class="app-addon-promo-pill">
+                          <i class="fa-solid fa-bolt" aria-hidden="true"></i> Promoción por fin de año · Ahorras $500
+                        </span>
+                      </div>
+
+                      <h4>App colaborativa de fotos y videos del evento</h4>
+                      <p class="app-addon-desc">
+                        Cada mesa o acceso tiene su QR: tus invitados toman fotos y videos reales de la celebración y se
+                        guardan al instante en tu galería privada, sin descargar ninguna app.
+                      </p>
+                    </div>
+
+                    <div class="app-addon-price-card">
+                      <span class="app-addon-price-kicker">PAGO ÚNICO</span>
+                      <del class="app-addon-old">+$3,500 MXN</del>
+                      <strong class="app-addon-current">+$3,000 <span>MXN</span></strong>
+                      <small>IVA incluido · Activa 6 meses</small>
+                    </div>
+                  </div>
+
+                  <ul class="app-addon-perks app-addon-perks--row">
+                    <li>
+                      <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i>
+                      <span>100% web, sin instalar apps</span>
+                    </li>
+                    <li>
+                      <i class="fa-solid fa-cloud-arrow-up" aria-hidden="true"></i>
+                      <span>Fotos y videos en tiempo real</span>
+                    </li>
+                    <li>
+                      <i class="fa-solid fa-shield-heart" aria-hidden="true"></i>
+                      <span>Galería privada por 6 meses</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <p class="field-error" id="err-addonDecision" role="alert" hidden></p>
+              </div>
+            </section>
+
+            <!-- Paso 6: Total, forma de pago y realizar cotización -->
+            <section class="wizard-step" data-step="6" aria-label="Paso 6: Total, forma de pago y cotización" hidden>
               <div class="wizard-final-grid">
-                <aside class="quote-summary wizard-summary" aria-label="Resumen final de cotización">
+                <aside class="quote-summary wizard-summary magic-shine-card" aria-label="Resumen final de cotización">
+                  <span class="magic-shine-border" aria-hidden="true"></span>
                   <div class="kicker text-melon"><span class="dot dot-melon"></span> TU TOTAL ESTIMADO</div>
                   <div class="wizard-event-recap" id="wizard-event-recap"></div>
+                  <div class="wizard-style-recap" id="wizard-style-recap"></div>
                   <ul id="summary-lines" class="summary-lines"></ul>
+
+                  <div class="summary-promo-banner" id="summary-promo-banner" hidden>
+                    <span class="summary-promo-label">
+                      <i class="fa-solid fa-bolt" aria-hidden="true"></i>
+                      <span id="summary-promo-text">Promoción por fin de año aplicada</span>
+                    </span>
+                    <strong id="summary-promo-savings">-$200 MXN</strong>
+                  </div>
 
                   <div class="summary-total">
                     <span class="summary-meta" id="summary-due-label">Total a pagar hoy (50% anticipo)</span>
-                    <strong class="big" id="summary-due-amount">$600 MXN</strong>
+                    <strong class="big" id="summary-due-amount">$500 MXN</strong>
                     <p class="summary-meta" id="summary-tax-breakdown">
-                      Total: $1,200 MXN (Subtotal $1,034.48 + IVA 16% $165.52)
+                      Total: $1,000 MXN (Subtotal $862.07 + IVA 16% $137.93)
                     </p>
                   </div>
                 </aside>
 
                 <div class="wizard-contact-box">
+                  <div id="pay-mode-section" class="field">
+                    <span class="field-label">¿Cómo te gustaría pagar?</span>
+                    <div id="pay-mode-group" class="pay-mode" role="radiogroup" aria-label="Modalidad de pago">
+                      <label class="choice-card magic-card" data-magic-card>
+                        <input type="radio" name="paymentMode" value="deposit" checked />
+                        <span class="choice-card-head">
+                          <strong><i class="fa-solid fa-calendar-check" aria-hidden="true"></i> Apartar con 50%</strong>
+                          <span class="choice-card-pill">Más elegido</span>
+                        </span>
+                        <span>Asegura tu fecha hoy y liquida el 50% restante contra entrega.</span>
+                      </label>
+                      <label class="choice-card magic-card" data-magic-card>
+                        <input type="radio" name="paymentMode" value="full" />
+                        <span class="choice-card-head">
+                          <strong><i class="fa-solid fa-bolt" aria-hidden="true"></i> Pago completo (100%)</strong>
+                        </span>
+                        <span>Liquida todo en una sola exhibición en MXN con IVA incluido.</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div id="custom-payment-note" class="wizard-info-box wizard-info-box--compact" hidden>
+                    <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+                    <div>
+                      <strong>Proyecto 100% a medida · Apartado de $1,000 MXN</strong>
+                      <p>
+                        Tu proyecto a medida se aparta con <strong>$1,000 MXN</strong> para iniciar el diseño y definir
+                        contigo el alcance final.
+                      </p>
+                    </div>
+                  </div>
+
                   <h3>¿A dónde enviamos tu cotización?</h3>
                   <p class="wizard-contact-lead">
-                    Completa tus datos para recibir este desglose en tu correo y comenzar con tu evento.
+                    Completa tus datos para recibir este desglose completo en tu correo y comenzar con tu proyecto.
                   </p>
 
                   <div class="field">
@@ -685,13 +1237,13 @@
                   </div>
 
                   <div class="field">
-                    <label for="notes">Ideas o detalles especiales (opcional)</label>
+                    <label for="notes">Comentarios o dudas adicionales (opcional)</label>
                     <textarea
                       id="notes"
                       name="notes"
                       rows="2"
                       maxlength="500"
-                      placeholder="Colores, número aprox. de invitados o idea diferente"
+                      placeholder="Horario preferido de contacto o algún comentario adicional"
                     ></textarea>
                   </div>
                 </div>
@@ -724,8 +1276,11 @@
         <div class="quote-modal-foot" id="quote-modal-foot">
           <div class="wizard-live-total" id="wizard-live-total">
             <span>Total estimado</span>
-            <strong id="wizard-live-amount">$1,200 MXN</strong>
-            <small id="wizard-live-sub">Hoy: $600 MXN (50%)</small>
+            <div class="wizard-live-price-row">
+              <del class="wizard-live-old" id="wizard-live-old" hidden></del>
+              <strong id="wizard-live-amount">$1,000 MXN</strong>
+            </div>
+            <small id="wizard-live-sub">Hoy: $500 MXN (50%)</small>
           </div>
 
           <div class="wizard-nav-actions">
@@ -735,8 +1290,14 @@
             <button type="button" class="cta" id="btn-wizard-next">
               Siguiente <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
             </button>
-            <button type="button" class="cta cta-simulator" id="btn-send-quote" hidden>
-              <i class="fa-solid fa-paper-plane" aria-hidden="true"></i> Realizar cotización
+            <button type="button" class="cta outline" id="btn-wizard-addon-skip" hidden>
+              Omitir
+            </button>
+            <button type="button" class="cta cta-simulator" id="btn-wizard-addon-include" hidden>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i> Incluir App
+            </button>
+            <button type="button" class="cta cta-simulator magic-shimmer-btn" id="btn-send-quote" hidden>
+              <i class="fa-solid fa-lock" aria-hidden="true"></i> Realizar pago
             </button>
           </div>
         </div>

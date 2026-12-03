@@ -107,7 +107,7 @@ export function createScrollIntentTracker({
 /**
  * Resuelve el siguiente índice objetivo (siempre de uno en uno).
  * Índices 0..3 corresponden a #inicio, #organiza, #celebra, #recuerda.
- * Índice 4 corresponde a la salida limpia hacia #paquetes al avanzar desde 03.
+ * Índice 4 corresponde a la salida limpia hacia la sección siguiente (#proceso) al avanzar desde 03.
  */
 export function resolveSectionTarget(currentIndex, direction, { lastArcIndex = 3, hasExitTarget = true } = {}) {
   if (direction > 0) {
@@ -123,7 +123,9 @@ export function resolveSectionTarget(currentIndex, direction, { lastArcIndex = 3
 export function initSectionSnap() {
   const arcEl = document.querySelector('[data-story-arc]');
   const headerEl = document.querySelector('.header');
-  const exitSection = document.querySelector('#paquetes');
+  const exitSection = arcEl?.nextElementSibling?.matches?.('section')
+    ? arcEl.nextElementSibling
+    : document.querySelector('#proceso');
   const arcSections = ['#inicio', '#organiza', '#celebra', '#recuerda'].map((sel) => document.querySelector(sel));
   const slots = [0, 1, 2, 3].map((i) => document.querySelector(`[data-story-slot="${i}"]`));
 
@@ -203,7 +205,7 @@ export function initSectionSnap() {
       ? exitSection.getBoundingClientRect().top + scrollY - headerH
       : arcEl.getBoundingClientRect().bottom + scrollY - headerH;
 
-    // Fuera del arco (el usuario ya está en 04 Paquetes o más abajo): scroll libre
+    // Fuera del arco (el usuario ya está en la sección 04 o más abajo): scroll libre
     if (scrollY >= exitTop - 10) {
       return { inArc: false, currentIndex: arcSections.length, exitTop };
     }
@@ -287,7 +289,7 @@ export function initSectionSnap() {
   }
 
   function stepSection(currentIndex, direction) {
-    // Si el usuario vuelve subiendo desde el borde inferior de 03 (#paquetes), primero encuadra 03 (#recuerda)
+    // Si el usuario vuelve subiendo desde el borde inferior de 03 (#proceso), primero encuadra 03 (#recuerda)
     if (direction < 0 && currentIndex === arcSections.length - 1) {
       const target3 = getTargetScrollTop(currentIndex);
       if (target3 !== null && window.scrollY > target3 + 120) {

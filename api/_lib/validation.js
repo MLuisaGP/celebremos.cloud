@@ -1,4 +1,11 @@
-import { ADDONS, EVENT_TYPES, PACKAGES } from '../../shared/catalog.js';
+import {
+  ADDONS,
+  COLOR_PALETTES,
+  EVENT_TYPES,
+  INVITATION_MODULES,
+  PACKAGES,
+  TYPOGRAPHY_OPTIONS,
+} from '../../shared/catalog.js';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -84,6 +91,36 @@ export function validateQuotePayload(body) {
     errors.push('Selecciona un paquete válido.');
   }
 
+  const rawPalette = cleanText(body.colorPalette, 40) || COLOR_PALETTES[0].id;
+  const paletteObj = COLOR_PALETTES.find((p) => p.id === rawPalette);
+  const colorPalette = paletteObj ? paletteObj.id : COLOR_PALETTES[0].id;
+  const colorPaletteCustom =
+    colorPalette === 'otra_paleta' ? cleanText(body.colorPaletteCustom, 120) : '';
+  const colorPaletteLabel =
+    colorPalette === 'otra_paleta' && colorPaletteCustom
+      ? `Personalizada: ${colorPaletteCustom}`
+      : (paletteObj || COLOR_PALETTES[0]).name;
+
+  const rawTypo = cleanText(body.typography, 40) || TYPOGRAPHY_OPTIONS[0].id;
+  const typoObj = TYPOGRAPHY_OPTIONS.find((t) => t.id === rawTypo && (!t.isCustom || packageId === 'custom_project'));
+  const typography = typoObj ? typoObj.id : TYPOGRAPHY_OPTIONS[0].id;
+  const typographyCustom =
+    typography === 'otra_tipografia' ? cleanText(body.typographyCustom, 100) : '';
+  const typographyLabel =
+    typography === 'otra_tipografia' && typographyCustom
+      ? `Personalizada: ${typographyCustom}`
+      : (typoObj || TYPOGRAPHY_OPTIONS[0]).name;
+
+  const designVision = cleanText(body.designVision, 600);
+
+  const rawModules = Array.isArray(body.moduleIds) ? body.moduleIds : [];
+  const moduleIds = [...new Set(rawModules.filter((id) => typeof id === 'string'))];
+  for (const id of moduleIds) {
+    if (!INVITATION_MODULES[id]) {
+      errors.push(`Sección de invitación no reconocida: ${id}`);
+    }
+  }
+
   const rawAddons = Array.isArray(body.addonIds) ? body.addonIds : [];
   const addonIds = [...new Set(rawAddons.filter((id) => typeof id === 'string'))];
   for (const id of addonIds) {
@@ -111,6 +148,14 @@ export function validateQuotePayload(body) {
       eventName,
       eventDate,
       packageId,
+      colorPalette,
+      colorPaletteCustom,
+      colorPaletteLabel,
+      typography,
+      typographyCustom,
+      typographyLabel,
+      designVision,
+      moduleIds,
       addonIds,
       paymentMode,
       notes,
